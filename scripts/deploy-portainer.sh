@@ -1,35 +1,30 @@
 #!/usr/bin/env bash
 #
-# Publica o estadodalei.pt no NAS através da API do Portainer, como uma stack
+# Publica o estadodalei.pt através da API do Portainer, como uma stack
 # (docker compose) com dois serviços: o MongoDB e a aplicação (site, API e
-# sincronização automática). É o mesmo docker-compose.yml que corre no Mac.
-# O MongoDB fica em 127.0.0.1:27018 do NAS (só acessível no próprio NAS).
+# sincronização automática). É o mesmo docker-compose.yml da máquina local.
 #
 # Uso:
 #   pnpm run deploy                 (ou: scripts/deploy-portainer.sh)
-#   CHECK_ONLY=1 pnpm run deploy    só verifica token, NAS e porta; não muda nada
+#   CHECK_ONLY=1 pnpm run deploy    só verifica token e portas; não muda nada
 #
 # O que faz:
-#   1. constrói a imagem estadodalei:latest no próprio NAS a partir do código e do
-#      Dockerfile da raiz (como os outros sites; a arquitetura do CPU não importa);
+#   1. constrói a imagem estadodalei:latest no servidor a partir do código e do
+#      Dockerfile da raiz;
 #   2. cria a stack "estadodalei" no Portainer na primeira vez, ou atualiza-a nas
 #      seguintes. Só o contentor da aplicação é recriado; o MongoDB e o volume com
 #      os dados (estadodalei_mongo-data) mantêm-se.
 #
 # O token do Portainer vem de $PORTAINER_TOKEN ou de ~/.portainer-token.
-# O endereço do Portainer e os segredos da aplicação vêm de .env.production (fora do git):
-#   PORTAINER_URL=https://<ip-do-nas>:<porta>   obrigatório
+# O endereço, as portas e os segredos vêm de .env.production (fora do git):
+#   PORTAINER_URL    obrigatório
+#   HOST_PORT        porta do site no servidor
+#   MONGO_PORT       porta do MongoDB no servidor
 # Os segredos ficam guardados como variáveis da stack no Portainer:
-#   HEARTBEAT_URL=https://hc-ping.com/<uuid>   alerta por email se os dados ficarem desatualizados
-#   ADMIN_TOKEN=<token longo>                  ativa POST /api/admin/sync
-#   POSTHOG_KEY=phc_...                        estatísticas de visitas (PostHog, sem cookies)
-#   POSTHOG_HOST=https://eu.i.posthog.com      (por omissão, a PostHog na UE)
-#
-# Os sites no NAS usam as portas 20000-20099, uma por site. O público chega pelo
-# Nginx Proxy Manager do NAS (o router envia 80/443 para ele), com um proxy host
-# por domínio -> http://<ip-do-nas-na-rede-local>:HOST_PORT, certificado Let's Encrypt
-# e "Force SSL". O NPM envia o cabeçalho X-Forwarded-Proto, e a aplicação
-# redireciona http:// e www. para https://<domínio>.
+#   HEARTBEAT_URL    alerta por email se os dados ficarem desatualizados
+#   ADMIN_TOKEN      ativa POST /api/admin/sync
+#   POSTHOG_KEY      estatísticas de visitas (PostHog, sem cookies)
+#   POSTHOG_HOST     por omissão, a PostHog na UE
 #
 # Cada definição abaixo pode ser substituída por uma variável de ambiente com o mesmo nome.
 
@@ -38,11 +33,8 @@ set -euo pipefail
 # ── Definições do site ─────────────────────────────────────────────────────
 STACK="${STACK:-estadodalei}"          # nome da stack no Portainer (= projeto docker compose)
 IMAGE="${IMAGE:-estadodalei:latest}"   # tem de ser igual ao "image:" do serviço app no docker-compose.yml
-HOST_PORT="${HOST_PORT:-20003}"        # porta no NAS, 20000-20099
-# O DS918+ (Celeron J3455) não tem AVX, e o MongoDB 5+ não arranca sem AVX.
-# A 4.4 é também a versão mínima aceite pelo driver do Mongoose 9.
+# MongoDB 4.4: versão mínima aceite pelo Mongoose 9, e corre em CPUs sem AVX.
 MONGO_IMAGE="${MONGO_IMAGE:-mongo:4.4}"
-MONGO_PORT="${MONGO_PORT:-27018}"      # a mesma porta que no Mac
 # ───────────────────────────────────────────────────────────────────────────
 
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
@@ -52,17 +44,18 @@ if [[ -f .env.production ]]; then
   set -a; source .env.production; set +a
 fi
 
-: "${PORTAINER_URL:?Define PORTAINER_URL em .env.production (ex.: PORTAINER_URL=https://<ip-do-nas>:<porta>)}"
+: "${PORTAINER_URL:?Define PORTAINER_URL em .env.production}"
+: "${HOST_PORT:?Define HOST_PORT em .env.production}"
+: "${MONGO_PORT:?Define MONGO_PORT em .env.production}"
 if [[ -z "${PORTAINER_TOKEN:-}" && -r "$HOME/.portainer-token" ]]; then
   PORTAINER_TOKEN="$(<"$HOME/.portainer-token")"
 fi
 : "${PORTAINER_TOKEN:?Define PORTAINER_TOKEN ou guarda-o em ~/.portainer-token (Portainer → My account → Access tokens)}"
 command -v jq >/dev/null || { echo "Falta o jq (brew install jq)" >&2; exit 1; }
-WEBSITE_PORT_MIN=20000
-WEBSITE_PORT_MAX=20099
 
-if ! [[ "$HOST_PORT" =~ ^[0-9]+$ ]] || (( HOST_PORT < WEBSITE_PORT_MIN || HOST_PORT > WEBSITE_PORT_MAX )); then
-  echo "HOST_PORT tem de estar entre ${WEBSITE_PORT_MIN} e ${WEBSITE_PORT_MAX} (recebi ${HOST_PORT})" >&2
+valid_port() { [[ "$1" =~ ^[0-9]+$ ]] && (( $1 >= 1 && $1 <= 65535 )); }
+if ! valid_port "$HOST_PORT" || ! valid_port "$MONGO_PORT"; then
+  echo "HOST_PORT e MONGO_PORT têm de ser portas entre 1 e 65535" >&2
   exit 1
 fi
 
@@ -70,7 +63,7 @@ COMPOSE_FILE="$ROOT/docker-compose.yml"
 grep -q "image: ${IMAGE}\$" "$COMPOSE_FILE" || { echo "O serviço app do docker-compose.yml não usa a imagem ${IMAGE}" >&2; exit 1; }
 
 api() {
-  # -k: o Portainer no NAS usa um certificado autoassinado.
+  # -k: o Portainer usa um certificado autoassinado.
   curl -sSk -H "X-API-Key: ${PORTAINER_TOKEN}" "$@"
 }
 
@@ -87,14 +80,12 @@ port_owner() {
 }
 MONGO_OWNER="$(port_owner "$MONGO_PORT")"
 if [[ -n "$MONGO_OWNER" ]]; then
-  echo "A porta ${MONGO_PORT} (MongoDB) já é usada pelo contentor ${MONGO_OWNER#/}. Define outra com MONGO_PORT=..." >&2
+  echo "A porta do MongoDB já é usada pelo contentor ${MONGO_OWNER#/}. Define outra com MONGO_PORT." >&2
   exit 1
 fi
 PORT_OWNER="$(port_owner "$HOST_PORT")"
 if [[ -n "$PORT_OWNER" ]]; then
-  echo "A porta ${HOST_PORT} já é usada pelo contentor ${PORT_OWNER#/}. Escolhe outra entre ${WEBSITE_PORT_MIN} e ${WEBSITE_PORT_MAX}." >&2
-  echo "Portas de sites em uso: $(api "${DOCKER}/containers/json?all=1" | jq -r --argjson min "$WEBSITE_PORT_MIN" --argjson max "$WEBSITE_PORT_MAX" \
-    '[.[] | .Ports[]? | .PublicPort // empty | select(. >= $min and . <= $max)] | unique | join(", ")')" >&2
+  echo "A porta do site já é usada pelo contentor ${PORT_OWNER#/}. Define outra com HOST_PORT." >&2
   exit 1
 fi
 
@@ -105,7 +96,7 @@ TMP="$(mktemp -d)"
 trap 'rm -rf "$TMP"' EXIT
 
 echo "→ A empacotar o código"
-# As mesmas exclusões do .dockerignore, para não enviar node_modules pela VPN.
+# As mesmas exclusões do .dockerignore, para não enviar node_modules.
 # Sem atributos estendidos do macOS (ex.: com.apple.provenance): o builder do Docker
 # recusa-os com "lsetxattr ... operation not supported".
 TAR_NO_META=(--no-xattrs)
@@ -117,14 +108,14 @@ COPYFILE_DISABLE=1 tar -C "$ROOT" -czf "$TMP/context.tar.gz" "${TAR_NO_META[@]}"
 echo "  contexto de $(du -h "$TMP/context.tar.gz" | cut -f1)"
 
 if [[ "${CHECK_ONLY:-}" == "1" ]]; then
-  echo "✓ Verificação OK: Portainer acessível (ambiente ${PORTAINER_ENDPOINT_ID}), portas ${HOST_PORT} (site) e ${MONGO_PORT} (MongoDB) livres."
+  echo "✓ Verificação OK: Portainer acessível (ambiente ${PORTAINER_ENDPOINT_ID}) e as portas estão livres."
   echo "  Stack ${STACK}: $([[ -n "$STACK_ID" ]] && echo "existe (id ${STACK_ID}), vai ser atualizada" || echo 'ainda não existe, vai ser criada')"
   echo "  HEARTBEAT_URL $([[ -n "${HEARTBEAT_URL:-}" ]] && echo definido || echo 'não definido (sem alertas por email)')"
   echo "  POSTHOG_KEY $([[ -n "${POSTHOG_KEY:-}" ]] && echo "definido (${POSTHOG_HOST:-https://eu.i.posthog.com})" || echo 'não definido (sem estatísticas de visitas)')"
   exit 0
 fi
 
-echo "→ A construir a imagem ${IMAGE} no NAS (na primeira vez demora vários minutos)"
+echo "→ A construir a imagem ${IMAGE} (na primeira vez demora vários minutos)"
 BUILD_LOG="$TMP/build.log"
 api -N -X POST -H "Content-Type: application/x-tar" \
   --data-binary @"$TMP/context.tar.gz" \
@@ -171,7 +162,7 @@ stack_request() { # método, URL; corpo JSON no stdin
 
 deploy_stack() {
   if [[ -z "$STACK_ID" ]]; then
-    echo "→ A criar a stack ${STACK} (MongoDB ${MONGO_IMAGE} + aplicação na porta ${HOST_PORT})"
+    echo "→ A criar a stack ${STACK}"
     STACK_ID="$(jq -n --arg name "$STACK" --rawfile file "$COMPOSE_FILE" --argjson env "$STACK_ENV" \
       '{name: $name, stackFileContent: $file, env: $env}' |
       stack_request POST "${PORTAINER_URL}/api/stacks/create/standalone/string?endpointId=${PORTAINER_ENDPOINT_ID}")"
@@ -226,7 +217,7 @@ while (( SECONDS < deadline )); do
   sleep 5
 done
 if [[ "$status" == "healthy" ]]; then
-  echo "✓ Publicado. A stack ${STACK} está a servir na porta ${HOST_PORT} do NAS."
+  echo "✓ Publicado. A stack ${STACK} está a servir."
   echo "  Se a base de dados estava vazia, a primeira sincronização com a AR já começou (alguns minutos)."
 else
   echo "A aplicação arrancou mas está '${status}' ao fim de 4 min. Ver os registos no Portainer: stack ${STACK} → app → Logs." >&2
