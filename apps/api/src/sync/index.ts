@@ -11,11 +11,13 @@ import { fetchDreSerie1 } from "../sources/dre.js";
 import { fetchParliamentFromOpenData } from "../sources/opendata.js";
 import type { ParliamentSnapshot } from "../sources/types.js";
 import { deriveState } from "./status.js";
+import { extractOfficialTexts, TEXTS_PER_RUN } from "./texts.js";
 
 const log = logger("sync");
 const BATCH = 250;
 
-type Job = "parliament" | "dre" | "composition";
+/** "texts" fica fora da frescura (/api/status): um atraso nos textos não torna os dados antigos. */
+type Job = "parliament" | "dre" | "composition" | "texts";
 
 async function inBatches<T>(ops: T[], write: (batch: T[]) => Promise<unknown>) {
   for (let i = 0; i < ops.length; i += BATCH) await write(ops.slice(i, i + BATCH));
@@ -178,6 +180,12 @@ export function syncComposition() {
   });
 }
 
+// --- Texto oficial das leis (artigo 1.º) ----------------------------------------------
+
+export function syncTexts(limit = TEXTS_PER_RUN) {
+  return tracked("texts", async () => ({ provider: "ar" as const, stats: await extractOfficialTexts(limit), dataAsOf: null }));
+}
+
 // --- Orquestração ----------------------------------------------------------------
 
 let running: Promise<void> | null = null;
@@ -190,7 +198,11 @@ async function syncAll() {
   }
   const results = await Promise.allSettled([syncParliament(), syncDre(), syncComposition()]);
   // Depois da AR, voltar a tentar ligar atos do DR a diplomas acabados de chegar.
-  if (results[0].status === "fulfilled") await linkDreActsToDiplomas();
+  if (results[0].status === "fulfilled") {
+    await linkDreActsToDiplomas();
+    // Só depois da AR (já libertou a memória do ficheiro grande) e sem contar para o resultado.
+    await syncTexts().catch(() => {});
+  }
   const failed = results.filter((r) => r.status === "rejected");
   if (failed.length === results.length) throw new Error("todas as sincronizações falharam");
 }

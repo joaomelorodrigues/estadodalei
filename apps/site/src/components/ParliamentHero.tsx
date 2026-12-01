@@ -5,7 +5,7 @@ import { buildSeats, countStates, type Seat, type SeatState } from "@/lib/hemicy
 import { partyVotes } from "@/lib/adapt";
 import { formatDate } from "@/lib/format";
 import { Hemicycle3D } from "@/components/Hemicycle3D";
-import { ProposalInfoModal } from "@/components/ProposalInfoModal";
+import { ProposalInfoModal, SaberMaisButton } from "@/components/ProposalInfoModal";
 import { shortAuthor } from "@/lib/authors";
 import { ChevronLeft, ChevronRight, Info } from "lucide-react";
 
@@ -551,14 +551,7 @@ export function ParliamentHero({
               </div>
 
               <div className="shrink-0 bg-white px-4 py-4 text-center sm:px-6 short:py-2.5 max-sm:shorter:py-2">
-                <button
-                  type="button"
-                  data-no-drag
-                  onClick={() => setDetailOpen(true)}
-                  className="cursor-pointer text-sm font-bold text-[#135BFF] hover:underline"
-                >
-                  saber mais
-                </button>
+                <SaberMaisButton data-no-drag onClick={() => setDetailOpen(true)} />
               </div>
               {detailOpen ? <ProposalInfoModal proposal={activeProposal} onClose={closeDetail} /> : null}
               </>

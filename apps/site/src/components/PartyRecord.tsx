@@ -16,8 +16,7 @@ import type {
 } from "@estadodalei/shared";
 import { partyMeta } from "@/data/groups";
 import { shortAuthor } from "@/lib/authors";
-import { PartyIcon, PARTY_ICONS } from "@/components/PartyIcon";
-import { formatDate } from "@/lib/format";
+import { PartyLogo } from "@/components/PartyChip";
 
 type Tab = "propostas" | "votos";
 type View = "total" | "mensal";
@@ -41,8 +40,6 @@ const POSITIONS = [
 // Verde e vermelho validados para daltonismo (ΔE ≥ 8); nunca ficam lado a lado sem separação.
 const GREEN = OUTCOMES[0].color;
 const RED = OUTCOMES[2].color;
-
-const capitalize = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
 
 const pct = (n: number, total: number) => (total > 0 ? Math.round((n / total) * 100) : 0);
 
@@ -88,13 +85,7 @@ function PartyLabel({ party, seats }: { party: string; seats: number }) {
   const meta = partyMeta(party);
   return (
     <div className="flex min-w-0 items-center gap-2.5" title={meta.name}>
-      <span className="flex size-8 shrink-0 items-center justify-center overflow-hidden rounded-lg bg-white p-1 ring-1 ring-[#E4ECFC]">
-        {PARTY_ICONS.has(party) ? (
-          <PartyIcon code={party} />
-        ) : (
-          <span className="size-3 rounded-full" style={{ backgroundColor: meta.color }} />
-        )}
-      </span>
+      <PartyLogo code={party} className="size-8 rounded-lg p-1 ring-1 ring-[#E4ECFC]" />
       <span className="min-w-0">
         <span className="block truncate text-sm font-extrabold text-[#0A1D56]">{party}</span>
         <span className="block truncate text-[11px] font-semibold text-[#5B6A90]">
@@ -548,50 +539,53 @@ export function PartyRecord({ record }: { record: PartyRecordDTO }) {
   const parties = record.parties.filter((p) => p.seats > 0);
   const hasMonthly = (record.months?.length ?? 0) > 0 && (record.monthly?.length ?? 0) > 0;
   const monthly = hasMonthly && view === "mensal";
-  const currentMonth = hasMonthly ? record.months.at(-1)! : null;
 
-  const tabClass = (active: boolean) =>
-    `cursor-pointer rounded-full px-4 py-2 text-sm font-bold transition-colors ${
-      active ? "bg-[#135BFF] text-white" : "bg-white text-[#4C5D85] ring-1 ring-[#E4ECFC] hover:text-[#0A1D56]"
+  const filterClass = (active: boolean) =>
+    `cursor-pointer rounded-full px-3 py-1.5 text-xs font-bold transition-colors sm:text-sm ${
+      active ? "bg-[#0A1D56] text-white" : "text-[#4C5D85] hover:text-[#0A1D56]"
     }`;
 
   return (
-    <section id="balanco-partidos" aria-labelledby="balanco-partidos-titulo" className="bg-[#F5F8FF] text-[#0A1D56]">
+    <section id="balanco-partidos" aria-labelledby="balanco-partidos-titulo" className="scroll-mt-16 border-t border-[#E4ECFC] bg-[#F5F8FF] text-[#0A1D56]">
       <div className="mx-auto w-full max-w-6xl px-3 py-12 sm:px-6 sm:py-16 lg:px-8">
-        <h2 id="balanco-partidos-titulo" className="font-editorial text-2xl font-extrabold sm:text-3xl">
+        <h2 id="balanco-partidos-titulo" className="text-center font-editorial text-2xl font-extrabold sm:text-3xl">
           O balanço de cada partido
         </h2>
-        <p className="mt-2 max-w-2xl text-sm leading-relaxed text-[#4C5D85] sm:text-base">
+        <p className="mx-auto mt-2 max-w-2xl text-center text-sm leading-relaxed text-[#4C5D85] sm:text-base">
           Quantas leis cada partido propôs e o que lhes aconteceu, e como votou nas leis que foram a votos.
         </p>
 
-        <div className="mt-6 flex flex-wrap items-center justify-between gap-3">
-        <div className="flex flex-wrap gap-2" role="tablist" aria-label="Balanço por partido">
-          <button
-            type="button"
-            role="tab"
-            id="balanco-tab-propostas"
-            aria-selected={tab === "propostas"}
-            aria-controls="balanco-painel"
-            onClick={() => setTab("propostas")}
-            className={tabClass(tab === "propostas")}
+        <div className="mt-6 flex flex-wrap items-center justify-center gap-3">
+          <div
+            className="inline-flex flex-wrap rounded-2xl bg-secondary p-1 sm:rounded-full"
+            role="tablist"
+            aria-label="Balanço por partido"
           >
-            Leis que propôs
-          </button>
-          <button
-            type="button"
-            role="tab"
-            id="balanco-tab-votos"
-            aria-selected={tab === "votos"}
-            aria-controls="balanco-painel"
-            onClick={() => setTab("votos")}
-            className={tabClass(tab === "votos")}
-          >
-            Como votou
-          </button>
-        </div>
+            <button
+              type="button"
+              role="tab"
+              id="balanco-tab-propostas"
+              aria-selected={tab === "propostas"}
+              aria-controls="balanco-painel"
+              onClick={() => setTab("propostas")}
+              className={filterClass(tab === "propostas")}
+            >
+              Leis que propôs
+            </button>
+            <button
+              type="button"
+              role="tab"
+              id="balanco-tab-votos"
+              aria-selected={tab === "votos"}
+              aria-controls="balanco-painel"
+              onClick={() => setTab("votos")}
+              className={filterClass(tab === "votos")}
+            >
+              Como votou
+            </button>
+          </div>
           {hasMonthly ? (
-            <div className="inline-flex rounded-full bg-white p-1 ring-1 ring-[#E4ECFC]" role="group" aria-label="Período">
+            <div className="inline-flex flex-wrap rounded-2xl bg-secondary p-1 sm:rounded-full" role="group" aria-label="Período">
               {(
                 [
                   ["total", "Total"],
@@ -603,9 +597,7 @@ export function PartyRecord({ record }: { record: PartyRecordDTO }) {
                   type="button"
                   aria-pressed={view === key}
                   onClick={() => setView(key)}
-                  className={`cursor-pointer rounded-full px-3.5 py-1.5 text-xs font-bold transition-colors sm:text-sm ${
-                    view === key ? "bg-[#0A1D56] text-white" : "text-[#4C5D85] hover:text-[#0A1D56]"
-                  }`}
+                  className={filterClass(view === key)}
                 >
                   {text}
                 </button>
@@ -695,37 +687,6 @@ export function PartyRecord({ record }: { record: PartyRecordDTO }) {
             </>
           )}
         </div>
-
-        <p className="mt-4 max-w-3xl text-xs leading-relaxed text-[#5B6A90]">
-          {monthly && tab === "propostas" ? (
-            <>
-              Cada lei conta no mês em que foi decidida: a votação final global, nas aprovadas, ou a votação que a
-              chumbou. Todos os partidos estão na mesma escala. As leis do Governo e de outros autores estão na vista
-              «Total».{currentMonth ? <> {capitalize(monthLong(currentMonth))} ainda está a decorrer.</> : null}
-            </>
-          ) : monthly ? (
-            <>
-              Cada coluna é o número de votações decisivas desse mês (a votação final global ou, nas leis chumbadas, a
-              votação na generalidade), dividido pelo sentido de voto do partido. Todos os partidos estão na mesma
-              escala. Meses sem coluna não têm votações decisivas com o sentido
-              de voto publicado{record.votesUntil ? <>; os dados vão até {formatDate(record.votesUntil)}</> : null}.
-            </>
-          ) : tab === "propostas" ? (
-            <>
-              Projetos de lei apresentados por cada grupo parlamentar desde o início da legislatura. Uma lei proposta por
-              vários partidos conta para cada um. «Aprovadas» inclui as já publicadas em Diário da República. O Governo
-              apresenta as suas leis como propostas de lei, em «Outros autores».
-            </>
-          ) : (
-            <>
-              Sentido de voto de cada partido na votação decisiva de {record.votedLaws} leis de todos os autores: a votação
-              final global ou, nas leis chumbadas, a votação na generalidade
-              {record.votesUntil ? <>, até {formatDate(record.votesUntil)}</> : null}. A Assembleia da República publica o
-              detalhe das votações com algum atraso.
-            </>
-          )}{" "}
-          Fonte: dados abertos da Assembleia da República.
-        </p>
       </div>
     </section>
   );

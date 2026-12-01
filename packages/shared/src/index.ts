@@ -86,6 +86,19 @@ export const PARTIES: Record<string, { name: string; color: string }> = {
   JPP: { name: "Juntos pelo Povo", color: "#15803D" },
 };
 
+/** Ordem aproximada dos grupos no hemiciclo, da esquerda para a direita. */
+export const SEATING_ORDER: string[] = ["PCP", "BE", "L", "PAN", "PS", "JPP", "PSD", "CDS-PP", "IL", "CH"];
+
+/** Partidos por ordem da bancada; os que não estão na lista vão no fim, pela ordem dada. */
+export function bySeating(parties: Iterable<string>): string[] {
+  const list = [...new Set(parties)];
+  const rank = (p: string) => {
+    const i = SEATING_ORDER.indexOf(p);
+    return i === -1 ? SEATING_ORDER.length + list.indexOf(p) : i;
+  };
+  return list.sort((a, b) => rank(a) - rank(b));
+}
+
 // ---------------------------------------------------------------------------
 // DTOs da API
 // ---------------------------------------------------------------------------
@@ -186,6 +199,21 @@ export interface ExplanationDTO {
   reviewedAt: string | null;
 }
 
+/**
+ * O que a lei diz que faz: o artigo 1.º ("Objeto"), ou o artigo único, do texto entregue na AR, citado tal como
+ * está (encurtado com "(…)" quando é longo). Lido automaticamente do documento oficial; não é
+ * uma explicação nossa. É o texto inicial: a versão aprovada pode ter mudado na especialidade.
+ */
+export interface OfficialObjectDTO {
+  /** "Artigo 1.º" ou "Artigo único" (nas leis com um só artigo). */
+  article: string;
+  /** Título do artigo, ex.: "Objeto". */
+  heading: string | null;
+  text: string;
+  /** Documento de onde foi lido. */
+  sourceUrl: string;
+}
+
 export interface InitiativeSummaryDTO {
   id: string;
   legislature: string;
@@ -208,6 +236,8 @@ export interface InitiativeSummaryDTO {
   plainTitle: string | null;
   /** Explicação revista, quando existe. */
   explanation: ExplanationDTO | null;
+  /** Artigo 1.º do texto entregue, quando foi possível lê-lo. */
+  officialObject: OfficialObjectDTO | null;
   /** Áreas (ids de LAW_AREAS) pela comissão competente; só nas listas filtradas por área. */
   areas?: string[];
 }
@@ -328,12 +358,89 @@ export interface PartyMonthlyRowDTO {
   ausente: number[];
 }
 
+// ---------------------------------------------------------------------------
+// Como votam os partidos: cada lei e o sentido de voto de cada partido
+// ---------------------------------------------------------------------------
+
+export type VotePosition = "favor" | "abstencao" | "contra" | "ausente";
+
+/**
+ * Filtro pelo sentido de voto dos partidos escolhidos:
+ * - favor / contra / abstencao: todos votaram nesse sentido;
+ * - juntos: todos votaram no mesmo sentido (qualquer um);
+ * - divididos: votaram em sentidos diferentes;
+ * - todas: todas as leis em que os partidos escolhidos têm o voto publicado.
+ */
+export const PARTY_VOTE_POSITIONS = ["todas", "juntos", "favor", "contra", "abstencao", "divididos"] as const;
+export type PartyVotePosition = (typeof PARTY_VOTE_POSITIONS)[number];
+
+/** Filtro pelo estado da lei (o mesmo vocabulário das outras listas do site). */
+export const PARTY_VOTE_OUTCOMES = ["todas", "aprovadas", "em-curso", "chumbadas"] as const;
+export type PartyVoteOutcome = (typeof PARTY_VOTE_OUTCOMES)[number];
+
+/** Uma lei com o sentido de voto de cada partido na votação decisiva. */
+export interface PartyVoteLawDTO {
+  id: string;
+  code: string;
+  title: string;
+  plainTitle: string | null;
+  authorGroups: string[];
+  authorType: string | null;
+  status: InitiativeStatus;
+  stage: InitiativeStage;
+  /** A votação decisiva: a final global ou, nas leis chumbadas, a votação na generalidade. */
+  vote: { date: string | null; phase: string; result: string; unanimous: boolean };
+  positions: Record<string, VotePosition>;
+  /** Artigo 1.º do texto entregue, quando foi possível lê-lo. */
+  officialObject: OfficialObjectDTO | null;
+}
+
+export interface PartyVotesDTO extends Paginated<PartyVoteLawDTO> {
+  legislature: string;
+  /** Partidos escolhidos (pela ordem da bancada). */
+  parties: string[];
+  position: PartyVotePosition;
+  outcome: PartyVoteOutcome;
+  /** Leis em cada sentido de voto, dentro do estado escolhido. */
+  positionCounts: Record<PartyVotePosition, number>;
+  /** Leis em cada estado, dentro do sentido de voto escolhido. */
+  outcomeCounts: Record<PartyVoteOutcome, number>;
+  /** Data da votação mais recente considerada (a AR publica o detalhe com atraso). */
+  votesUntil: string | null;
+}
+
+/** Concordância entre dois partidos: em quantas leis votaram no mesmo sentido. */
+export interface PartyPairDTO {
+  a: string;
+  b: string;
+  /** Leis em que os dois votaram (sem ausências). */
+  both: number;
+  /** Leis em que votaram no mesmo sentido; `favor + contra + abstencao`. */
+  same: number;
+  favor: number;
+  contra: number;
+  abstencao: number;
+}
+
+export interface PartyAgreementDTO {
+  legislature: string;
+  /** Partidos com deputados, pela ordem em que se sentam no hemiciclo (esquerda → direita). */
+  parties: string[];
+  pairs: PartyPairDTO[];
+  /** Leis com votação decisiva e sentido de voto por partido publicado. */
+  votedLaws: number;
+  /** Dessas, as aprovadas por unanimidade. */
+  unanimous: number;
+  votesUntil: string | null;
+}
+
 export type SourceProvider = "ar" | "opendata" | "dre-rss";
 
 export type SyncJob = "parliament" | "dre" | "composition";
 
 export interface SyncRunDTO {
-  job: SyncJob;
+  /** "texts" (artigo 1.º das leis) não conta para a frescura dos dados. */
+  job: SyncJob | "texts";
   provider: SourceProvider | null;
   ok: boolean;
   startedAt: string;

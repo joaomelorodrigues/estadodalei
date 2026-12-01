@@ -26,6 +26,7 @@ import {
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { OfficialObjectDisclosure } from "@/components/OfficialObject";
 import { StatusBadge } from "@/components/StatusBadge";
 import { partyMeta } from "@/data/groups";
 import { toProposalStatus } from "@/lib/adapt";
@@ -90,12 +91,22 @@ const PAGE_SIZE = 20;
 /** Os campos de cada lei que a lista mostra. */
 export type LawItem = Pick<
   InitiativeSummaryDTO,
-  "id" | "title" | "plainTitle" | "areas" | "authorGroups" | "authorType" | "lastEvent" | "enteredAt" | "status" | "stage"
+  | "id"
+  | "title"
+  | "plainTitle"
+  | "areas"
+  | "authorGroups"
+  | "authorType"
+  | "lastEvent"
+  | "enteredAt"
+  | "status"
+  | "stage"
+  | "officialObject"
 >;
 
 export function toLawItem(s: LawItem): LawItem {
-  const { id, title, plainTitle, areas, authorGroups, authorType, lastEvent, enteredAt, status, stage } = s;
-  return { id, title, plainTitle, areas, authorGroups, authorType, lastEvent, enteredAt, status, stage };
+  const { id, title, plainTitle, areas, authorGroups, authorType, lastEvent, enteredAt, status, stage, officialObject } = s;
+  return { id, title, plainTitle, areas, authorGroups, authorType, lastEvent, enteredAt, status, stage, officialObject };
 }
 
 /** Caminho na API (sem /api) das leis de uma escolha de áreas, separador e página. */
@@ -426,6 +437,7 @@ export function LawsByArea({ data, initial }: LawsByAreaProps) {
                         <ArrowUpRight className="size-3" aria-hidden="true" />
                       </a>
                     </div>
+                    <OfficialObjectDisclosure value={s.officialObject} />
                   </li>
                 );
               })}

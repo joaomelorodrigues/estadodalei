@@ -1,17 +1,28 @@
 ---
-import type { CompositionDTO, HighlightsDTO, PartyRecordDTO } from "@estadodalei/shared";
+import type { CompositionDTO, HighlightsDTO, PartyAgreementDTO, PartyRecordDTO, PartyVotesDTO } from "@estadodalei/shared";
 import MainLayout from "@/layouts/MainLayout.astro";
 import ApiUnavailable from "@/components/ApiUnavailable.astro";
 import { ParliamentHero } from "@/components/ParliamentHero";
 import { PartyRecord } from "@/components/PartyRecord";
+import { PartyVotes, partyVotesQuery, stateFromSearch } from "@/components/PartyVotes";
 import { api } from "@/lib/api";
 import { toHeroProposal, toProposal } from "@/lib/adapt";
 
 let data: Awaited<ReturnType<typeof load>> | null = null;
 
-// Balanço por partido (secção abaixo do hero). Se falhar, a secção não aparece.
+// Balanço por partido (a seguir a «Como votam»). Se falhar, a secção não aparece.
 const partyRecordPromise = api<PartyRecordDTO>("/party-record").catch((err) => {
   console.error("[home] balanço por partido indisponível:", err);
+  return null;
+});
+
+// Como votam os partidos (logo a seguir ao hero). A escolha vem do endereço (?partidos=PS,PSD&sentido=…&estado=…),
+// para os links partilhados abrirem já com a lista certa. Se falhar, a secção não aparece.
+const partyVotesPromise = Promise.all([
+  api<PartyAgreementDTO>("/party-agreement"),
+  api<PartyVotesDTO>(partyVotesQuery(stateFromSearch(Astro.url.searchParams))),
+]).catch((err) => {
+  console.error("[home] votações por partido indisponíveis:", err);
   return null;
 });
 
@@ -36,7 +47,7 @@ try {
   console.error("[home] API indisponível:", err);
   Astro.response.status = 503;
 }
-const partyRecord = await partyRecordPromise;
+const [partyRecord, partyVotes] = await Promise.all([partyRecordPromise, partyVotesPromise]);
 Astro.response.headers.set("Cache-Control", "public, max-age=60");
 ---
 
@@ -66,6 +77,11 @@ Astro.response.headers.set("Cache-Control", "public, max-age=60");
     ) : (
       <ApiUnavailable />
     )
+  }
+  {
+    data && partyVotes ? (
+      <PartyVotes client:painted="visible" agreement={partyVotes[0]} initial={partyVotes[1]} />
+    ) : null
   }
   {data && partyRecord ? <PartyRecord client:painted="visible" record={partyRecord} /> : null}
 </MainLayout>

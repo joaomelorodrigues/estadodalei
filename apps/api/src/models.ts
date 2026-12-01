@@ -87,6 +87,30 @@ const explanationSchema = new Schema(
   { _id: false },
 );
 
+/**
+ * Artigo 1.º ("Objeto") do texto entregue na AR, citado tal como está (ver sources/initiativeText.ts).
+ * Escrito só pelo passo "texts" da sincronização, nunca à mão nem por um modelo de linguagem.
+ */
+const officialTextSchema = new Schema(
+  {
+    status: { type: String, enum: ["ok", "not-found", "error"], required: true },
+    /** "Artigo 1.º" ou "Artigo único". */
+    article: String,
+    heading: String,
+    text: String,
+    sourceUrl: String,
+    /** Nome do ficheiro na AR: se mudar, o texto volta a ser lido. */
+    sourceKey: String,
+    /** TEXT_EXTRACTOR_VERSION usada; se subir, o texto volta a ser lido. */
+    version: Number,
+    /** Tentativas falhadas seguidas (desiste ao fim de algumas). */
+    attempts: Number,
+    error: String,
+    extractedAt: Date,
+  },
+  { _id: false },
+);
+
 const initiativeSchema = new Schema(
   {
     _id: { type: String, required: true },
@@ -118,6 +142,7 @@ const initiativeSchema = new Schema(
     diplomaIds: [String],
 
     explanation: explanationSchema,
+    officialText: officialTextSchema,
     source: { provider: String, syncedAt: Date },
   },
   { timestamps: true, versionKey: false },
@@ -181,7 +206,7 @@ const compositionSchema = new Schema(
 
 const syncRunSchema = new Schema(
   {
-    job: { type: String, enum: ["parliament", "dre", "composition"], required: true },
+    job: { type: String, enum: ["parliament", "dre", "composition", "texts"], required: true },
     provider: String,
     ok: { type: Boolean, default: false },
     startedAt: { type: Date, required: true },

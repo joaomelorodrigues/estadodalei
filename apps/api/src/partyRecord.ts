@@ -84,7 +84,7 @@ function decisionDate(ini: Lean): string | null {
 }
 
 /** A votação decisiva mais recente (final global; na generalidade quando a lei foi chumbada). */
-function decisiveVote(votes: Lean[] | undefined): VoteDTO | null {
+export function decisiveVote(votes: Lean[] | undefined): VoteDTO | null {
   const decisive = (votes ?? [])
     .filter((v) => v.body !== "committee" && isDecisivePhase(v.phase ?? ""))
     .sort((a, b) => (a.date ?? "").localeCompare(b.date ?? "") || Number(a._id) - Number(b._id));

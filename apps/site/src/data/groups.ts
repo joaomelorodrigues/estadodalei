@@ -163,7 +163,7 @@ export const PARTY_META: Record<
 };
 
 /** Ordem aproximada dos grupos no hemiciclo, da esquerda para a direita. */
-export const SEATING_ORDER: string[] = ["PCP", "BE", "L", "PAN", "PS", "JPP", "PSD", "CDS-PP", "IL", "CH"];
+export { SEATING_ORDER } from "@estadodalei/shared";
 
 export function partyMeta(code: string): { name: string; color: string } {
   return (PARTY_META as Record<string, { name: string; color: string }>)[code] ?? { name: code, color: "#94A3B8" };
