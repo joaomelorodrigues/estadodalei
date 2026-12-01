@@ -1,20 +1,68 @@
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import type React from "react";
+import type { InitiativeSummaryDTO, OfficialObjectDTO, Paginated } from "@estadodalei/shared";
 import type { HeroProposal } from "@/data/types";
+import { OfficialObjectQuote } from "@/components/OfficialObject";
+import { toHeroProposal, toProposal } from "@/lib/adapt";
+import { shortAuthor } from "@/lib/authors";
 import { X } from "lucide-react";
 
+/** O que a janela mostra. O hero já traz tudo; uma lista pode trazer só o título e o artigo. */
+type ProposalInfo = Pick<
+  HeroProposal,
+  "id" | "author" | "plainTitle" | "kidTranslation" | "citizenSummary" | "beforeAfter" | "affectedGroups"
+> & { officialLinks: { parlamentoUrl: string } };
+
 interface ProposalInfoModalProps {
-  proposal: HeroProposal;
+  proposal: ProposalInfo;
   onClose: () => void;
+  /** Artigo 1.º já conhecido (as listas trazem-no). A janela mostra-o de imediato. */
+  officialObject?: OfficialObjectDTO | null;
+  /** A lista não traz a explicação revista; ao abrir, pede-se o resto da lei. */
+  loadExplanation?: boolean;
+}
+
+/** O mesmo botão do hero, usado também nas listas que abrem esta janela. */
+export function SaberMaisButton({
+  children = "saber mais",
+  className = "",
+  ...props
+}: React.ButtonHTMLAttributes<HTMLButtonElement>) {
+  return (
+    <button
+      type="button"
+      {...props}
+      className={`inline-flex cursor-pointer items-center rounded-full bg-[#135BFF] px-5 py-2 text-sm font-bold text-white shadow-[0_8px_20px_rgba(19,91,255,0.28)] hover:bg-[#0A4AE0] short:py-1.5 ${className}`}
+    >
+      {children}
+    </button>
+  );
 }
 
 /** Explicação da lei por cima do hemiciclo, sem sair da página. */
 export const ProposalInfoModal: React.FC<ProposalInfoModalProps> = (props) => {
   const closeRef = useRef<HTMLButtonElement>(null);
-  const clearText = props.proposal.kidTranslation.trim() || props.proposal.citizenSummary.trim();
-  const hook = props.proposal.shortHook.trim();
-  const showHook = Boolean(hook) && hook !== clearText;
+  const [loaded, setLoaded] = useState<ProposalInfo | null>(null);
+  const shown = loaded ?? props.proposal;
+  const author = shortAuthor(shown.author);
+  const clearText = shown.kidTranslation.trim() || shown.citizenSummary.trim();
+  // O artigo 1.º só é pedido quando a janela abre: as props do hero ficam leves (LCP).
+  const [official, setOfficial] = useState<OfficialObjectDTO | null>(props.officialObject ?? null);
+
+  useEffect(() => {
+    const controller = new AbortController();
+    fetch(`/api/initiatives?ids=${encodeURIComponent(props.proposal.id)}&pageSize=1`, { signal: controller.signal })
+      .then((res) => (res.ok ? (res.json() as Promise<Paginated<InitiativeSummaryDTO>>) : null))
+      .then((body) => {
+        const item = body?.items[0];
+        if (!item) return;
+        if (item.officialObject) setOfficial(item.officialObject);
+        if (props.loadExplanation) setLoaded(toHeroProposal(toProposal(item)));
+      })
+      .catch(() => {});
+    return () => controller.abort();
+  }, [props.proposal.id, props.loadExplanation]);
 
   useEffect(() => {
     closeRef.current?.focus();
@@ -41,12 +89,14 @@ export const ProposalInfoModal: React.FC<ProposalInfoModalProps> = (props) => {
       >
         <div className="flex items-start gap-3 border-b border-[#E4ECFC] px-5 py-4">
           <div className="min-w-0 flex-1">
-            <p className="text-xs font-semibold text-[#4C5D85]">
-              {props.proposal.code}
-              {props.proposal.author && props.proposal.author !== "—" ? ` · ${props.proposal.author}` : ""}
-            </p>
-            <h2 id="proposal-info-title" className="mt-1 font-editorial text-xl leading-snug font-extrabold">
-              {props.proposal.plainTitle}
+            <h2 id="proposal-info-title" className="font-editorial text-xl leading-snug font-extrabold">
+              {author ? (
+                <>
+                  <span className="text-[#135BFF]">{author}</span>
+                  <span className="text-[#B4C3E6]"> · </span>
+                </>
+              ) : null}
+              {shown.plainTitle}
             </h2>
           </div>
           <button
@@ -61,8 +111,6 @@ export const ProposalInfoModal: React.FC<ProposalInfoModalProps> = (props) => {
         </div>
 
         <div className="space-y-5 overflow-y-auto px-5 py-4">
-          {showHook ? <p className="text-sm leading-relaxed text-[#4C5D85]">{hook}</p> : null}
-
           {clearText ? (
             <section>
               <h3 className="text-xs font-bold tracking-wider text-[#135BFF] uppercase">Em português claro</h3>
@@ -70,11 +118,17 @@ export const ProposalInfoModal: React.FC<ProposalInfoModalProps> = (props) => {
             </section>
           ) : null}
 
-          {props.proposal.beforeAfter.length > 0 ? (
+          {official ? (
+            <section aria-label="O que diz a lei">
+              <OfficialObjectQuote value={official} />
+            </section>
+          ) : null}
+
+          {shown.beforeAfter.length > 0 ? (
             <section>
               <h3 className="text-xs font-bold tracking-wider text-[#135BFF] uppercase">O que muda</h3>
               <ul className="mt-2 space-y-2">
-                {props.proposal.beforeAfter.map((item) => (
+                {shown.beforeAfter.map((item) => (
                   <li key={item.topic} className="rounded-2xl bg-[#FAFBFD] px-3 py-2.5">
                     <p className="text-sm font-bold">{item.topic}</p>
                     <p className="mt-1 text-[13px] leading-snug text-[#4C5D85]">{item.before}</p>
@@ -85,11 +139,11 @@ export const ProposalInfoModal: React.FC<ProposalInfoModalProps> = (props) => {
             </section>
           ) : null}
 
-          {props.proposal.affectedGroups.length > 0 ? (
+          {shown.affectedGroups.length > 0 ? (
             <section>
               <h3 className="text-xs font-bold tracking-wider text-[#135BFF] uppercase">Quem muda</h3>
               <ul className="mt-2 space-y-2">
-                {props.proposal.affectedGroups.map((group) => (
+                {shown.affectedGroups.map((group) => (
                   <li key={group.groupId}>
                     <p className="text-sm font-bold">{group.label}</p>
                     <p className="text-[13px] leading-snug text-[#4C5D85]">{group.consequence}</p>
@@ -100,7 +154,7 @@ export const ProposalInfoModal: React.FC<ProposalInfoModalProps> = (props) => {
           ) : null}
 
           <a
-            href={props.proposal.officialLinks.parlamentoUrl}
+            href={shown.officialLinks.parlamentoUrl}
             target="_blank"
             rel="noopener noreferrer"
             className="inline-flex text-sm font-bold text-[#135BFF] hover:underline"

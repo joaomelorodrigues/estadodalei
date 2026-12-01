@@ -16,12 +16,14 @@ A cada 3 horas, a sincronização descarrega os dados abertos das fontes oficiai
 | open-data.pt | Reserva automática | Cópia normalizada dos mesmos dados. Não liga diplomas a iniciativas (as ligações existentes mantêm-se). |
 | Diário da República, RSS da 1.ª série | Atos publicados | O feed só tem os atos do dia; o histórico acumula-se com sincronizações regulares. |
 | open-data.pt, mandatos da legislatura | Composição do Parlamento | Lugares atuais por grupo (mandatos efetivos), usados no hemiciclo. |
+| AR, texto de cada projeto e proposta de lei (PDF) | "O que diz a lei" | Artigo 1.º ("Objeto") ou artigo único, citado tal como está. Cada documento é lido uma vez; até 150 por execução. |
 
 - A sincronização corre segundo `SYNC_CRON` (por omissão, de 3 em 3 horas). Pode ser forçada com `pnpm sync` ou com `POST /api/admin/sync` (cabeçalho `Authorization: Bearer $ADMIN_TOKEN`).
 - `SYNC_PROVIDER=opendata` força a fonte de reserva (útil para testar).
 - Cada execução fica registada na coleção `syncruns` e aparece em `GET /api/meta`.
 - O estado e a fase de cada iniciativa são calculados em [apps/api/src/sync/status.ts](apps/api/src/sync/status.ts) a partir das fases e votações oficiais.
 - A AR publica o detalhe das votações com algumas semanas de atraso. Quando há uma votação sem resultado publicado, a iniciativa fica marcada com `voteResultPending`.
+- Depois da AR, a sincronização lê o artigo 1.º do texto das leis que ainda não foram lidas ([apps/api/src/sources/initiativeText.ts](apps/api/src/sources/initiativeText.ts)) e guarda-o em `officialText`. Na primeira vez, `pnpm texts --all` lê-as todas de uma vez (cerca de 15 min). Este passo não conta para `GET /api/status`.
 
 ## Estrutura do código
 
@@ -57,6 +59,8 @@ As contribuições são bem-vindas.
 
 Os factos (estado, votações, datas, autores) vêm sempre das fontes, nunca de texto escrito à mão ou gerado por IA. As explicações em linguagem simples ficam no campo `explanation` da iniciativa e só aparecem no site com `status: "approved"`, ou seja, depois de revistas por uma pessoa. A sincronização nunca altera esse campo.
 
+"O que diz a lei" não é uma explicação: é o artigo 1.º do texto entregue na AR, entre aspas e com ligação para o documento. É o texto inicial, por isso o site avisa que a versão aprovada pode ter mudado.
+
 Sem explicação revista, o site mostra só os dados oficiais (título, fases, votações, documentos). As secções editoriais aparecem automaticamente quando a explicação existe:
 
 | Campo de `explanation` | Onde aparece |
@@ -88,6 +92,8 @@ db.initiatives.updateOne({ _id: "315160" }, { $set: { explanation: {
 | `GET /api/initiatives/:id` | Detalhe com fases, votações, diplomas e atos do DR |
 | `GET /api/highlights?limit=` | Leis por aprovar (já passaram na generalidade), aprovadas e chumbadas, com a votação decisiva e os totais |
 | `GET /api/party-record` | Balanço por partido na legislatura: leis propostas e o destino delas, sentido de voto, e a evolução mês a mês |
+| `GET /api/party-agreement` | Quem vota com quem: para cada par de partidos, em quantas leis votaram no mesmo sentido (a favor, contra, abstenção) |
+| `GET /api/party-votes?parties=PS,PSD&position=todas\|juntos\|favor\|contra\|abstencao\|divididos&outcome=todas\|aprovadas\|em-curso\|chumbadas&page=` | Leis pelo sentido de voto dos partidos escolhidos na votação decisiva, com as contagens de cada filtro |
 | `GET /api/composition` | Lugares atuais por grupo parlamentar |
 | `GET /api/dre?date=AAAA-MM-DD` | Atos do Diário da República de um dia |
 | `GET /api/meta` | Estado das sincronizações |

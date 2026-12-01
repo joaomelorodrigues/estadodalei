@@ -9,12 +9,14 @@ import {
   type InitiativeStage,
   type InitiativeStatus,
   type InitiativeSummaryDTO,
+  type OfficialObjectDTO,
   type PublicationDTO,
   type SourceProvider,
   type SyncRunDTO,
   type VoteDTO,
   type VoteSideDTO,
 } from "@estadodalei/shared";
+import { shortenObject } from "./sources/initiativeText.js";
 import { isDecisivePhase } from "./sync/status.js";
 
 /* Os documentos chegam via .lean(): objetos simples com campos possivelmente ausentes. */
@@ -131,6 +133,18 @@ export function toExplanation(doc: Lean): ExplanationDTO | null {
   };
 }
 
+/**
+ * Artigo 1.º lido do texto oficial. Depois de uma falha a reler, mantém-se o texto lido antes
+ * (status "error" com text), que continua a ser o texto oficial da iniciativa.
+ */
+export function toOfficialObject(doc: Lean): OfficialObjectDTO | null {
+  const t = doc.officialText;
+  const text = str(t?.text);
+  const sourceUrl = str(t?.sourceUrl);
+  if (!text || !sourceUrl || (t.status !== "ok" && t.status !== "error")) return null;
+  return { article: str(t.article) ?? "Artigo 1.º", heading: str(t.heading), text: shortenObject(text), sourceUrl };
+}
+
 export const toSummary = (doc: Lean): InitiativeSummaryDTO => {
   const explanation = toExplanation(doc);
   return {
@@ -160,6 +174,7 @@ export const toSummary = (doc: Lean): InitiativeSummaryDTO => {
       : null,
     plainTitle: explanation?.plainTitle ?? null,
     explanation,
+    officialObject: toOfficialObject(doc),
   };
 };
 

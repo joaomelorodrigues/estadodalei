@@ -2,6 +2,8 @@ import crypto from "node:crypto";
 import {
   LAW_AREAS,
   normalizeSearch,
+  PARTY_VOTE_OUTCOMES,
+  PARTY_VOTE_POSITIONS,
   STAGES,
   STATUS_META,
   TYPE_GROUPS,
@@ -23,6 +25,7 @@ import { config } from "./config.js";
 import { getFreshness } from "./freshness.js";
 import { getLegislature } from "./legislature.js";
 import { getPartyRecord } from "./partyRecord.js";
+import { getPartyAgreement, getPartyVotes } from "./partyVotes.js";
 import { areaFilter, areasById, getAreas } from "./areas.js";
 import { Composition, Diploma, DreAct, Initiative, SyncRun } from "./models.js";
 import { keyVote, toDetail, toDiploma, toDreAct, toSummary, toSyncRun, toVote } from "./serializers.js";
@@ -220,6 +223,32 @@ api.get("/composition", cache(300), async (_req, res) => {
 /** Balanço por partido: leis propostas (aprovadas, chumbadas, em curso) e sentido de voto. */
 api.get("/party-record", cache(300), async (_req, res) => {
   res.json(await getPartyRecord(getLegislature()));
+});
+
+// --- Como votam os partidos --------------------------------------------------------
+
+/** Quem vota com quem: em quantas leis cada par de partidos votou no mesmo sentido. */
+api.get("/party-agreement", cache(300), async (_req, res) => {
+  res.json(await getPartyAgreement(getLegislature()));
+});
+
+const partyVotesQuery = z.object({
+  /** Partidos escolhidos (ex.: PS,PSD); os que não têm deputados são ignorados. */
+  parties: csv(z.string().regex(/^[A-Za-z-]{1,12}$/), 12).default([]),
+  position: z.enum(PARTY_VOTE_POSITIONS).default("todas"),
+  outcome: z.enum(PARTY_VOTE_OUTCOMES).default("todas"),
+  page: z.coerce.number().int().min(1).max(10_000).default(1),
+  pageSize: z.coerce.number().int().min(1).max(50).default(20),
+});
+
+/** Leis pelo sentido de voto dos partidos escolhidos (a favor, contra, juntos, divididos…). */
+api.get("/party-votes", cache(300), async (req, res) => {
+  const parsed = partyVotesQuery.safeParse(req.query);
+  if (!parsed.success) {
+    res.status(400).json({ error: "Parâmetros inválidos", details: parsed.error.issues });
+    return;
+  }
+  res.json(await getPartyVotes(getLegislature(), parsed.data));
 });
 
 // --- Resumo "Hoje" ---------------------------------------------------------------
