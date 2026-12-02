@@ -13,7 +13,7 @@ for (const candidate of [path.resolve(process.cwd(), ".env"), path.resolve(proce
 const schema = z.object({
   NODE_ENV: z.string().default("development"),
   PORT: z.coerce.number().int().positive().default(4000),
-  MONGODB_URI: z.string().default("mongodb://127.0.0.1:27018/estadodalei"),
+  MONGODB_URI: z.string().default("mongodb://127.0.0.1:20100/estadodalei"),
   /** "auto" (deteta a mais recente publicada pela AR) ou uma legislatura fixa em numeração romana (ex.: XVII). */
   LEGISLATURE: z
     .string()

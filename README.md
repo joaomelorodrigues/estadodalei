@@ -46,7 +46,7 @@ pnpm dev     # arranca o MongoDB no Docker; API em :4000 e site em :4321, com re
 pnpm sync    # sincronização manual, se a base de dados estiver vazia (cerca de 30 s)
 ```
 
-Para ver a base de dados (por exemplo, no MongoDB Compass): `mongodb://127.0.0.1:27018`, base de dados `estadodalei`. O MongoDB só aceita ligações da própria máquina (`127.0.0.1`), porque não tem palavra-passe.
+Para ver a base de dados (por exemplo, no MongoDB Compass): `mongodb://127.0.0.1:20100`, base de dados `estadodalei`. O MongoDB só aceita ligações da própria máquina (`127.0.0.1`), porque não tem palavra-passe.
 
 ## Contribuir
 
@@ -138,11 +138,11 @@ Limite conhecido: o feed do Diário da República só tem os atos do próprio di
 O MongoDB não abre ficheiros de dados de versões muito diferentes (ex.: 4.4 → 9.0). Para mudar de versão, copiar os dados e restaurá-los num volume novo:
 
 ```sh
-mongodump --uri mongodb://127.0.0.1:27018/estadodalei --archive=estadodalei.archive
+mongodump --uri mongodb://127.0.0.1:20100/estadodalei --archive=estadodalei.archive
 docker compose rm -sf mongo && docker volume rm estadodalei_mongo-data
 # mudar MONGO_IMAGE no docker-compose.yml
 docker compose up -d --wait mongo
-mongorestore --uri mongodb://127.0.0.1:27018 --archive=estadodalei.archive
+mongorestore --uri mongodb://127.0.0.1:20100 --archive=estadodalei.archive
 ```
 
 Tudo, exceto as explicações revistas, também se reconstrói com uma sincronização (`pnpm sync`).
