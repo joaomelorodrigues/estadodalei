@@ -6,7 +6,7 @@
  * (/?partidos=PS,PSD#como-votam), para se poder partilhar.
  */
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
-import { ArrowUpRight, RotateCcw } from "lucide-react";
+import { ArrowUpRight, Check, RotateCcw } from "lucide-react";
 import {
   bySeating,
   PARTIES,
@@ -21,7 +21,7 @@ import {
 } from "@estadodalei/shared";
 import { Button } from "@/components/ui/button";
 import { ProposalInfoModal, SaberMaisButton } from "@/components/ProposalInfoModal";
-import { PartyChip, PARTY_CHIP_COLORS } from "@/components/PartyChip";
+import { PartyChip } from "@/components/PartyChip";
 import { partyMeta } from "@/data/groups";
 import { shortAuthor } from "@/lib/authors";
 import { formatDate } from "@/lib/format";
@@ -91,11 +91,11 @@ function partyList(codes: string[]): string {
 const plural = (n: number, one: string, many: string) => `${n} ${n === 1 ? one : many}`;
 const pct = (n: number, total: number) => (total > 0 ? Math.round((n / total) * 100) : 0);
 
-const POSITION_META: Record<VotePosition, { label: string; dot: string; pill: string }> = {
-  favor: { label: "A favor", dot: "#059669", pill: "bg-[#ECFDF5] text-[#047857]" },
-  abstencao: { label: "Abstenção", dot: "#F59E0B", pill: "bg-[#FFFBEB] text-[#B45309]" },
-  contra: { label: "Contra", dot: "#F43F5E", pill: "bg-[#FFF1F2] text-[#BE123C]" },
-  ausente: { label: "Ausente", dot: "#CBD5E1", pill: "bg-[#F1F5F9] text-[#4C5D85]" },
+const POSITION_META: Record<VotePosition, { label: string; dot: string }> = {
+  favor: { label: "A favor", dot: "#059669" },
+  abstencao: { label: "Abstenção", dot: "#F59E0B" },
+  contra: { label: "Contra", dot: "#F43F5E" },
+  ausente: { label: "Ausente", dot: "#CBD5E1" },
 };
 const POSITION_ORDER: VotePosition[] = ["favor", "abstencao", "contra", "ausente"];
 
@@ -139,7 +139,7 @@ function titleAuthor(law: PartyVoteLawDTO): string | null {
   return shortAuthor(law.authorType);
 }
 
-function VoteLine({ law, parties, selected }: { law: PartyVoteLawDTO; parties: string[]; selected: string[] }) {
+function VoteLine({ law, parties }: { law: PartyVoteLawDTO; parties: string[] }) {
   const groups = POSITION_ORDER.map((pos) => [pos, parties.filter((p) => law.positions[p] === pos)] as const).filter(
     ([, list]) => list.length > 0,
   );
@@ -156,7 +156,7 @@ function VoteLine({ law, parties, selected }: { law: PartyVoteLawDTO; parties: s
               <PartyChip
                 code={p}
                 size="sm"
-                colors={`${POSITION_META[pos].pill} ${selected.includes(p) ? "ring-[1.5px] ring-current" : ""}`}
+                colors="text-[#0A1D56]"
               />
             </dd>
           ))}
@@ -227,7 +227,7 @@ function LawTitle({ author, title }: { author: string | null; title: string }) {
   );
 }
 
-function LawItem({ law, parties, selected }: { law: PartyVoteLawDTO; parties: string[]; selected: string[] }) {
+function LawItem({ law, parties }: { law: PartyVoteLawDTO; parties: string[] }) {
   const voteDate = formatDate(law.vote.date);
   const author = titleAuthor(law);
   const status = HERO_STATUS[law.status];
@@ -244,7 +244,7 @@ function LawItem({ law, parties, selected }: { law: PartyVoteLawDTO; parties: st
       </div>
       <LawTitle author={author} title={law.plainTitle ?? law.title} />
       <div className="mt-3 flex flex-wrap items-end justify-between gap-x-4 gap-y-2">
-        <VoteLine law={law} parties={parties} selected={selected} />
+        <VoteLine law={law} parties={parties} />
         {law.officialObject ? null : (
           <a
             href={parlamentoInitiativeUrl(law.id)}
@@ -454,18 +454,27 @@ export function PartyVotes({ agreement, initial }: { agreement: PartyAgreementDT
                   {agreement.parties.map((p) => {
                     const on = state.parties.includes(p);
                     return (
-                      <button
+                      <label
                         key={p}
-                        type="button"
-                        aria-pressed={on}
-                        onClick={() => toggle(p)}
-                        className="cursor-pointer rounded-full focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#135BFF]"
+                        className={`inline-flex cursor-pointer items-center gap-2 rounded-full py-1 pl-2.5 pr-1 ring-1 transition-colors focus-within:outline-2 focus-within:outline-offset-2 focus-within:outline-[#135BFF] ${
+                          on ? "bg-[#E8F0FF] ring-[#135BFF]" : "bg-white ring-[#C9D4EA] hover:ring-[#135BFF]/50"
+                        }`}
                       >
-                        <PartyChip
-                          code={p}
-                          colors={on ? PARTY_CHIP_COLORS.selected : `${PARTY_CHIP_COLORS.normal} hover:ring-[#135BFF]/50`}
+                        <input
+                          type="checkbox"
+                          checked={on}
+                          onChange={() => toggle(p)}
+                          aria-label={partyMeta(p).name}
+                          className="peer sr-only"
                         />
-                      </button>
+                        <span
+                          aria-hidden="true"
+                          className="flex size-5 shrink-0 items-center justify-center rounded-[5px] border-2 border-[#5C6F96] bg-white text-transparent peer-checked:border-[#135BFF] peer-checked:bg-[#135BFF] peer-checked:text-white"
+                        >
+                          <Check className="size-3.5" strokeWidth={3} />
+                        </span>
+                        <PartyChip code={p} colors="bg-transparent text-[#0A1D56]" className="!py-0 !pl-0 !pr-3" />
+                      </label>
                     );
                   })}
                 </div>
@@ -516,7 +525,7 @@ export function PartyVotes({ agreement, initial }: { agreement: PartyAgreementDT
             ) : (
               <ul className={`grid grid-cols-1 gap-3 transition-opacity sm:grid-cols-2 ${loading && data.page === 1 ? "opacity-60" : ""}`} aria-busy={loading}>
                 {data.items.map((law) => (
-                  <LawItem key={law.id} law={law} parties={agreement.parties} selected={state.parties} />
+                  <LawItem key={law.id} law={law} parties={agreement.parties} />
                 ))}
               </ul>
             )}
