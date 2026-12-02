@@ -341,7 +341,9 @@ export function ParliamentHero({
   }
 
   return (
-    <section ref={sectionRef} className="hero-fit flex flex-col bg-[#135BFF] text-white">
+    <section ref={sectionRef} className="hero-fit relative isolate flex flex-col bg-[#135BFF] text-white">
+      {/* Foto do plenário por trás do cartão (só a partir de lg; ver .hero-photo). */}
+      <div aria-hidden="true" className="hero-photo pointer-events-none absolute inset-0 -z-10" />
       <div className="mx-auto flex min-h-0 w-full max-w-6xl flex-col px-3 py-[clamp(0.75rem,3svh,1.5rem)] short:py-2 sm:px-6 sm:py-[clamp(1rem,7svh,4rem)] sm:short:py-[clamp(0.75rem,3svh,1.5rem)] lg:px-8">
         <div className="mx-auto flex min-h-0 w-full flex-col">
             <div data-fit-box className="flex min-h-0 flex-col overflow-hidden rounded-[24px] bg-white text-[#0A1D56] civic-capsule sm:rounded-[28px]">

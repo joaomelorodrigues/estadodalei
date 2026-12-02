@@ -113,6 +113,26 @@
   max-height: calc(100svh - var(--site-header-h));
 }
 
+/*
+  Foto de fundo do hero: o plenário da Assembleia (ver scripts/hero-photo.mjs, que diz a
+  origem e a licença). Vem a preto e branco e ganha o azul do hero com o "luminosity".
+  A máscara deixa-a nítida à esquerda e vai-a tornando transparente para a direita,
+  até ficar só o azul.
+  Só a partir de lg: abaixo disso o cartão ocupa quase toda a largura e a foto mal se via.
+  Fora desta media query a regra não existe, por isso telemóveis e tablets nem a descarregam.
+*/
+@media (min-width: 64rem) {
+  .hero-photo {
+    background: url("../assets/hero-plenario.webp") left 40% / cover no-repeat;
+    background-image: image-set(
+      url("../assets/hero-plenario.avif") type("image/avif"),
+      url("../assets/hero-plenario.webp") type("image/webp")
+    );
+    mix-blend-mode: luminosity;
+    mask-image: linear-gradient(to right, #000 0%, rgb(0 0 0 / 0.75) 30%, transparent 85%);
+  }
+}
+
 .hero-carousel {
   container-type: inline-size;
 }
