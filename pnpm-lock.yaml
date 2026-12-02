@@ -151,6 +151,9 @@ importers:
       '@types/three':
         specifier: ^0.187.0
         version: 0.187.0
+      sharp:
+        specifier: 0.34.5
+        version: 0.34.5
       typescript:
         specifier: ^5.8.2
         version: 5.9.3
@@ -4448,8 +4451,7 @@ snapshots:
 
   '@fontsource-variable/red-hat-display@5.3.0': {}
 
-  '@img/colour@1.1.0':
-    optional: true
+  '@img/colour@1.1.0': {}
 
   '@img/sharp-darwin-arm64@0.34.5':
     optionalDependencies:
@@ -7135,7 +7137,6 @@ snapshots:
       '@img/sharp-win32-arm64': 0.34.5
       '@img/sharp-win32-ia32': 0.34.5
       '@img/sharp-win32-x64': 0.34.5
-    optional: true
 
   shiki@3.23.0:
     dependencies:

@@ -213,7 +213,8 @@ function LawTitle({ author, title }: { author: string | null; title: string }) {
       <p ref={measureRef} aria-hidden className={`pointer-events-none invisible absolute inset-x-0 top-0 ${TITLE_TYPE}`}>
         {text}
       </p>
-      <h4 className={`${TITLE_TYPE} text-foreground ${open ? "" : "line-clamp-2"}`}>{text}</h4>
+      {/* h3 a seguir ao h2 da secção. tracking-normal: os h3 levam tracking-tight (global.css), e o título tem de medir o mesmo que o <p> acima. */}
+      <h3 className={`${TITLE_TYPE} tracking-normal text-foreground ${open ? "" : "line-clamp-2"}`}>{text}</h3>
       <button
         type="button"
         onClick={() => setOpen((value) => !value)}
