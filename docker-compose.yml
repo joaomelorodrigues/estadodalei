@@ -13,7 +13,8 @@
 #                  arranca sem AVX. Assim o Mac usa a mesma versão que o NAS.
 #   SITE_PORT      porta do site na máquina (4000 no Mac, 20003 no NAS)
 #   SITE_BIND      127.0.0.1 = só a própria máquina; 0.0.0.0 = toda a rede (NAS, como os outros sites)
-#   MONGO_PORT     porta do MongoDB na própria máquina (27018, livre no Mac e no NAS)
+#   MONGO_PORT     porta do MongoDB na própria máquina (20100: livre no Mac e no NAS, sem serviço
+#                  registado na IANA e fora das portas efémeras do macOS e do Linux)
 #   HEARTBEAT_URL, ADMIN_TOKEN   opcionais (ver README)
 #   POSTHOG_KEY, POSTHOG_HOST    estatísticas de visitas, sem cookies (vazio = desligado)
 #
@@ -29,9 +30,9 @@ services:
     volumes:
       - mongo-data:/data/db
     ports:
-      # MongoDB Compass e `pnpm dev`: mongodb://127.0.0.1:27018/estadodalei
+      # MongoDB Compass e `pnpm dev`: mongodb://127.0.0.1:20100/estadodalei
       # Só na própria máquina (127.0.0.1): o MongoDB não tem palavra-passe.
-      - "127.0.0.1:${MONGO_PORT:-27018}:27017"
+      - "127.0.0.1:${MONGO_PORT:-20100}:27017"
     healthcheck:
       # A imagem 4.4 só tem o shell "mongo"; as mais recentes só têm o "mongosh".
       test: ["CMD-SHELL", "mongosh --quiet --eval 'db.adminCommand({ping:1}).ok' || mongo --quiet --eval 'db.adminCommand({ping:1}).ok'"]
