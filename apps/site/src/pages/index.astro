@@ -7,6 +7,8 @@ import { PartyRecord } from "@/components/PartyRecord";
 import { PartyVotes, partyVotesQuery, stateFromSearch } from "@/components/PartyVotes";
 import { api } from "@/lib/api";
 import { toHeroProposal, toProposal } from "@/lib/adapt";
+import { orderBySeen, parseSeenLaws, SEEN_LAWS_COOKIE } from "@/lib/seenLaws";
+import { CONSENT_COOKIE, parseConsent } from "@/lib/consent";
 
 let data: Awaited<ReturnType<typeof load>> | null = null;
 
@@ -31,7 +33,15 @@ async function load() {
     api<HighlightsDTO>("/highlights?limit=8"),
     api<CompositionDTO>("/composition"),
   ]);
-  const toList = (list: HighlightsDTO["pending"]) => list.map((h) => toHeroProposal(toProposal(h.initiative, h.keyVote)));
+  // As leis que a pessoa já viu no hero passam para o fim (ver lib/seenLaws.ts), se ela
+  // autorizou a personalização no aviso de cookies.
+  const personalized = parseConsent(Astro.cookies.get(CONSENT_COOKIE)?.value)?.personalization === true;
+  const seen = personalized ? parseSeenLaws(Astro.cookies.get(SEEN_LAWS_COOKIE)?.value) : [];
+  const toList = (list: HighlightsDTO["pending"]) =>
+    orderBySeen(
+      list.map((h) => toHeroProposal(toProposal(h.initiative, h.keyVote))),
+      seen
+    );
   return {
     highlights,
     composition,
@@ -48,7 +58,10 @@ try {
   Astro.response.status = 503;
 }
 const [partyRecord, partyVotes] = await Promise.all([partyRecordPromise, partyVotesPromise]);
-Astro.response.headers.set("Cache-Control", "public, max-age=60");
+// A ordem do hero e o aviso de cookies dependem dos cookies: a página não pode ficar numa
+// cache partilhada, e o browser volta a pedi-la quando um cookie muda.
+Astro.response.headers.set("Cache-Control", "private, max-age=60");
+Astro.response.headers.set("Vary", "Cookie");
 ---
 
 <MainLayout

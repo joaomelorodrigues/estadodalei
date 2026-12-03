@@ -13,6 +13,8 @@ import "@/styles/global.css";
 import Navbar from "@/components/Navbar.astro";
 import Footer from "@/components/Footer.astro";
 import Analytics from "@/components/Analytics.astro";
+import { CookieConsent } from "@/components/CookieConsent";
+import { CONSENT_COOKIE, parseConsent } from "@/lib/consent";
 
 interface Props {
   title?: string;
@@ -37,6 +39,12 @@ const onSite = Astro.url.hostname === site.hostname || Astro.url.hostname === `w
 const origin = onSite ? site.origin : Astro.url.origin;
 const canonical = new URL(Astro.url.pathname, origin).href;
 const ogImage = new URL(ogImagePath, origin).href;
+
+// Aviso de cookies (RGPD): o servidor lê a escolha no cookie e só manda o aviso a quem
+// ainda não escolheu. As estatísticas só entram nas opções se estiverem ligadas.
+const consent = parseConsent(Astro.cookies.get(CONSENT_COOKIE)?.value);
+const analytics = !!process.env.POSTHOG_KEY?.trim();
+const analyticsInEU = (process.env.POSTHOG_HOST?.trim() || "https://eu.i.posthog.com").includes("://eu.");
 ---
 
 <!doctype html>
@@ -69,6 +77,8 @@ const ogImage = new URL(ogImagePath, origin).href;
     <slot name="head" />
   </head>
   <body class="min-h-screen flex flex-col bg-background text-foreground selection:bg-primary/15 selection:text-primary">
+    {/* Primeiro no documento: quem navega com o teclado ou um leitor de ecrã encontra-o logo, e entra na primeira pintura (não passa a ser o LCP mais tarde). */}
+    <CookieConsent client:painted initial={consent} analytics={analytics} analyticsInEU={analyticsInEU} />
     <Navbar currentPath={currentPath} />
     <main class="flex-1">
       <slot />
