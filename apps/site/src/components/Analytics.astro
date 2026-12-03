@@ -2,7 +2,13 @@
 /**
  * Estatísticas de visitas com a PostHog, sem cookies nem armazenamento no browser
  * (cookieless_mode: o visitante é identificado por um hash calculado nos servidores
- * da PostHog). Por isso o site não precisa de aviso de cookies.
+ * da PostHog).
+ *
+ * Só arranca com autorização de «Estatísticas» no aviso de cookies (lib/consent.ts):
+ * mesmo sem cookies, o script lê dados do browser e envia-os a terceiros, e a diretiva
+ * ePrivacy (art. 5.º, n.º 3, nas orientações 2/2023 do CEPD) pede consentimento para isso.
+ * Se a pessoa autorizar a meio da visita, arranca nessa altura; se retirar, deixa de
+ * enviar logo (before_send).
  *
  * Só liga com POSTHOG_KEY definido no servidor (variável de ambiente, lida em cada
  * pedido): em desenvolvimento e em cópias do código não é enviado nada.
@@ -16,6 +22,8 @@ const host = process.env.POSTHOG_HOST?.trim() || "https://eu.i.posthog.com";
 {key && <meta name="posthog" data-key={key} data-host={host} />}
 
 <script>
+  import { allowsAnalytics, onConsentChange } from "@/lib/consent";
+
   const meta = document.querySelector<HTMLMetaElement>('meta[name="posthog"]');
   const key = meta?.dataset.key;
   // A posthog-js (~130 KB) e o arranque dela (configuração remota, autocaptura) ficam
@@ -39,17 +47,29 @@ const host = process.env.POSTHOG_HOST?.trim() || "https://eu.i.posthog.com";
     });
     observer.observe({ type: "paint", buffered: true });
   };
-  if (key) afterLoad(() => afterFirstPaint(() => setTimeout(() => whenIdle(() => {
+  let started = false;
+  const start = () => {
+    if (started || !key || !allowsAnalytics()) return;
+    started = true;
     import("posthog-js").then(({ default: posthog }) => {
       posthog.init(key, {
-        api_host: meta.dataset.host,
+        api_host: meta?.dataset.host,
         defaults: "2026-08-30",
         cookieless_mode: "always",
         // Só visitas e cliques: nada de gravação de sessões, inquéritos nem scripts externos.
         disable_session_recording: true,
         disable_surveys: true,
         disable_external_dependency_loading: true,
+        // A autorização pode ser retirada a meio da visita: a partir daí nada é enviado.
+        before_send: (event) => (allowsAnalytics() ? event : null),
       });
     });
-  }), START_DELAY_MS)));
+  };
+  if (key) {
+    afterLoad(() => afterFirstPaint(() => setTimeout(() => whenIdle(start), START_DELAY_MS)));
+    // Autorização dada no aviso já com a página aberta.
+    onConsentChange((consent) => {
+      if (consent.analytics) start();
+    });
+  }
 </script>

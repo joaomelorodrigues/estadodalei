@@ -7,6 +7,8 @@ import { formatDate } from "@/lib/format";
 import { Hemicycle3D } from "@/components/Hemicycle3D";
 import { ProposalInfoModal, SaberMaisButton } from "@/components/ProposalInfoModal";
 import { shortAuthor } from "@/lib/authors";
+import { markLawSeen } from "@/lib/seenLaws";
+import { allowsPersonalization } from "@/lib/consent";
 import { ChevronLeft, ChevronRight, Info } from "lucide-react";
 
 /** Autor da proposta antes do título (ex.: "PS · …", "Governo · …"). */
@@ -266,6 +268,17 @@ export function ParliamentHero({
   const [titleOpen, setTitleOpen] = useState(false);
   const [titleClamped, setTitleClamped] = useState(false);
   const titleMeasureRef = useRef<HTMLParagraphElement>(null);
+
+  // Cada lei mostrada fica como vista: na próxima visita o servidor põe-na no fim da lista
+  // (ver lib/seenLaws.ts). A ordem desta visita não muda. Só com autorização de
+  // «Personalização» no aviso de cookies (lib/consent.ts).
+  const heroIds = useMemo(
+    () => new Set([...pendingList, ...approvedList, ...rejectedList].map((item) => item.id)),
+    [pendingList, approvedList, rejectedList]
+  );
+  useEffect(() => {
+    if (activeProposal && allowsPersonalization()) markLawSeen(activeProposal.id, heroIds);
+  }, [activeProposal?.id, heroIds]);
 
   useEffect(() => {
     setTitleOpen(false);
