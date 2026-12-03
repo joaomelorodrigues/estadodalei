@@ -7,8 +7,6 @@ import { choiceButton, pillButton } from "@/components/cookieButtons";
 
 interface CookiePreferencesModalProps {
   consent: Consent | null;
-  analytics: boolean;
-  analyticsInEU: boolean;
   onChoose: (choices: ConsentChoices) => void;
   onClose: () => void;
 }
@@ -17,55 +15,30 @@ interface Category {
   key: keyof ConsentChoices | "necessary";
   title: string;
   text: string;
-  /** O que fica guardado no browser, por quanto tempo e quem o lê. */
-  storage: string;
 }
 
 /**
- * Preferências por categoria, com o que cada uma guarda e por quanto tempo, para a
- * escolha ser informada (art. 13.º do RGPD). Nada vem marcado de origem: as categorias
- * opcionais começam como a pessoa as deixou ou, na primeira vez, desligadas.
+ * Preferências por categoria, cada uma com uma frase sobre para que serve. Nada vem
+ * marcado de origem: as categorias opcionais começam como a pessoa as deixou ou, na
+ * primeira vez, desligadas.
  */
-const CookiePreferencesModal: React.FC<CookiePreferencesModalProps> = ({
-  consent,
-  analytics,
-  analyticsInEU,
-  onChoose,
-  onClose,
-}) => {
+const CookiePreferencesModal: React.FC<CookiePreferencesModalProps> = ({ consent, onChoose, onClose }) => {
   const titleId = useId();
   const dialogRef = useRef<HTMLDivElement>(null);
   const closeRef = useRef<HTMLButtonElement>(null);
-  const [draft, setDraft] = useState<ConsentChoices>({
-    personalization: consent?.personalization ?? false,
-    analytics: consent?.analytics ?? false,
-  });
+  const [draft, setDraft] = useState<ConsentChoices>({ analytics: consent?.analytics ?? false });
 
   const categories: Category[] = [
     {
       key: "necessary",
       title: "Necessários",
-      text: "Guardam a tua escolha sobre cookies, para não voltarmos a perguntar em cada página.",
-      storage: "cookie «consentimento» · 6 meses · só este site",
+      text: "Essenciais para o site funcionar e para guardar a tua escolha.",
     },
     {
-      key: "personalization",
-      title: "Personalização",
-      text: "Lembram as leis que já viste no destaque da página inicial, para a próxima visita abrir numa lei que ainda não viste. Guardam só os números das leis.",
-      storage: "cookie «leis-vistas» · 6 meses · só este site",
+      key: "analytics",
+      title: "Estatísticas",
+      text: "Ajudam-nos a perceber como o site é usado, de forma anónima.",
     },
-    ...(analytics
-      ? [
-          {
-            key: "analytics" as const,
-            title: "Estatísticas",
-            text: `Contamos as visitas e os cliques com a PostHog${
-              analyticsInEU ? ", com servidores na União Europeia" : ""
-            }, para saber o que é útil. Não guarda nada no teu browser: cada visitante é contado por um código anónimo calculado nos servidores da PostHog.`,
-            storage: "sem cookies · dados enviados à PostHog",
-          },
-        ]
-      : []),
   ];
 
   // Foco dentro da janela enquanto está aberta (Tab dá a volta) e Escape fecha. Ao fechar,
@@ -136,9 +109,7 @@ const CookiePreferencesModal: React.FC<CookiePreferencesModalProps> = ({
 
         <div className="space-y-4 overflow-y-auto px-5 py-4">
           <p className="text-sm leading-relaxed text-[#4C5D85]">
-            Escolhe o que podemos guardar no teu browser e medir. O site funciona da mesma forma seja qual for a escolha,
-            e podes mudá-la quando quiseres em «Preferências de cookies», no fim de cada página. Não há publicidade nem
-            dados vendidos a ninguém.
+            Escolhe que cookies aceitas. Podes mudar a escolha quando quiseres, no fim de cada página.
           </p>
 
           <ul className="space-y-2.5">
@@ -163,7 +134,7 @@ const CookiePreferencesModal: React.FC<CookiePreferencesModalProps> = ({
                       checked={checked}
                       disabled={fixed}
                       aria-labelledby={`${id}-titulo`}
-                      aria-describedby={`${id}-texto ${id}-dados`}
+                      aria-describedby={`${id}-texto`}
                       onChange={(event) =>
                         setDraft((current) => ({ ...current, [category.key]: event.target.checked }))
                       }
@@ -185,9 +156,6 @@ const CookiePreferencesModal: React.FC<CookiePreferencesModalProps> = ({
                       </span>
                       <span id={`${id}-texto`} className="mt-0.5 block text-sm leading-relaxed text-[#4C5D85]">
                         {category.text}
-                      </span>
-                      <span id={`${id}-dados`} className="mt-1 block font-mono text-[11px] text-[#4C5D85]">
-                        {category.storage}
                       </span>
                     </span>
                   </label>

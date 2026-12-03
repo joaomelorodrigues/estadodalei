@@ -1,6 +1,7 @@
 import { lazy, Suspense, useCallback, useEffect, useRef, useState } from "react";
 import {
   ACCEPT_ALL,
+  clearLegacyCookies,
   type ConsentChoices,
   OPEN_PREFERENCES_ATTR,
   readConsent,
@@ -15,18 +16,15 @@ const CookiePreferencesModal = lazy(() => import("./CookiePreferencesModal"));
 export interface CookieConsentProps {
   /** A escolha lida pelo servidor no cookie; null se ainda não escolheu (mostra o aviso). */
   initial: (ConsentChoices & { date: string }) | null;
-  /** Há estatísticas de visitas (POSTHOG_KEY definido); sem elas a categoria não aparece. */
-  analytics: boolean;
-  /** A PostHog usa os servidores da União Europeia. */
-  analyticsInEU: boolean;
 }
 
 /**
  * Aviso de cookies (RGPD): aparece até a pessoa escolher, não bloqueia o site e
  * aceitar ou rejeitar custa o mesmo clique. Os botões com OPEN_PREFERENCES_ATTR (no
  * rodapé) reabrem as preferências, para mudar ou retirar a autorização a qualquer momento.
+ * Só existe quando o site tem estatísticas (MainLayout), a única categoria opcional.
  */
-export function CookieConsent({ initial, analytics, analyticsInEU }: CookieConsentProps) {
+export function CookieConsent({ initial }: CookieConsentProps) {
   const [consent, setConsent] = useState(initial);
   const [open, setOpen] = useState(false);
   // Quem abriu as preferências recebe o foco quando fecham. Guarda-se antes de abrir: o
@@ -47,6 +45,7 @@ export function CookieConsent({ initial, analytics, analyticsInEU }: CookieConse
   useEffect(() => {
     const current = readConsent();
     if (current) setConsent(current);
+    clearLegacyCookies();
   }, []);
 
   useEffect(() => {
@@ -59,14 +58,10 @@ export function CookieConsent({ initial, analytics, analyticsInEU }: CookieConse
     return () => document.removeEventListener("click", onClick);
   }, [openPreferences]);
 
-  // Sem estatísticas no site, «aceitar» não autoriza uma categoria que a pessoa não viu.
-  const choose = useCallback(
-    (choices: ConsentChoices) => {
-      setConsent(saveConsent({ ...choices, analytics: analytics && choices.analytics }));
-      setOpen(false);
-    },
-    [analytics]
-  );
+  const choose = useCallback((choices: ConsentChoices) => {
+    setConsent(saveConsent(choices));
+    setOpen(false);
+  }, []);
   const close = useCallback(() => setOpen(false), []);
 
   return (
@@ -86,9 +81,8 @@ export function CookieConsent({ initial, analytics, analyticsInEU }: CookieConse
             Privacidade e cookies
           </h2>
           <p id="cookies-aviso-texto" className="mt-1.5 text-sm leading-relaxed text-[#4C5D85]">
-            {analytics
-              ? "Com a tua autorização, lembramos as leis que já viste e contamos as visitas de forma anónima. Não há publicidade."
-              : "Com a tua autorização, lembramos as leis que já viste, para a próxima visita abrir numa lei nova. Não há publicidade."}
+            Com a tua autorização, contamos as visitas de forma anónima, para perceber como o site é usado. Não há
+            publicidade.
           </p>
           <div className="mt-4 grid grid-cols-2 gap-2">
             <button type="button" className={choiceButton} onClick={() => choose(REJECT_ALL)}>
@@ -109,13 +103,7 @@ export function CookieConsent({ initial, analytics, analyticsInEU }: CookieConse
       )}
       {open ? (
         <Suspense fallback={null}>
-          <CookiePreferencesModal
-            consent={consent}
-            analytics={analytics}
-            analyticsInEU={analyticsInEU}
-            onChoose={choose}
-            onClose={close}
-          />
+          <CookiePreferencesModal consent={consent} onChoose={choose} onClose={close} />
         </Suspense>
       ) : null}
     </>
