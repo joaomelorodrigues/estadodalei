@@ -85,18 +85,20 @@ function describe(iso: string): string {
             Com a tua autorização, contamos as visitas de forma anónima, sem cookies (PostHog{analyticsInEU ? ", com servidores na União Europeia" : ""}).
           </p>
         )}
-        {/* Abre as preferências do aviso de cookies (CookieConsent.tsx): retirar a autorização tem de ser tão fácil como dá-la. */}
-        <button
-          type="button"
-          {...{ [OPEN_PREFERENCES_ATTR]: "" }}
-          class="inline-flex min-h-6 cursor-pointer items-center gap-1.5 text-xs font-semibold text-primary hover:underline"
-        >
-          <svg viewBox="0 0 24 24" class="size-3.5" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M12 2a10 10 0 1 0 10 10 4 4 0 0 1-5-5 4 4 0 0 1-5-5" />
-            <path d="M8.5 8.5v.01M16 15.5v.01M12 12v.01M11 17v.01M7 14v.01" />
-          </svg>
-          Preferências de cookies
-        </button>
+        {/* Abre as preferências do aviso de cookies (CookieConsent.tsx), que só existe com estatísticas: retirar a autorização tem de ser tão fácil como dá-la. */}
+        {analytics && (
+          <button
+            type="button"
+            {...{ [OPEN_PREFERENCES_ATTR]: "" }}
+            class="inline-flex min-h-6 cursor-pointer items-center gap-1.5 text-xs font-semibold text-primary hover:underline"
+          >
+            <svg viewBox="0 0 24 24" class="size-3.5" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 2a10 10 0 1 0 10 10 4 4 0 0 1-5-5 4 4 0 0 1-5-5" />
+              <path d="M8.5 8.5v.01M16 15.5v.01M12 12v.01M11 17v.01M7 14v.01" />
+            </svg>
+            Preferências de cookies
+          </button>
+        )}
       </div>
 
       <div class="md:col-span-3 space-y-2.5">

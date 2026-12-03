@@ -7,8 +7,7 @@ import { formatDate } from "@/lib/format";
 import { Hemicycle3D } from "@/components/Hemicycle3D";
 import { ProposalInfoModal, SaberMaisButton } from "@/components/ProposalInfoModal";
 import { shortAuthor } from "@/lib/authors";
-import { markLawSeen } from "@/lib/seenLaws";
-import { allowsPersonalization } from "@/lib/consent";
+import { markLawSeen, orderBySeen, readSeenLaws } from "@/lib/seenLaws";
 import { ChevronLeft, ChevronRight, Info } from "lucide-react";
 
 /** Autor da proposta antes do título (ex.: "PS · …", "Governo · …"). */
@@ -209,18 +208,34 @@ function centerInfo(proposal: HeroProposal, mode: HeroMode) {
   return { centerTitle: proposal.status === "promulgated" ? "Publicada" : "Aprovada" };
 }
 
-export function ParliamentHero({
-  pending: pendingList,
-  approved: approvedList,
-  rejected: rejectedList,
-  counts,
-  composition,
-}: ParliamentHeroProps) {
-  const initialMode: HeroMode = pendingList.length ? "pending" : approvedList.length ? "approved" : "rejected";
+export function ParliamentHero({ pending, approved, rejected, counts, composition }: ParliamentHeroProps) {
+  // As listas começam na ordem do servidor (a do HTML) e, quando o hero arranca, passam as
+  // leis já vistas neste browser para o fim (ver lib/seenLaws.ts).
+  const [lists, setLists] = useState({ pending, approved, rejected });
+  const [reordered, setReordered] = useState(false);
+  const { pending: pendingList, approved: approvedList, rejected: rejectedList } = lists;
+  const initialMode: HeroMode = pending.length ? "pending" : approved.length ? "approved" : "rejected";
   const [mode, setMode] = useState<HeroMode>(initialMode);
   const [selectedSlug, setSelectedSlug] = useState<string>(
-    (initialMode === "pending" ? pendingList : initialMode === "approved" ? approvedList : rejectedList)[0]?.slug ?? ""
+    (initialMode === "pending" ? pending : initialMode === "approved" ? approved : rejected)[0]?.slug ?? ""
   );
+
+  useLayoutEffect(() => {
+    const seen = readSeenLaws();
+    if (seen.length) {
+      const next = {
+        pending: orderBySeen(pending, seen),
+        approved: orderBySeen(approved, seen),
+        rejected: orderBySeen(rejected, seen),
+      };
+      setLists(next);
+      const first = next[initialMode][0];
+      if (first) setSelectedSlug(first.slug);
+    }
+    setReordered(true);
+    // Só ao arrancar: durante a visita a ordem não muda.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
   const [slideDir, setSlideDir] = useState<1 | -1>(1);
   const dragStart = useRef<number | null>(null);
 
@@ -269,16 +284,15 @@ export function ParliamentHero({
   const [titleClamped, setTitleClamped] = useState(false);
   const titleMeasureRef = useRef<HTMLParagraphElement>(null);
 
-  // Cada lei mostrada fica como vista: na próxima visita o servidor põe-na no fim da lista
-  // (ver lib/seenLaws.ts). A ordem desta visita não muda. Só com autorização de
-  // «Personalização» no aviso de cookies (lib/consent.ts).
+  // Cada lei mostrada fica como vista: na próxima visita passa para o fim da lista.
+  // Só depois de reordenar, para a lei do HTML (que dá lugar à seguinte) não contar.
   const heroIds = useMemo(
-    () => new Set([...pendingList, ...approvedList, ...rejectedList].map((item) => item.id)),
-    [pendingList, approvedList, rejectedList]
+    () => new Set([...pending, ...approved, ...rejected].map((item) => item.id)),
+    [pending, approved, rejected]
   );
   useEffect(() => {
-    if (activeProposal && allowsPersonalization()) markLawSeen(activeProposal.id, heroIds);
-  }, [activeProposal?.id, heroIds]);
+    if (reordered && activeProposal) markLawSeen(activeProposal.id, heroIds);
+  }, [reordered, activeProposal?.id, heroIds]);
 
   useEffect(() => {
     setTitleOpen(false);
