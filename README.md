@@ -33,6 +33,7 @@ Monorepositório pnpm, com MongoDB, Express, Astro e React:
 |---|---|
 | [apps/api](apps/api) | Express 5 + Mongoose: API REST, sincronização das fontes e agendamento (node-cron). Em produção serve também o site. |
 | [apps/site](apps/site) | Site Astro 5 (renderizado no servidor) com componentes React 19 e Tailwind 4. |
+| [apps/video](apps/video) | Vídeos curtos por lei (Reels, TikTok, Shorts), com Remotion e voz em português: ver o [README](apps/video/README.md). |
 | [packages/shared](packages/shared) | Tipos e constantes partilhados (estados, fases, partidos). |
 
 ## Arrancar no computador

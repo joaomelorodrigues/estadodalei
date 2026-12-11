@@ -17,3 +17,9 @@ dist/
 
 # macOS
 .DS_Store
+
+# vídeos (apps/video): voz e dados gerados, e os vídeos finais
+apps/video/public/leis/
+apps/video/public/fonts/
+apps/video/public/parties/
+apps/video/out/

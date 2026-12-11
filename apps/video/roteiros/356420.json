@@ -1,0 +1,55 @@
+{
+  "id": "356420",
+  "voice": "pt-PT-RaquelNeural",
+  "rate": "+15%",
+  "source": "Decreto da Assembleia da República n.º 121/XVII",
+  "caption": "O texto aprovado também obriga as câmaras municipais a publicar um relatório sobre bem-estar animal (adoções, esterilizações, desacorrentamentos e verbas gastas) e dá ao Governo 90 dias para regulamentar a lei.",
+  "scenes": [
+    {
+      "kind": "hook",
+      "headline": "As **coleiras de choque** vão ser proibidas?",
+      "punch": "Não é bem assim.",
+      "punchAt": "Não",
+      "say": "As coleiras de choque vão ser proibidas? Não é bem assim."
+    },
+    {
+      "kind": "proposal",
+      "text": "Proibir a venda e o uso de coleiras de choque e de coleiras estranguladoras.",
+      "twist": "O texto votado foi reescrito na comissão e **já não fala em coleiras**.",
+      "twistAt": "Mas",
+      "say": "O PAN propôs proibir as coleiras de choque e as estranguladoras. Mas o texto foi reescrito na comissão e já não as proíbe pelo nome."
+    },
+    {
+      "kind": "point",
+      "title": "Treino sem **sofrimento**",
+      "text": "Os meios de contenção ou de treino, como as coleiras, não devem causar ferimentos, dor ou angústia desnecessários.",
+      "ref": "Decreto-Lei 276/2001, art. 13.º, n.º 5",
+      "say": "O que muda, então? Os meios de contenção ou de treino, como as coleiras, não devem causar ferimentos, dor ou angústia desnecessários."
+    },
+    {
+      "kind": "point",
+      "title": "Pode dar **coima**",
+      "text": "Manusear ou prender um animal de companhia sem respeitar as regras da lei passa a ser contraordenação.",
+      "ref": "Decreto-Lei 276/2001, art. 68.º, n.º 1, alínea m)",
+      "say": "Manusear ou prender um animal sem respeitar as regras da lei passa a ser contraordenação. Ou seja, pode dar coima."
+    },
+    {
+      "kind": "point",
+      "title": "Vigilância **adequada**",
+      "text": "Os animais de companhia não podem ficar sem vigilância tanto tempo que isso ponha em risco o seu bem-estar, saúde ou segurança.",
+      "ref": "Decreto-Lei 276/2001, art. 7.º, n.º 5",
+      "say": "E os animais não podem ficar sem vigilância tanto tempo que isso ponha em risco o seu bem-estar, saúde ou segurança."
+    },
+    {
+      "kind": "vote"
+    },
+    {
+      "kind": "status",
+      "note": "Se for promulgada, entra em vigor no dia a seguir à publicação.",
+      "sayAfter": "Se for promulgada, entra em vigor no dia a seguir à publicação."
+    },
+    {
+      "kind": "cta"
+    }
+  ]
+}

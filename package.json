@@ -12,6 +12,8 @@
     "start": "pnpm --filter @estadodalei/api start",
     "sync": "docker compose up -d --wait mongo && pnpm --filter @estadodalei/api sync",
     "texts": "docker compose up -d --wait mongo && pnpm --filter @estadodalei/api texts",
+    "video": "pnpm --filter @estadodalei/video make",
+    "video:novo": "pnpm --filter @estadodalei/video novo",
     "typecheck": "pnpm -r typecheck",
     "deploy": "scripts/deploy-portainer.sh"
   },
