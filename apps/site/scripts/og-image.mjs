@@ -24,6 +24,7 @@ const require = createRequire(import.meta.url);
 const font = (pkg, file) => pathToFileURL(join(dirname(require.resolve(`${pkg}/package.json`)), "files", file)).href;
 const figtree = font("@fontsource-variable/figtree", "figtree-latin-wght-normal.woff2");
 const redHat = font("@fontsource-variable/red-hat-display", "red-hat-display-latin-wght-normal.woff2");
+const brandMark = pathToFileURL(join(here, "..", "public", "favicon.svg")).href;
 
 // As mesmas filas do hemiciclo do site (src/lib/hemicycle.ts): 230 lugares.
 const ROWS = [
@@ -60,8 +61,7 @@ const html = `<!doctype html>
     font-family: "Figtree", sans-serif;
   }
   .text { position: absolute; left: 76px; top: 70px; width: 720px; }
-  .logo { font-family: "Red Hat Display", sans-serif; font-weight: 800; font-size: 34px; letter-spacing: -0.02em; }
-  .logo span { color: #B9CEFF; }
+  .logo { display: flex; align-items: center; gap: 12px; font-family: "Red Hat Display", sans-serif; font-weight: 800; font-size: 34px; line-height: 1; letter-spacing: -0.045em; }
   h1 {
     margin-top: 64px;
     font-family: "Red Hat Display", sans-serif; font-weight: 800;
@@ -71,7 +71,10 @@ const html = `<!doctype html>
   svg { position: absolute; right: -36px; bottom: -14px; width: 640px; }
 </style></head><body>
   <div class="text">
-    <div class="logo">estadodalei<span>.pt</span></div>
+    <div class="logo">
+      <img src="${brandMark}" alt="" width="44" height="44" />
+      <span>Estado da Lei</span>
+    </div>
     <h1>Em que estado<br />está cada lei</h1>
     <p>O que está em discussão, o que foi aprovado e o que foi chumbado no Parlamento, com dados oficiais.</p>
   </div>

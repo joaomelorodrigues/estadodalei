@@ -1,4 +1,6 @@
 ---
+import BrandLogo from "./BrandLogo.astro";
+
 interface Props {
   currentPath?: string;
 }
@@ -19,11 +21,7 @@ const navLinks = [
 
 <header class="sticky top-0 z-50 w-full border-b border-border bg-white/95 backdrop-blur-md">
   <div class="mx-auto flex h-16 max-w-6xl items-center justify-between gap-3 px-4 sm:px-6 lg:px-8">
-    <a href="/" class="flex min-w-0 shrink items-center focus:outline-none">
-      <span class="font-editorial truncate text-lg font-extrabold tracking-tight text-foreground sm:text-xl">
-        estadodalei<span class="text-primary">.pt</span>
-      </span>
-    </a>
+    <BrandLogo />
 
     <nav aria-label="Navegação principal" class="hidden h-full items-center gap-7 lg:flex">
       {navLinks.map((item) => {
@@ -78,11 +76,7 @@ const navLinks = [
 <dialog id="mobile-menu" class="mobile-drawer" aria-label="Menu">
   <div class="flex h-full flex-col">
     <div class="flex h-16 shrink-0 items-center justify-between gap-3 border-b border-border pl-5 pr-3">
-      <a href="/" class="min-w-0 focus:outline-none">
-        <span class="font-editorial truncate text-lg font-extrabold tracking-tight text-foreground">
-          estadodalei<span class="text-primary">.pt</span>
-        </span>
-      </a>
+      <BrandLogo />
       <button
         type="button"
         data-menu-close

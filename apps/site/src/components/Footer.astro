@@ -3,6 +3,7 @@ import type { StatusDTO } from "@estadodalei/shared";
 import { api } from "@/lib/api";
 import { todayInLisbon } from "@/lib/format";
 import { OPEN_PREFERENCES_ATTR } from "@/lib/consent";
+import BrandLogo from "./BrandLogo.astro";
 
 interface Props {
   class?: string;
@@ -42,18 +43,7 @@ function describe(iso: string): string {
   <div class="mx-auto max-w-6xl px-4 py-12 sm:px-6 lg:px-8">
     <div class="grid gap-10 md:grid-cols-12">
       <div class="md:col-span-5 space-y-3">
-        <a href="/" class="inline-flex items-center gap-2.5">
-          <div class="flex size-8 items-center justify-center rounded-lg bg-primary text-white">
-            <svg viewBox="0 0 24 24" class="size-4" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M3 20h18" />
-              <path d="M6 20v-8M12 20v-8M18 20v-8" />
-              <path d="M3 10l9-6 9 6H3Z" fill="currentColor" />
-            </svg>
-          </div>
-          <span class="font-editorial text-lg font-extrabold tracking-tight text-foreground">
-            estadodalei<span class="text-primary">.pt</span>
-          </span>
-        </a>
+        <BrandLogo />
         <p class="max-w-sm text-sm leading-relaxed text-muted-foreground">
           Serviço cívico independente que acompanha as propostas da Assembleia da República e os diplomas do Governo, para que todos saibam em que estado está cada lei.
         </p>
