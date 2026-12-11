@@ -18,7 +18,10 @@ function parse(text: string) {
   });
 }
 
-/** Título palavra a palavra; as partes entre ** ganham o marca-texto azul depois de aparecerem. */
+/**
+ * Título palavra a palavra; as partes entre ** ganham o marca-texto azul depois de aparecerem.
+ * As palavras são inline (e não inline-block) para a pontuação colada não ir sozinha para a linha seguinte.
+ */
 export function Headline({
   text,
   size,
@@ -54,7 +57,7 @@ export function Headline({
               return (
                 <Fragment key={wi}>
                   {wi > 0 && " "}
-                  <span style={{ display: "inline-block", opacity: Math.min(1, p * 1.4), transform: `translateY(${(1 - p) * size * 0.45}px)` }}>
+                  <span style={{ position: "relative", top: (1 - p) * size * 0.45, opacity: Math.min(1, p * 1.4) }}>
                     {w}
                   </span>
                 </Fragment>

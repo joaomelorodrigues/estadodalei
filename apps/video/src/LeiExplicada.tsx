@@ -8,8 +8,13 @@ import { Background, Header, Progress } from "./components/Chrome";
 import { Compare } from "./scenes/Compare";
 import { Cta } from "./scenes/Cta";
 import { Hook } from "./scenes/Hook";
+import { Journey } from "./scenes/Journey";
+import { List } from "./scenes/List";
+import { Numbers } from "./scenes/Numbers";
 import { Point } from "./scenes/Point";
 import { Proposal } from "./scenes/Proposal";
+import { Repo } from "./scenes/Repo";
+import { Site } from "./scenes/Site";
 import { Status } from "./scenes/Status";
 import { Vote } from "./scenes/Vote";
 import { FONT_BODY, TRANSITION_FRAMES } from "./theme";
@@ -21,7 +26,10 @@ export const calculateLeiMetadata: CalculateMetadataFunction<LeiProps> = async (
   let data = props.data;
   if (!data) {
     const res = await fetch(staticFile(`leis/${props.id}/video.json`), { signal: abortSignal });
-    if (!res.ok) throw new Error(`Não há dados para a lei ${props.id}. Gera-os primeiro com: pnpm video ${props.id} --no-render`);
+    if (!res.ok) {
+      const cmd = props.id === "apresentacao" ? "pnpm video:apresentacao --no-render" : `pnpm video ${props.id} --no-render`;
+      throw new Error(`Não há dados para o vídeo ${props.id}. Gera-os primeiro com: ${cmd}`);
+    }
     data = (await res.json()) as VideoData;
   }
   return { durationInFrames: timeline(data.scenes).total, props: { ...props, data } };
@@ -43,6 +51,16 @@ function SceneView({ scene }: { scene: Scene }) {
       return <Status scene={scene} />;
     case "cta":
       return <Cta scene={scene} />;
+    case "numbers":
+      return <Numbers scene={scene} />;
+    case "journey":
+      return <Journey scene={scene} />;
+    case "site":
+      return <Site scene={scene} />;
+    case "list":
+      return <List scene={scene} />;
+    case "repo":
+      return <Repo scene={scene} />;
   }
 }
 

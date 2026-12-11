@@ -14,6 +14,7 @@
     "texts": "docker compose up -d --wait mongo && pnpm --filter @estadodalei/api texts",
     "video": "pnpm --filter @estadodalei/video make",
     "video:novo": "pnpm --filter @estadodalei/video novo",
+    "video:apresentacao": "pnpm --filter @estadodalei/video apresentacao",
     "typecheck": "pnpm -r typecheck",
     "deploy": "scripts/deploy-portainer.sh"
   },

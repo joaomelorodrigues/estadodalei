@@ -16,10 +16,10 @@ export function Cta({ scene }: { scene: Scene & CtaScene }) {
         </Body>
       </div>
       <div style={{ ...rise(ease(frame, 12)), fontFamily: FONT_DISPLAY, fontWeight: 900, fontSize: 64, color: C.white }}>
-        <span style={{ ...marker(ease(frame, 20, 12)), padding: "0 10px", margin: "0 -6px" }}>Segue para mais leis →</span>
+        <span style={{ ...marker(ease(frame, 20, 12)), padding: "0 10px", margin: "0 -6px" }}>{scene.action}</span>
       </div>
       <div style={rise(ease(frame, 24))}>
-        <Body size={32}>Dados oficiais da Assembleia da República</Body>
+        <Body size={32}>{scene.footer}</Body>
       </div>
     </Content>
   );

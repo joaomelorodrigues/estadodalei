@@ -9,6 +9,7 @@
     "studio": "tsx scripts/assets.ts && remotion studio src/index.ts",
     "make": "tsx scripts/make.ts",
     "novo": "tsx scripts/novo.ts",
+    "apresentacao": "tsx scripts/apresentacao.ts",
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {

@@ -9,7 +9,7 @@
 import { STATUS_META, type InitiativeDetailDTO, type VoteDTO, type VoteSideDTO } from "@estadodalei/shared";
 import { z } from "zod";
 import { longDate } from "../src/format";
-import type { SceneContent } from "../src/types";
+import type { Draft } from "../src/types";
 
 /** Texto obrigatório: o modelo deixa-o vazio, para ser escrito. */
 const text = z.string().trim().min(1, "falta escrever este texto");
@@ -42,7 +42,6 @@ export const RoteiroSchema = z.object({
 });
 
 export type Roteiro = z.output<typeof RoteiroSchema>;
-export type Draft = SceneContent & { say: string };
 
 /** Como se diz cada partido na narração (as siglas que a voz lê mal vão por extenso). */
 export const SPOKEN: Record<string, string> = {
@@ -237,6 +236,8 @@ export function buildScenes(roteiro: Roteiro, ini: InitiativeDetailDTO): Draft[]
         out.push({
           kind: "cta",
           tagline: s.tagline ?? "Em que estado está cada lei.",
+          action: "Segue para mais leis →",
+          footer: "Dados oficiais da Assembleia da República",
           say: s.say ?? "Segue o Estado da Lei para saberes em que estado está cada lei.",
         });
         break;

@@ -9,6 +9,7 @@ pnpm video 356420 377440                   # várias leis
 pnpm video --all                           # todos os roteiros de apps/video/roteiros
 pnpm video --explained                     # todas as leis com explicação revista no site
 pnpm video 356420 --no-render              # só a voz e os dados
+pnpm video:apresentacao                    # vídeo de apresentação do site → apps/video/out/apresentacao.mp4
 pnpm --filter @estadodalei/video studio    # pré-visualizar e afinar no Remotion Studio
 ```
 
@@ -43,9 +44,23 @@ O texto de `say` é o que a voz lê e o que aparece nas legendas; os outros camp
 | `compare` | `topic`, `before`, `after` | Antes e depois. |
 | `vote` | (nenhum) | A votação decisiva, dita e mostrada a partir dos dados. Cada símbolo aparece quando a voz diz o partido. |
 | `status` | `note`, `sayAfter` | As fases da lei e o passo atual; o roteiro só acrescenta uma nota. |
-| `cta` | `tagline`, `say` | Fecho, com o endereço do site. |
+| `cta` | `tagline`, `say` | Fecho, com o endereço do site e o convite para seguir. |
 
 `voice` e `rate` (por omissão `+15%`) mudam a voz e o ritmo. A narração fica em cache em `public/leis/<id>/`: só as frases alteradas voltam a ser geradas.
+
+## Vídeo de apresentação
+
+`pnpm video:apresentacao` faz o vídeo que apresenta o site e o código (para o primeiro post). O texto está em [scripts/apresentacao.ts](scripts/apresentacao.ts); os números (leis propostas, aprovadas, chumbadas e em curso) vêm da API e as imagens são capturas do site publicado, feitas no momento com o Chrome do Remotion ([scripts/capturas.ts](scripts/capturas.ts)). Voltar a correr atualiza os números e as imagens. No Studio é a composição `Apresentacao`.
+
+Usa as mesmas peças dos vídeos das leis e mais cinco cenas:
+
+| Cena | O quê |
+|---|---|
+| `numbers` | Um número grande a contar e linhas que entram quando a voz as diz. |
+| `journey` | As fases de uma lei a acenderem-se uma a uma, entre duas palavras da narração. |
+| `site` | Capturas do site num cartão, com scroll lento; cada uma entra quando a voz diz `at`. |
+| `list` | Título e frases curtas, uma a uma. |
+| `repo` | O endereço do código escrito letra a letra, e uma frase. |
 
 ## Design
 

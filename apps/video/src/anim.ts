@@ -28,12 +28,16 @@ export const normWord = (s: string) =>
     .replace(/[^\p{L}\p{N}]/gu, "")
     .toLowerCase();
 
-/** Índice da palavra em que a narração começa a dizer `match` (uma ou mais palavras), a partir de `from`. */
+/**
+ * Índice da palavra em que a narração começa a dizer `match` (uma ou mais palavras), a partir de `from`.
+ * A voz junta às vezes várias palavras numa só ("144 foram"): procura também dentro delas.
+ */
 export function findWord(words: Word[], match: string, from = 0): number {
   const target = match.split(/\s+/).map(normWord).filter(Boolean);
   if (target.length === 0) return -1;
-  for (let i = from; i < words.length; i++) {
-    if (target.every((t, k) => normWord(words[i + k]?.text ?? "") === t)) return i;
+  const flat = words.flatMap((w, i) => (i < from ? [] : w.text.split(/\s+/).map((t) => ({ t: normWord(t), i })).filter((x) => x.t)));
+  for (let k = 0; k < flat.length; k++) {
+    if (target.every((t, j) => flat[k + j]?.t === t)) return flat[k]!.i;
   }
   return -1;
 }

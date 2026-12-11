@@ -58,9 +58,50 @@ export type StatusScene = {
   note: string | null;
 };
 
-export type CtaScene = { kind: "cta"; tagline: string };
+/** Fecho: o endereço do site, uma frase, o convite para seguir e a fonte. */
+export type CtaScene = { kind: "cta"; tagline: string; action: string; footer: string };
 
-export type SceneContent = HookScene | ProposalScene | PointScene | CompareScene | VoteScene | StatusScene | CtaScene;
+// --- Cenas do vídeo de apresentação (scripts/apresentacao.ts) ------------------------------
+
+/** Um número grande que conta até ao total, e linhas que aparecem quando a narração diz `at`. */
+export type NumbersScene = {
+  kind: "numbers";
+  total: number;
+  label: string;
+  rows: { value: number; label: string; color: "green" | "red" | "white"; at: string | null }[];
+};
+
+/** O percurso de uma lei: as fases acendem-se entre as palavras `from` e `to` da narração. */
+export type JourneyScene = { kind: "journey"; headline: string; from: string | null; to: string | null };
+
+/** Captura do site (relativa a public/), com o tamanho em píxeis. */
+export type SiteShot = { image: string; width: number; height: number; at: string | null };
+
+/** Imagens do site num cartão; cada uma entra quando a narração diz `at`. */
+export type SiteScene = { kind: "site"; headline: string; shots: SiteShot[] };
+
+/** Título e frases curtas, uma a uma. `**assim**` destaca palavras. */
+export type ListScene = { kind: "list"; headline: string; items: { text: string; at: string | null }[] };
+
+/** O endereço do código, escrito letra a letra a partir de `typeAt`, e uma frase a partir de `textAt`. */
+export type RepoScene = { kind: "repo"; headline: string; url: string; text: string; typeAt: string | null; textAt: string | null };
+
+export type SceneContent =
+  | HookScene
+  | ProposalScene
+  | PointScene
+  | CompareScene
+  | VoteScene
+  | StatusScene
+  | CtaScene
+  | NumbersScene
+  | JourneyScene
+  | SiteScene
+  | ListScene
+  | RepoScene;
+
+/** Cena antes da narração (como sai do roteiro). */
+export type Draft = SceneContent & { say: string };
 
 export type Scene = SceneContent & {
   /** Texto da narração. */
