@@ -70,4 +70,5 @@ Só tipografia (Red Hat Display e Figtree), cartões de texto brancos e o marca-
 
 - **Voz:** o edge-tts usa o serviço de leitura em voz alta do Microsoft Edge. É gratuito, mas não é uma API oficial e falha de vez em quando (o script tenta de novo e guarda as frases já feitas). Para produzir em quantidade, as mesmas vozes estão no Azure AI Speech, com API oficial e paga.
 - **Música:** o vídeo sai só com voz. A música junta-se na app do Instagram, que tem uma biblioteca com licença.
+- **Instagram (web):** ao publicar um Reel em `instagram.com`, o passo "Crop" abre em `1:1`. Se ficar assim, o Instagram corta e amplia o vídeo 1080×1920 e a capa `-capa.jpg`, e o texto das margens fica cortado no vídeo e na miniatura da grelha do perfil. Antes de avançar, clica no ícone de proporção ("Select crop"), no canto inferior esquerdo da pré-visualização, e escolhe `9:16` (ou `Original`). A capa carrega-se a seguir com "Select from computer".
 - **Licença do Remotion:** gratuito para particulares, organizações sem fins lucrativos e empresas até 3 pessoas; acima disso é preciso uma [licença](https://www.remotion.dev/license).
