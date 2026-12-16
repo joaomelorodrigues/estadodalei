@@ -107,15 +107,15 @@ A plataforma é uma stack Docker Compose ([docker-compose.yml](docker-compose.ym
 
 | Serviço | O quê |
 |---|---|
-| `mongo` | MongoDB 4.4 (funciona também em CPUs sem AVX, que o MongoDB 5+ exige). Os dados ficam no volume `estadodalei_mongo-data`. |
-| `app` | Site, API e sincronização automática, numa só imagem (`estadodalei:latest`). |
+| `mongo` | MongoDB 9.0. Os dados ficam no volume `estadodalei_mongo-data`. |
+| `website` | Site, API e sincronização automática, numa só imagem (`estadodalei-website:latest`). |
 
 ```sh
-pnpm stack        # constrói a imagem e arranca MongoDB + app em http://localhost:4000
+pnpm stack        # constrói a imagem e arranca MongoDB + website em http://127.0.0.1:20003
 pnpm stack:stop
 ```
 
-O `pnpm stack` e o `pnpm dev` usam ambos a porta 4000, por isso só um pode correr de cada vez. O servidor precisa de pelo menos 2 GB de RAM livres. O projeto é publicado num NAS Synology: ver [docs/publicar-no-nas.md](docs/publicar-no-nas.md).
+O `pnpm stack` usa a porta 20003 e o `pnpm dev` a 4000, por isso podem correr ao mesmo tempo. O servidor precisa de pelo menos 2 GB de RAM livres. O projeto é publicado no EC2 da Cyango (`pnpm run deploy`): ver [DEPLOYMENT.md](DEPLOYMENT.md).
 
 Depois de arrancar, o site atualiza-se sozinho:
 
@@ -136,15 +136,7 @@ Limite conhecido: o feed do Diário da República só tem os atos do próprio di
 
 ### Mudar a versão do MongoDB
 
-O MongoDB não abre ficheiros de dados de versões muito diferentes (ex.: 4.4 → 9.0). Para mudar de versão, copiar os dados e restaurá-los num volume novo:
-
-```sh
-mongodump --uri mongodb://127.0.0.1:20100/estadodalei --archive=estadodalei.archive
-docker compose rm -sf mongo && docker volume rm estadodalei_mongo-data
-# mudar MONGO_IMAGE no docker-compose.yml
-docker compose up -d --wait mongo
-mongorestore --uri mongodb://127.0.0.1:20100 --archive=estadodalei.archive
-```
+O MongoDB não abre ficheiros de dados de versões muito diferentes (ex.: 4.4 → 9.0). Depois de mudar a imagem no `docker-compose.yml`, correr `scripts/upgrade-mongo.sh <imagem antiga>` no Mac. No servidor, ver [DEPLOYMENT.md](DEPLOYMENT.md).
 
 Tudo, exceto as explicações revistas, também se reconstrói com uma sincronização (`pnpm sync`).
 

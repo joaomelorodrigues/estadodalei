@@ -1,0 +1,12 @@
+# Server override (scripts/deploy.sh adds it). Nginx Proxy Manager reaches the
+# website by its container name on cyango-proxy-network. Only NPM is on that network.
+services:
+  website:
+    networks:
+      - default
+      - proxy
+
+networks:
+  proxy:
+    name: cyango-proxy-network
+    external: true

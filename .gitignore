@@ -23,3 +23,6 @@ apps/video/public/leis/
 apps/video/public/fonts/
 apps/video/public/parties/
 apps/video/out/
+
+# local tool state (never deploy)
+logs/
