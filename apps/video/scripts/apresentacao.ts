@@ -23,7 +23,7 @@ import { bundleProject, getJson, narrateVideo, render, ROOT, writeCaption } from
 const ID = "apresentacao";
 const COMPOSITION = "Apresentacao";
 const VOICE = "pt-PT-RaquelNeural";
-const RATE = "+15%";
+const RATE = "+0%";
 const REPO = "github.com/joaomelorodrigues/estadodalei";
 
 const { values: opts } = parseArgs({

@@ -1,7 +1,7 @@
 """
 Narração em português de Portugal com as vozes neurais da Microsoft (edge-tts).
 
-Lê do stdin: {"voice": "pt-PT-RaquelNeural", "rate": "+10%", "items": [{"text": "...", "out": "/caminho.mp3"}]}
+Lê do stdin: {"voice": "pt-PT-RaquelNeural", "rate": "+0%", "items": [{"text": "...", "out": "/caminho.mp3"}]}
 Escreve cada MP3 e, ao lado, um .json com a duração e o início e o fim de cada palavra
 (em segundos), que servem para as legendas e para sincronizar a animação. Cada frase fica
 guardada assim que é gerada: se o serviço falhar a meio, a execução seguinte continua daí.

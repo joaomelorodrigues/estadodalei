@@ -33,7 +33,8 @@ const SceneInput = z.discriminatedUnion("kind", [
 export const RoteiroSchema = z.object({
   id: z.string(),
   voice: z.string().default("pt-PT-RaquelNeural"),
-  rate: z.string().default("+15%"),
+  /** Ritmo natural da voz. Um valor positivo acelera (ex.: "+10%"). */
+  rate: z.string().default("+0%"),
   /** Documento em que o texto se baseia (por omissão, o decreto ou o próprio projeto). */
   source: optional,
   /** Parágrafo extra para a legenda do post. */
@@ -276,7 +277,7 @@ export function roteiroTemplate(ini: InitiativeDetailDTO) {
   return {
     id: ini.id,
     voice: "pt-PT-RaquelNeural",
-    rate: "+15%",
+    rate: "+0%",
     source: approved?.number ? `${approved.type} n.º ${approved.number}/${ini.legislature}` : "",
     caption: "",
     official: {

@@ -46,7 +46,7 @@ O texto de `say` é o que a voz lê e o que aparece nas legendas; os outros camp
 | `status` | `note`, `sayAfter` | As fases da lei e o passo atual; o roteiro só acrescenta uma nota. |
 | `cta` | `tagline`, `say` | Fecho, com o endereço do site e o convite para seguir. |
 
-`voice` e `rate` (por omissão `+15%`) mudam a voz e o ritmo. A narração fica em cache em `public/leis/<id>/`: só as frases alteradas voltam a ser geradas.
+`voice` e `rate` (por omissão `+0%`, o ritmo natural da voz) mudam a voz e o ritmo. A narração fica em cache em `public/leis/<id>/`: só as frases alteradas voltam a ser geradas.
 
 ## Vídeo de apresentação
 
