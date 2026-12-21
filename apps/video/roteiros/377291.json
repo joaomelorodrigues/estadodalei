@@ -1,0 +1,52 @@
+{
+  "id": "377291",
+  "voice": "pt-PT-RaquelNeural",
+  "rate": "+15%",
+  "source": "Resolução da Assembleia da República que recomenda ao Governo o acompanhamento simultâneo dos filhos com doença oncológica por ambos os progenitores (PJR 1282/XVII/2.ª, JPP), aprovada em 28 de outubro de 2026",
+  "caption": "O Parlamento recomenda ao Governo que pai e mãe possam faltar ou estar de licença ao mesmo tempo para acompanhar um filho com cancro, cada um com subsídio de 100% da remuneração de referência, e com efeitos imediatos em situações urgentes. É uma recomendação: não obriga o Governo.",
+  "official": {
+    "code": "PJR 1282/XVII",
+    "title": "Recomenda ao Governo que permita o acompanhamento simultâneo dos filhos com doença oncológica por ambos os progenitores",
+    "authors": "JPP",
+    "status": "Publicada (Resolução da AR (Publicação DR), 10 de dezembro de 2026)",
+    "vote": "Votação final, 28 de outubro de 2026: aprovada (a favor: CH, IL, L, PCP, CDS-PP, BE, PAN, JPP; abstenção: PSD, PS)",
+    "article1": "",
+    "initialText": "",
+    "approvedText": "https://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4259335270646d6c6b5957526c55474679624746745a573530595849764f545a6b4f546c6a4e5751744f54426c59793030596a5a684c5468694e4459744d6a67794f44646c595463784d444d304c6d52765933673d&fich=96d99c5d-90ec-4b6a-8b46-28287ea71034.docx&Inline=true",
+    "parlamento": "https://www.parlamento.pt/ActividadeParlamentar/Paginas/DetalheIniciativa.aspx?BID=377291"
+  },
+  "scenes": [
+    {
+      "kind": "hook",
+      "headline": "Filho com cancro: **pai e mãe** ao mesmo tempo",
+      "punch": "É o que o Parlamento recomenda.",
+      "punchAt": "Parlamento",
+      "say": "Filho com cancro: e se o pai e a mãe pudessem ficar com ele ao mesmo tempo? É o que o Parlamento recomenda."
+    },
+    {
+      "kind": "point",
+      "title": "Os dois, **em simultâneo**",
+      "text": "Mudar o Código do Trabalho para que ambos os pais possam gozar ao mesmo tempo faltas ou licença para assistência a filho com doença oncológica, quando clinicamente certificado.",
+      "ref": "Ponto 1",
+      "say": "Os dois pais poderiam faltar ou estar de licença em simultâneo, durante tratamentos, internamentos ou momentos graves, com certificação clínica."
+    },
+    {
+      "kind": "point",
+      "title": "Subsídio de **100%** para cada um",
+      "text": "Nesses períodos, cada progenitor recebe o seu próprio subsídio para assistência a filho com doença oncológica, de 100% da remuneração de referência.",
+      "ref": "Ponto 2",
+      "say": "Nesses períodos, cada um recebia o seu próprio subsídio, de cem por cento da remuneração de referência."
+    },
+    {
+      "kind": "vote"
+    },
+    {
+      "kind": "status",
+      "note": "É uma recomendação ao Governo: não altera a lei por si só. Cabe ao Governo propor as mudanças.",
+      "sayAfter": "Atenção: é uma recomendação. Cabe ao Governo mudar a lei."
+    },
+    {
+      "kind": "cta"
+    }
+  ]
+}

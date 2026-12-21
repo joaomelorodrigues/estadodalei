@@ -25,7 +25,13 @@ const SceneInput = z.discriminatedUnion("kind", [
   z.object({ kind: z.literal("proposal"), title: optional, text, twist: optional, twistAt: optional, say: text }),
   z.object({ kind: z.literal("point"), title: text, text, ref: optional, say: text }),
   z.object({ kind: z.literal("compare"), topic: text, before: text, after: text, say: optional }),
-  z.object({ kind: z.literal("vote") }),
+  z.object({
+    kind: z.literal("vote"),
+    /** Só para corrigir à mão: substitui o título grande, a linha por baixo e/ou a narração. */
+    headline: optional,
+    context: optional,
+    say: optional,
+  }),
   z.object({ kind: z.literal("status"), note: optional, sayAfter: optional }),
   z.object({ kind: z.literal("cta"), tagline: optional, say: optional }),
 ]);
@@ -120,6 +126,72 @@ function voteSay(v: VoteDTO): string {
     .join(" ");
 }
 
+/**
+ * Votações que decidem a própria iniciativa (na generalidade, artigo a artigo, final global,
+ * e as votações únicas das resoluções e deliberações). Tudo o resto (parecer de recurso de
+ * admissibilidade, requerimentos, baixas à comissão…) é uma votação processual: o resultado
+ * não diz se a iniciativa foi aprovada.
+ */
+const LAW_VOTE = /^votacao (na generalidade|na especialidade|final global|final$|final |global|deliberacao|novo decreto)/;
+export const isLawVote = (v: Pick<VoteDTO, "phase">) => LAW_VOTE.test(norm(v.phase).trim());
+
+/** Recurso de admissibilidade: votou-se o parecer sobre a (não) admissão, não a iniciativa. */
+const isAdmissibilityVote = (v: Pick<VoteDTO, "phase">) => /admissibilidade/.test(norm(v.phase));
+
+/** Iniciativas com nome feminino ("a proposta", "a apreciação"); as outras são masculinas ("o projeto"). */
+const feminine = (ini: InitiativeDetailDTO) => /^(proposta|apreciacao)/.test(norm(ini.type));
+
+/** Depois desta votação do recurso, a iniciativa ficou admitida? */
+function admittedAfterAppeal(v: VoteDTO, ini: InitiativeDetailDTO): boolean {
+  const day = (d: string | null | undefined) => d ?? "";
+  const after = ini.events.filter((e) => day(e.date) >= day(v.date) && day(v.date) !== "");
+  if (after.some((e) => /^admissao/.test(norm(e.phase)))) return true;
+  if (after.some((e) => /^nao admissao/.test(norm(e.phase)))) return false;
+  // Sem evento de admissão registado: o parecer aprovado dá razão ao recurso.
+  return isApproved(v);
+}
+
+type VotePresentation = { headline?: string; context?: string; tone?: "neutral"; say?: string };
+
+/** Título, linha de contexto e narração da cena da votação, conforme o que foi votado. */
+function votePresentation(v: VoteDTO, ini: InitiativeDetailDTO): VotePresentation {
+  if (isLawVote(v)) return {};
+  const when = v.date ? ` a ${longDate(v.date)}` : "";
+  const sides = (lead: string) => {
+    if (v.unanimous) return `${lead} por unanimidade.`;
+    const say = (side: VoteSideDTO[]) => listPt(groups(side).map((g) => SPOKEN[g] ?? g));
+    return [
+      lead,
+      groups(v.inFavour).length ? ` Votaram a favor ${say(v.inFavour)}` : "",
+      groups(v.against).length ? `${groups(v.inFavour).length ? ";" : " Votaram"} contra ${say(v.against)}` : "",
+      groups(v.abstention).length ? `${groups(v.inFavour).length || groups(v.against).length ? ";" : ""} com abstenção de ${say(v.abstention)}` : "",
+      ".",
+    ].join("");
+  };
+
+  if (isAdmissibilityVote(v)) {
+    const fem = feminine(ini);
+    const subject = fem ? "A proposta" : "O projeto";
+    const admitted = admittedAfterAppeal(v, ini);
+    const headline = admitted ? (fem ? "Admitida" : "Admitido") : fem ? "Não admitida" : "Não admitido";
+    const context = `Recurso de admissibilidade ${isApproved(v) ? "aprovado" : "rejeitado"}${when}`;
+    const lead = admitted
+      ? `${subject} foi ${fem ? "admitida" : "admitido"} no Parlamento depois de um recurso.`
+      : `O recurso de admissibilidade foi ${isApproved(v) ? "aprovado" : "rejeitado"}${v.date ? `, a ${spokenDate(v.date)}` : ""}, e ${subject.toLowerCase()} não foi ${fem ? "admitida" : "admitido"}.`;
+    return { headline, context, say: sides(lead) };
+  }
+
+  // Outra votação processual (requerimento, baixa à comissão…): diz-se o que foi votado, nunca "Aprovada".
+  const phase = v.phase.charAt(0).toLowerCase() + v.phase.slice(1);
+  const req = /^requerimento/.test(norm(v.phase));
+  const subject = req ? "O requerimento" : `A ${phase}`;
+  const headline = req ? (isApproved(v) ? "Requerimento aprovado" : "Requerimento rejeitado") : "Votação intercalar";
+  const context = `${v.phase}${when}${req ? "" : `: ${isApproved(v) ? "aprovada" : "rejeitada"}`}`;
+  const base = `${subject} foi ${isApproved(v) ? "aprovado" : "rejeitado"}${v.date ? `, a ${spokenDate(v.date)}` : ""}`;
+  const tail = " Esta votação não decidiu a iniciativa.";
+  return { headline, context, tone: "neutral", say: v.unanimous ? `${base} por unanimidade.${tail}` : sides(base + ".") + tail };
+}
+
 const norm = (s: string) => s.normalize("NFD").replace(/\p{M}/gu, "").toLowerCase();
 
 function statusSay(ini: InitiativeDetailDTO): string {
@@ -209,6 +281,9 @@ export function buildScenes(roteiro: Roteiro, ini: InitiativeDetailDTO): Draft[]
           console.warn(`  ${ini.id}: ainda não há votação decisiva; a cena da votação fica de fora.`);
           break;
         }
+        const pres = votePresentation(v, ini);
+        const headline = s.headline ?? pres.headline;
+        const context = s.context ?? pres.context;
         out.push({
           kind: "vote",
           phase: v.phase,
@@ -219,7 +294,10 @@ export function buildScenes(roteiro: Roteiro, ini: InitiativeDetailDTO): Draft[]
           against: groups(v.against),
           abstention: groups(v.abstention),
           spoken: SPOKEN,
-          say: voteSay(v),
+          ...(headline ? { headline } : {}),
+          ...(context ? { context } : {}),
+          ...(pres.tone ? { tone: pres.tone } : {}),
+          say: s.say ?? pres.say ?? voteSay(v),
         });
         break;
       }

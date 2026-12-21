@@ -1,0 +1,52 @@
+{
+  "id": "356947",
+  "voice": "pt-PT-RaquelNeural",
+  "rate": "+15%",
+  "source": "Decreto da Assembleia da República n.º 117/XVII (Lei n.º 68/2026, publicada a 16 de novembro de 2026), que altera o artigo 327.º da Lei n.º 12/2022",
+  "caption": "O Complemento Garantia para a Infância passa a contar com as majorações das deduções por dependentes no IRS. A lei entra em vigor com o Orçamento do Estado seguinte à publicação.",
+  "official": {
+    "code": "PJL 674/XVII",
+    "title": "Reforça o Complemento Garantia para a Infância, assegurando a aplicação das majorações previstas nas deduções por dependentes em sede de IRS",
+    "authors": "PS",
+    "status": "Publicada (Lei (Publicação DR), 16 de novembro de 2026)",
+    "vote": "Votação final global, 28 de outubro de 2026: aprovada (a favor: CH, PS, IL, L, PCP, BE, PAN, JPP; contra: PSD, CDS-PP)",
+    "article1": "Artigo 1.º: A presente lei reforça o Complemento Garantia para a Infância, assegurando que o respetivo montante acompanha as majorações das deduções por dependentes previstas no artigo 78.º-A do Código do Imposto sobre o Rendimento das Pessoas Singulares, procedendo, para o efeito, à alteração da Lei n.º 12/2022, de 27 de junho.",
+    "initialText": "",
+    "approvedText": "https://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4259335270646d6c6b5957526c55474679624746745a573530595849764f546b314e44526b4d4751745a6a56684d6930304f5755774c5467794d6d45745a5441304e4759354e57526c4f47566c4c6d52765933673d&fich=99544d0d-f5a2-49e0-822a-e044f95de8ee.docx&Inline=true",
+    "parlamento": "https://www.parlamento.pt/ActividadeParlamentar/Paginas/DetalheIniciativa.aspx?BID=356947"
+  },
+  "scenes": [
+    {
+      "kind": "hook",
+      "headline": "Abono de família: o complemento **pode aumentar**",
+      "punch": "Pago pelas Finanças.",
+      "punchAt": "Finanças",
+      "say": "Tens filhos com abono de família? O complemento que as Finanças pagam pode aumentar."
+    },
+    {
+      "kind": "point",
+      "title": "Quem tem **direito**",
+      "text": "Crianças e jovens até aos 17 anos com abono de família. Se o abono e a dedução no IRS somarem menos do que a dedução máxima por dependente, a AT transfere a diferença.",
+      "ref": "Art. 327.º da Lei 12/2022",
+      "say": "É para crianças e jovens até aos dezassete anos com abono. Se o abono e a dedução no IRS não chegam à dedução máxima por dependente, as Finanças pagam a diferença."
+    },
+    {
+      "kind": "point",
+      "title": "Agora **com as majorações**",
+      "text": "O valor de referência passa a incluir as majorações das deduções por dependentes previstas no artigo 78.º-A do Código do IRS. Assim, o complemento acompanha essas majorações.",
+      "ref": "Art. 2.º",
+      "say": "Agora, essa dedução máxima passa a incluir as majorações do IRS. Ou seja, o complemento acompanha esses aumentos."
+    },
+    {
+      "kind": "vote"
+    },
+    {
+      "kind": "status",
+      "note": "Publicada a 16 de novembro de 2026. Entra em vigor com o Orçamento do Estado seguinte; depois, o Governo tem 90 dias para ajustar a regulamentação.",
+      "sayAfter": "Entra em vigor com o próximo Orçamento do Estado."
+    },
+    {
+      "kind": "cta"
+    }
+  ]
+}

@@ -181,7 +181,7 @@ async function main() {
   );
 
   const drafts = scenes(stats, shots);
-  const data = narrateVideo(ID, drafts, {
+  const data = await narrateVideo(ID, drafts, {
     voice: VOICE,
     rate: RATE,
     meta: { code: "", title: "Estado da Lei: o que é", source: "" },

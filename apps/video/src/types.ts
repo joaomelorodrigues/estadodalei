@@ -46,6 +46,12 @@ export type VoteScene = {
   abstention: string[];
   /** Como cada partido é dito na narração (para o símbolo aparecer quando é nomeado). */
   spoken: Record<string, string>;
+  /** Título grande, quando a votação não foi sobre a iniciativa (ex.: "Admitido"). Por omissão "Aprovada"/"Chumbada". */
+  headline?: string;
+  /** Linha por baixo do título, quando substitui a automática (ex.: "Recurso de admissibilidade aprovado a …"). */
+  context?: string;
+  /** Cor do título: neutra quando o resultado não é da iniciativa. */
+  tone?: "neutral";
 };
 
 /** Em que fase está a lei. */

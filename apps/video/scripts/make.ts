@@ -65,7 +65,7 @@ async function prepare(id: string): Promise<VideoData> {
   const ini = await getJson<InitiativeDetailDTO>(`${opts.api}/api/initiatives/${id}`);
   const roteiro = loadRoteiro(ini);
   const drafts = buildScenes(roteiro, ini);
-  const data = narrateVideo(id, drafts, {
+  const data = await narrateVideo(id, drafts, {
     voice: roteiro.voice,
     rate: roteiro.rate,
     meta: { code: ini.code, title: ini.title, source: roteiro.source ?? defaultSource(ini) },

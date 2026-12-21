@@ -1,0 +1,57 @@
+{
+  "id": "356473",
+  "voice": "xai:perseus",
+  "rate": "+0%",
+  "official": {
+    "code": "PJL 544/XVII",
+    "title": "Procede à criação da Carreira Especial de Medicina Dentária no Serviço Nacional de Saúde",
+    "authors": "PAN",
+    "status": "Publicada (Lei (Publicação DR), 11 de agosto de 2026)",
+    "vote": "Votação final global, 17 de julho de 2026: aprovada por unanimidade",
+    "article1": "Artigo 1.º: A presente lei cria a carreira de médico dentista nas entidades públicas empresariais integradas no Serviço Nacional de Saúde, bem como nos demais serviços e organismos da Administração Pública que desenvolvam atividades de prestação de cuidados de saúde oral, e define o seu regime legal, bem como os requisitos de habilitação profissional para integração na carreira.",
+    "initialText": "",
+    "approvedText": "https://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4259335270646d6c6b5957526c55474679624746745a573530595849765a6a49314e57553559544d744e54686b597930305a6a646c4c5468685a5459744d6a6330597a41304d6a67324d6a63304c6d52765933673d&fich=f255e9a3-58dc-4f7e-8ae6-274c04286274.docx&Inline=true",
+    "parlamento": "https://www.parlamento.pt/ActividadeParlamentar/Paginas/DetalheIniciativa.aspx?BID=356473"
+  },
+  "scenes": [
+    {
+      "kind": "hook",
+      "headline": "Dentistas no **SNS** passam a ter carreira própria?",
+      "punch": "Já é lei.",
+      "punchAt": "lei",
+      "say": "Os médicos dentistas no SNS passam a ter uma carreira especial. Já é lei."
+    },
+    {
+      "kind": "point",
+      "title": "Transição sem **perda de direitos**",
+      "text": "Os dentistas que já trabalham no SNS saem da carreira de técnico superior e transitam para a nova carreira, sem perda de salário nem de antiguidade.",
+      "ref": "Art. 15.º da Lei n.º 45/2026",
+      "say": "Os dentistas que já estão no SNS saem da carreira de técnico superior e transitam para a nova carreira, sem perder salário nem antiguidade."
+    },
+    {
+      "kind": "point",
+      "title": "Três categorias na **saúde oral**",
+      "text": "A carreira organiza-se em assistente, assessor e assessor sénior, nos Serviços de Saúde Oral das Unidades Locais de Saúde.",
+      "ref": "Arts. 5.º e 8.º da Lei n.º 45/2026",
+      "say": "A carreira tem três categorias: assistente, assessor e assessor sénior, integrados nos Serviços de Saúde Oral."
+    },
+    {
+      "kind": "point",
+      "title": "Incentivos para **zonas carenciadas**",
+      "text": "Os concursos anuais baseiam-se nos gabinetes existentes ou previstos, com incentivos à mobilidade para regiões com falta de dentistas.",
+      "ref": "Art. 13.º da Lei n.º 45/2026",
+      "say": "Os concursos passam a contar com incentivos para levar dentistas às zonas mais carenciadas do país."
+    },
+    {
+      "kind": "vote"
+    },
+    {
+      "kind": "status",
+      "note": "Lei n.º 45/2026, publicada a 11 de agosto. Entra em vigor com o Orçamento do Estado para 2027, que aguarda promulgação.",
+      "sayAfter": "É a Lei quarenta e cinco de dois mil e vinte e seis e entra em vigor com o Orçamento do Estado para dois mil e vinte e sete."
+    },
+    {
+      "kind": "cta"
+    }
+  ]
+}

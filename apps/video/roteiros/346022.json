@@ -1,0 +1,59 @@
+{
+  "id": "346022",
+  "voice": "xai:castor",
+  "rate": "+0%",
+  "source": "Lei n.º 43/2026, de 10 de agosto (Decreto da Assembleia da República n.º 88/XVII), que aprova o regime jurídico do programa Voltar a Casa",
+  "caption": "A Lei n.º 43/2026 cria o programa Voltar a Casa para doentes com alta clínica que aguardam resposta social nos hospitais: dá prioridade ao apoio domiciliário, prevê uma bolsa de camas com referência de 1 800 € mensais e cria Residências de Transição até 10 utentes com apoio 24 horas por dia. Aprovada a 19 de junho de 2026 e publicada a 10 de agosto; produz efeitos com o Orçamento do Estado para 2027.",
+  "official": {
+    "code": "PJL 389/XVII",
+    "title": "Cria o Programa “Voltar a Casa”, para dar resposta às pessoas que se encontram nos hospitais com alta clínica a aguardar vaga em respostas sociais",
+    "authors": "PS",
+    "status": "Publicada (Lei (Publicação DR), 10 de agosto de 2026)",
+    "vote": "Votação final global, 19 de junho de 2026: aprovada (a favor: CH, PS, L, PCP, BE, PAN, JPP; contra: PSD, IL, CDS-PP)",
+    "article1": "Artigo 1.º: A presente lei aprova o regime jurídico do programa “Voltar a Casa”, que visa assegurar respostas sociais seguras para pessoas com alta clínica, através da prestação de cuidados de saúde e apoio social em equipamentos sociais, apoio domiciliário ou respostas de transição, em função das necessidades concretas de cada situação, e cria uma nova resposta social para as pessoas que tenham alta clínica e que necessitem de cuidados (…)",
+    "initialText": "",
+    "approvedText": "https://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4259335270646d6c6b5957526c55474679624746745a573530595849764e6d55315954466c4f5463744e6a55324d7930304d54637a4c5467334d6d49744d6a45324e4441784e44646c4d5463334c6d52765933673d&fich=6e5a1e97-6563-4173-872b-21640147e177.docx&Inline=true",
+    "parlamento": "https://www.parlamento.pt/ActividadeParlamentar/Paginas/DetalheIniciativa.aspx?BID=346022"
+  },
+  "scenes": [
+    {
+      "kind": "hook",
+      "headline": "Alta do hospital, mas **sem vaga num lar**?",
+      "punch": "Há um programa novo.",
+      "punchAt": "programa",
+      "say": "Doentes com alta hospitalar mas sem vaga num lar passam a ter um programa próprio."
+    },
+    {
+      "kind": "point",
+      "title": "Primeiro, **voltar a casa**",
+      "text": "O programa Voltar a Casa privilegia apoio domiciliário, centro de dia, cuidados continuados em casa ou acolhimento familiar, sempre que seja seguro.",
+      "ref": "Art. 5.º da Lei n.º 43/2026",
+      "say": "Chama-se Voltar a Casa e dá prioridade ao apoio domiciliário, centro de dia ou cuidados continuados em casa, sempre que seja seguro."
+    },
+    {
+      "kind": "point",
+      "title": "Bolsa de camas até **1 800 € por mês**",
+      "text": "Quando não há vagas na rede solidária, a Segurança Social pode contratar novas camas: o Estado paga a diferença entre a comparticipação familiar e 1 800 € mensais.",
+      "ref": "Art. 5.º, n.º 4 e 5, da Lei n.º 43/2026",
+      "say": "Se não houver vagas, a Segurança Social pode contratar novas camas, pagando o Estado a diferença entre a comparticipação da família e mil e oitocentos euros por mês."
+    },
+    {
+      "kind": "point",
+      "title": "Nova **Residência de Transição**",
+      "text": "Cria residências temporárias até 10 utentes, com apoio 24 horas por dia, por um período até dois anos enquanto se encontra solução definitiva.",
+      "ref": "Art. 6.º da Lei n.º 43/2026",
+      "say": "Cria ainda Residências de Transição até dez utentes, com apoio vinte e quatro horas por dia, até dois anos enquanto surge vaga definitiva."
+    },
+    {
+      "kind": "vote"
+    },
+    {
+      "kind": "status",
+      "note": "Lei n.º 43/2026, publicada a 10 de agosto. Produz efeitos com o Orçamento do Estado para 2027.",
+      "sayAfter": "É a Lei quarenta e três de dois mil e vinte e seis, e produz efeitos com o Orçamento do Estado para dois mil e vinte e sete."
+    },
+    {
+      "kind": "cta"
+    }
+  ]
+}

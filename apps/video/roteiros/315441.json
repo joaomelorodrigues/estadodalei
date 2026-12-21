@@ -1,0 +1,59 @@
+{
+  "id": "315441",
+  "voice": "xai:celeste",
+  "rate": "+15%",
+  "source": "Lei n.º 52/2026, de 19 de agosto (Decreto da Assembleia da República n.º 96/XVII), que altera a Lei n.º 46/2020 (Estatuto do Antigo Combatente)",
+  "caption": "A Lei n.º 52/2026 estende os transportes públicos gratuitos a todos os antigos combatentes com cartão, em todo o território nacional e independentemente da morada, e também às viúvas e viúvos que cumpram os requisitos do Estatuto. Aprovada a 17 de julho de 2026, publicada a 19 de agosto; entra em vigor com o Orçamento do Estado para 2027.",
+  "official": {
+    "code": "PJL 153/XVII",
+    "title": "Estende a Gratuitidade dos Transportes Públicos aos Antigos Combatentes em Todo o Território Nacional",
+    "authors": "CH",
+    "status": "Publicada (Lei (Publicação DR), 19 de agosto de 2026)",
+    "vote": "Votação final global, 17 de julho de 2026: aprovada (a favor: PSD, CH, PS, IL, CDS-PP, BE, PAN, JPP; abstenção: L, PCP)",
+    "article1": "Artigo 1.º: O presente diploma procede à segunda alteração à Lei n.º 46/2020, de 20 de agosto, que aprova o Estatuto do Antigo Combatente, estendendo o direito ao transporte público gratuito a todo o território nacional.",
+    "initialText": "",
+    "approvedText": "https://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4259335270646d6c6b5957526c55474679624746745a573530595849764e47466b597a6b314e6d4d744f5755784e4330305a4751794c546b7a5a4749744e6a6b324e324d315a4751334d6a41794c6d52765933673d&fich=4adc956c-9e14-4dd2-93db-6967c5dd7202.docx&Inline=true",
+    "parlamento": "https://www.parlamento.pt/ActividadeParlamentar/Paginas/DetalheIniciativa.aspx?BID=315441"
+  },
+  "scenes": [
+    {
+      "kind": "hook",
+      "headline": "Antigo combatente? **Transportes grátis em todo o país**",
+      "punch": "Viva onde viver.",
+      "punchAt": "viverem",
+      "say": "Antigos combatentes vão ter transportes públicos grátis em todo o país, vivam onde viverem."
+    },
+    {
+      "kind": "point",
+      "title": "Em **todo o território**",
+      "text": "O Governo tem de garantir transportes públicos gratuitos em todo o país a quem tem o cartão de antigo combatente, independentemente da morada.",
+      "ref": "Art. 17.º do Estatuto do Antigo Combatente",
+      "say": "Basta ter o cartão de antigo combatente. A zona onde mora deixa de contar."
+    },
+    {
+      "kind": "point",
+      "title": "Também para **viúvas e viúvos**",
+      "text": "O direito estende-se à viúva ou ao viúvo de antigo combatente que cumpra os requisitos do Estatuto.",
+      "ref": "Art. 17.º do Estatuto do Antigo Combatente",
+      "say": "O direito vale também para viúvas e viúvos de antigos combatentes que cumpram os requisitos do Estatuto."
+    },
+    {
+      "kind": "point",
+      "title": "Paga-se o que **se usa**",
+      "text": "Os operadores de transportes são compensados com base na validação e na utilização efetiva do passe.",
+      "ref": "Art. 17.º, n.º 2, do Estatuto do Antigo Combatente",
+      "say": "E os operadores são pagos conforme as viagens validadas com o passe."
+    },
+    {
+      "kind": "vote"
+    },
+    {
+      "kind": "status",
+      "note": "Lei n.º 52/2026, publicada a 19 de agosto. Entra em vigor com o Orçamento do Estado para 2027.",
+      "sayAfter": "É a Lei cinquenta e dois de dois mil e vinte e seis, e entra em vigor com o Orçamento do Estado para dois mil e vinte e sete."
+    },
+    {
+      "kind": "cta"
+    }
+  ]
+}

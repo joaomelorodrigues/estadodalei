@@ -1,0 +1,59 @@
+{
+  "id": "315770",
+  "voice": "xai:ara",
+  "rate": "+0%",
+  "source": "Lei n.º 59/2026, de 25 de agosto (Decreto da Assembleia da República n.º 108/XVII), primeira alteração à Lei n.º 45/2018 (regime jurídico TVDE)",
+  "caption": "A Lei n.º 59/2026 altera as regras dos TVDE (como Uber e Bolt): permite escolher motorista com conhecimento de português, exige serviço de emergência ligado em tempo real às autoridades, regula câmaras facultativas sem som no interior dos carros (só com aceitação de passageiro e motorista, cifradas até 30 dias), cria um dístico inamovível do IMT com código QR e alarga a idade máxima dos veículos para 10 anos (12 nos 100% elétricos). Aprovada a 17 de julho de 2026, publicada a 25 de agosto e em vigor desde 1 de setembro de 2026.",
+  "official": {
+    "code": "PPL 46/XVII",
+    "title": "Aprova a primeira alteração à Lei n.º 45/2018, de 10 de agosto, que estabelece o regime jurídico da atividade de transporte individual e remunerado de passageiros em veículos descaracterizados a partir de plataforma eletrónica",
+    "authors": "Assembleia Legislativa da Região Autónoma da Madeira",
+    "status": "Publicada (Lei (Publicação DR), 25 de agosto de 2026)",
+    "vote": "Votação final global, 17 de julho de 2026: aprovada (a favor: PSD, CH, CDS-PP, JPP; contra: PS, IL, L, PCP, BE)",
+    "article1": "Artigo 1.º: O presente diploma procede à primeira alteração à Lei n.º 45/2018, de 10 de agosto, retificada pela Declaração de Retificação n.º 25-A/2018, de 10 de agosto, que estabelece o regime jurídico da atividade de transporte individual e remunerado de passageiros em veículos descaracterizados a partir de plataforma eletrónica (TVDE).",
+    "initialText": "",
+    "approvedText": "https://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4259335270646d6c6b5957526c55474679624746745a573530595849764e546b7a4f4441344e5755745a6a59304d5330304f474d324c57497a5a5759744e4755354e7a51774e474d34595467314c6d52765933673d&fich=5938085e-f641-48c6-b3ef-4e97404c8a85.docx&Inline=true",
+    "parlamento": "https://www.parlamento.pt/ActividadeParlamentar/Paginas/DetalheIniciativa.aspx?BID=315770"
+  },
+  "scenes": [
+    {
+      "kind": "hook",
+      "headline": "Andas de **Uber ou Bolt**? A lei dos TVDE mudou.",
+      "punch": "E já está em vigor.",
+      "punchAt": "vigor",
+      "say": "Andas de Uber ou Bolt? A lei dos TVDE mudou e já está em vigor."
+    },
+    {
+      "kind": "point",
+      "title": "Motorista em **português** e emergência",
+      "text": "As plataformas têm de permitir escolher motorista com conhecimento de português e incluir serviço de emergência ligado em tempo real às autoridades com partilha de localização.",
+      "ref": "Art. 19.º, n.º 1, alíneas i) e j), da Lei n.º 45/2018 (Lei n.º 59/2026)",
+      "say": "As apps têm de permitir escolher motorista que fale português e incluir serviço de emergência ligado às autoridades."
+    },
+    {
+      "kind": "point",
+      "title": "**Câmaras** dentro do carro, só se aceitares",
+      "text": "O vídeo no interior é facultativo, vem desligado por defeito, não grava som e exige aceitação de passageiro e motorista. As imagens são cifradas e apagadas até 30 dias.",
+      "ref": "Art. 19.º-A da Lei n.º 45/2018 (Lei n.º 59/2026)",
+      "say": "Podem ter câmaras no interior, mas desligadas por defeito, sem som e só se passageiro e motorista aceitarem."
+    },
+    {
+      "kind": "point",
+      "title": "Dístico com **código QR** e carros até 10 anos",
+      "text": "Cada veículo leva dístico inamovível do IMT com código QR para confirmar matrícula, licença e seguro. A idade máxima passa para 10 anos, ou 12 nos elétricos.",
+      "ref": "Art. 12.º, n.os 7, 10 e 13, da Lei n.º 45/2018 (Lei n.º 59/2026)",
+      "say": "Os carros levam dístico com código QR do IMT e podem circular até dez anos, ou doze nos elétricos."
+    },
+    {
+      "kind": "vote"
+    },
+    {
+      "kind": "status",
+      "note": "Lei n.º 59/2026, publicada a 25 de agosto. Já está em vigor desde 1 de setembro de 2026.",
+      "sayAfter": "É a Lei cinquenta e nove de dois mil e vinte e seis, em vigor desde um de setembro."
+    },
+    {
+      "kind": "cta"
+    }
+  ]
+}

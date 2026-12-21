@@ -25,7 +25,7 @@ Para cada lei saem três ficheiros em `out/`: o vídeo (som a -14 LUFS, o nível
 |---|---|
 | Votação, estado, datas, autores, número da iniciativa | API, ou seja, os dados oficiais. O roteiro não os pode alterar. |
 | Texto explicativo | `roteiros/<id>.json`; sem roteiro, a explicação revista da iniciativa (`explanation`: `plainTitle`, `shortHook`, `beforeAfter`) |
-| Voz | [edge-tts](https://github.com/rany2/edge-tts), voz `pt-PT-RaquelNeural` (ou `pt-PT-DuarteNeural`), com o tempo de cada palavra para as legendas e as animações |
+| Voz | [edge-tts](https://github.com/rany2/edge-tts), voz `pt-PT-RaquelNeural` (ou `pt-PT-DuarteNeural`), ou a [API de voz da xAI](https://docs.x.ai) com `"voice": "xai:<voz>"`; em ambos há o tempo de cada palavra para as legendas e as animações |
 | Símbolos dos partidos, cores e fontes | Os mesmos do site (`apps/site/public/parties`, Figtree e Red Hat Display), copiados para `public/` por `scripts/assets.ts` |
 
 ## Um vídeo novo (o template)
@@ -61,6 +61,8 @@ Usa as mesmas peças dos vídeos das leis e mais cinco cenas:
 | `site` | Capturas do site num cartão, com scroll lento; cada uma entra quando a voz diz `at`. |
 | `list` | Título e frases curtas, uma a uma. |
 | `repo` | O endereço do código escrito letra a letra, e uma frase. |
+
+**Voz da xAI:** `"voice": "xai:celeste"` (ou `xai:ursa`, `xai:ara`, `xai:perseus`, `xai:castor`…) usa a API `POST https://api.x.ai/v1/tts` em `pt-PT`, com a chave na variável de ambiente `XAI_API_KEY`. O `rate` (`+15%`) passa a velocidade `1.15`. A xAI devolve o tempo de cada carácter, que se junta em palavras (`scripts/tts-xai.ts`). Tenta de novo nos erros passageiros e, se falhar, o vídeo usa o edge-tts (Raquel, ou Duarte nas vozes masculinas). Custa 15 $ por milhão de caracteres (um vídeo de 45 s tem cerca de 700 caracteres, ou seja, uns 0,01 $). Para experimentar sem mexer no roteiro: `pnpm video 377454 --voice xai:celeste --suffix xai` escreve `out/377454-xai.mp4` sem tocar em `out/377454.mp4`.
 
 ## Design
 

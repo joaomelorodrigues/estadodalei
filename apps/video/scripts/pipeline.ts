@@ -12,6 +12,7 @@ import { normWord } from "../src/anim";
 import { FPS, TRANSITION_FRAMES } from "../src/theme";
 import type { Draft, LeiProps, Scene, VideoData, Word } from "../src/types";
 import { syncAssets } from "./assets";
+import { rateToSpeed, synthXai } from "./tts-xai";
 
 export const ROOT = path.resolve(import.meta.dirname, "..");
 export const OUT = path.join(ROOT, "out");
@@ -29,8 +30,40 @@ export async function getJson<T>(url: string): Promise<T> {
 
 type Narration = { file: string; duration: number; words: Word[] };
 
-/** Gera a narração de cada texto. Os ficheiros já gerados (mesma voz, ritmo e texto) são reaproveitados. */
-function narrate(dir: string, voice: string, rate: string, texts: string[]): Narration[] {
+/** Vozes xAI masculinas: se a xAI falhar, o edge-tts usa o Duarte para elas e a Raquel para as outras. */
+const XAI_MALE = new Set(["perseus", "castor", "rex", "sal", "kepler", "orion", "zagan", "helios", "helix", "zenith", "atlas", "altair", "lux", "cosmo", "lumen", "sirius", "naksh", "rigel", "leo"]);
+
+/** Narração de cada texto: voz "xai:<voz>" (API da xAI) ou voz do edge-tts. Se a xAI falhar, cai para o edge-tts. */
+async function narrate(dir: string, voice: string, rate: string, texts: string[]): Promise<Narration[]> {
+  if (!voice.toLowerCase().startsWith("xai:")) return narrateEdge(dir, voice, rate, texts);
+  const xai = voice.slice(4).trim().toLowerCase();
+  try {
+    return await narrateXai(dir, xai, rate, texts);
+  } catch (error) {
+    const fallback = XAI_MALE.has(xai) ? "pt-PT-DuarteNeural" : "pt-PT-RaquelNeural";
+    console.error(`  ✗ a xAI falhou (${(error as Error).message}); a usar o edge-tts (${fallback})`);
+    return narrateEdge(dir, fallback, rate, texts);
+  }
+}
+
+/** Uma chamada à xAI por texto (cena), com os tempos por palavra; o resultado fica em cache como no edge-tts. */
+async function narrateXai(dir: string, xai: string, rate: string, texts: string[]): Promise<Narration[]> {
+  const speed = rateToSpeed(rate);
+  const items = texts.map((text) => {
+    const hash = createHash("sha1").update(`xai:${xai}|${speed}|${text}`).digest("hex").slice(0, 12);
+    return { text, out: path.join(dir, `${hash}.mp3`), meta: path.join(dir, `${hash}.json`) };
+  });
+  const missing = items.filter((i) => !existsSync(i.out) || !existsSync(i.meta));
+  if (missing.length) console.log(`  voz: ${missing.length} ${missing.length === 1 ? "frase" : "frases"} (xai:${xai}, velocidade ${speed})`);
+  for (const i of missing) {
+    const meta = await synthXai(i.text, xai, speed, i.out);
+    writeFileSync(i.meta, JSON.stringify(meta));
+  }
+  return items.map((i) => ({ file: path.basename(i.out), ...(JSON.parse(readFileSync(i.meta, "utf8")) as Omit<Narration, "file">) }));
+}
+
+/** Gera a narração de cada texto com o edge-tts. Os ficheiros já gerados (mesma voz, ritmo e texto) são reaproveitados. */
+function narrateEdge(dir: string, voice: string, rate: string, texts: string[]): Narration[] {
   const items = texts.map((text) => {
     const hash = createHash("sha1").update(`${voice}|${rate}|${text}`).digest("hex").slice(0, 12);
     return { text, out: path.join(dir, `${hash}.mp3`), meta: path.join(dir, `${hash}.json`) };
@@ -91,15 +124,15 @@ function withPunctuation(say: string, words: Word[]): Word[] {
  * onde também é escrito o video.json; as narrações antigas (texto alterado) são apagadas.
  * `keep` são outros ficheiros dessa pasta a não apagar (ex.: imagens).
  */
-export function narrateVideo(
+export async function narrateVideo(
   id: string,
   drafts: Draft[],
   opts: { voice: string; rate: string; meta: Omit<VideoData, "id" | "scenes">; keep?: string[] },
-): VideoData {
+): Promise<VideoData> {
   const dir = path.join(ROOT, "public", "leis", id);
   mkdirSync(dir, { recursive: true });
 
-  const voice = narrate(dir, opts.voice, opts.rate, drafts.map((d) => d.say));
+  const voice = await narrate(dir, opts.voice, opts.rate, drafts.map((d) => d.say));
   const scenes: Scene[] = drafts.map((d, i) => {
     const n = voice[i]!;
     // A voz acaba com quase 1 s de silêncio: a cena dura até à última palavra, mais a pausa.

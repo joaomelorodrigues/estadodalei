@@ -33,8 +33,12 @@ export function Vote({ scene }: { scene: Scene & VoteScene }) {
   );
 
   const result = pop(frame, fps, 2);
+  const headline = scene.headline ?? (scene.approved ? "Aprovada" : "Chumbada");
+  // Títulos longos (ex.: "Não admitido", "Requerimento aprovado") encolhem para caber na largura.
+  const fontSize = headline.length <= 9 ? 150 : headline.length <= 13 ? 120 : Math.max(64, Math.floor(1500 / headline.length));
+  const color = scene.tone === "neutral" ? C.white : scene.approved ? "#22C55E" : "#EF4444";
   const phase = scene.phase.charAt(0).toLowerCase() + scene.phase.slice(1);
-  const context = [scene.unanimous ? "Por unanimidade" : null, `na ${phase}`, scene.date ? `a ${longDate(scene.date)}` : null]
+  const context = scene.context ?? [scene.unanimous ? "Por unanimidade" : null, `na ${phase}`, scene.date ? `a ${longDate(scene.date)}` : null]
     .filter(Boolean)
     .join(", ");
 
@@ -44,16 +48,16 @@ export function Vote({ scene }: { scene: Scene & VoteScene }) {
         style={{
           fontFamily: FONT_DISPLAY,
           fontWeight: 900,
-          fontSize: 150,
+          fontSize,
           lineHeight: 0.95,
           letterSpacing: "-0.03em",
-          color: scene.approved ? "#22C55E" : "#EF4444",
+          color,
           opacity: Math.min(1, result * 2),
           transform: `scale(${0.8 + 0.2 * result})`,
           transformOrigin: "left center",
         }}
       >
-        {scene.approved ? "Aprovada" : "Chumbada"}
+        {headline}
       </div>
       <div style={rise(ease(frame, 6))}>
         <Body style={{ color: C.white, opacity: 0.85 }}>{context.charAt(0).toUpperCase() + context.slice(1)}</Body>

@@ -1,0 +1,61 @@
+{
+  "id": "377487",
+  "voice": "xai:celeste",
+  "rate": "+15%",
+  "source": "Projeto de Lei n.º 856/XVII/2.ª (Livre), texto inicial de 4 de dezembro de 2026, que altera o Estatuto do Cuidador Informal e o Código do Trabalho",
+  "caption": "O Livre propõe que o subsídio de apoio ao cuidador informal deixe de depender dos rendimentos da família do cuidador, que também quem cuida a tempo parcial possa recebê-lo e que a pessoa cuidada não tenha de receber o complemento por dependência. É discutido na generalidade a 18 de dezembro de 2026 e ainda tem de ser votado.",
+  "official": {
+    "code": "PJL 856/XVII",
+    "title": "Reconhece o direito de todos os cuidadores informais ao subsídio de apoio e ao exercício de atividade profissional",
+    "authors": "L",
+    "status": "Em curso (Discussão generalidade, 18 de dezembro de 2026)",
+    "vote": "ainda sem votação",
+    "article1": "Artigo 1.º: A presente lei procede: a) à quarta alteração ao Estatuto do Cuidador Informal, aprovado em anexo à Lei n.º 100/2019, de 6 de setembro, e alterado pela Lei n.º 20/2024, de 8 de fevereiro, Decreto-Lei n.º 86/2024, de 6 de novembro e Decreto-Lei n.º 138/2025, de 29 de dezembro; b) à alteração ao Código do Trabalho, aprovado em anexo à Lei n.° 7/2009, de 12 de fevereiro.",
+    "initialText": "",
+    "approvedText": "",
+    "parlamento": "https://www.parlamento.pt/ActividadeParlamentar/Paginas/DetalheIniciativa.aspx?BID=377487"
+  },
+  "scenes": [
+    {
+      "kind": "hook",
+      "headline": "Cuida de um familiar? O subsídio **pode mudar**",
+      "punch": "Sem contar o rendimento da família.",
+      "punchAt": "família",
+      "say": "Cuida de um familiar? O subsídio de cuidador pode deixar de depender do rendimento da sua família."
+    },
+    {
+      "kind": "proposal",
+      "text": "Abrir o subsídio de apoio a todos os cuidadores informais e reconhecer quem cuida e trabalha.",
+      "say": "O Livre propõe abrir o subsídio de apoio a todos os cuidadores informais."
+    },
+    {
+      "kind": "point",
+      "title": "Sem **condição de recursos**",
+      "text": "A atribuição e o montante do subsídio deixam de depender da composição e dos rendimentos do agregado familiar do cuidador.",
+      "ref": "Art. 12.º do Estatuto",
+      "say": "O valor e o acesso ao subsídio deixam de depender dos rendimentos do agregado do cuidador."
+    },
+    {
+      "kind": "point",
+      "title": "Também a **tempo parcial**",
+      "text": "O subsídio passa a poder ser reconhecido a quem cuida a tempo completo e a tempo parcial. O valor de cada um fica para diploma próprio.",
+      "ref": "Art. 10.º e 14.º do Estatuto",
+      "say": "Quem cuida a tempo parcial também passa a ter direito, com um valor a definir pelo Governo."
+    },
+    {
+      "kind": "point",
+      "title": "Sem exigir **complemento**",
+      "text": "A pessoa cuidada deixa de ter de receber o complemento por dependência para que o cuidador seja reconhecido.",
+      "ref": "Art. 3.º do Estatuto",
+      "say": "E a pessoa cuidada deixa de ter de receber o complemento por dependência."
+    },
+    {
+      "kind": "status",
+      "note": "Discussão na generalidade a 18 de dezembro. Ainda tem de ser votado.",
+      "sayAfter": "É discutido a dezoito de dezembro. Se for aprovado, só entra em vigor com o Orçamento do ano seguinte."
+    },
+    {
+      "kind": "cta"
+    }
+  ]
+}

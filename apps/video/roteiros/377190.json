@@ -1,0 +1,64 @@
+{
+  "id": "377190",
+  "voice": "pt-PT-RaquelNeural",
+  "rate": "+15%",
+  "source": "Proposta de Lei n.º 106/XVII",
+  "caption": "A contribuição aplica-se só ao período de tributação de 2026, não pode ser deduzida no IRC e é declarada e paga até ao 9.º mês depois do fim desse período.",
+  "official": {
+    "code": "PPL 106/XVII",
+    "title": "Cria a contribuição de solidariedade temporária sobre o setor petrolífero",
+    "authors": "Governo",
+    "status": "Aprovada (Requerimento dispensa redação final, 10 de dezembro de 2026)",
+    "vote": "Votação final global, 10 de dezembro de 2026: aprovada (a favor: PSD, CH, PS, L, BE, JPP; contra: IL; abstenção: PCP, CDS-PP, PAN)",
+    "article1": "Artigo 1.º: A presente lei cria a contribuição de solidariedade temporária sobre o setor petrolífero, adiante designada «CSTSP», dirigida à compensação dos encargos públicos suportados com as medidas de regulação pública, designadamente, na mitigação do impacto da subida anómala dos preços dos combustíveis e de estabilização do mercado, de que beneficiam os sujeitos passivos.",
+    "initialText": "",
+    "approvedText": "",
+    "parlamento": "https://www.parlamento.pt/ActividadeParlamentar/Paginas/DetalheIniciativa.aspx?BID=377190"
+  },
+  "scenes": [
+    {
+      "kind": "hook",
+      "headline": "As **petrolíferas** vão pagar uma taxa extra?",
+      "punch": "Sim, sobre os lucros excedentários.",
+      "punchAt": "Sim",
+      "say": "As petrolíferas vão pagar uma taxa extra? Sim, sobre os lucros excedentários."
+    },
+    {
+      "kind": "proposal",
+      "text": "Criar uma contribuição temporária sobre os lucros excedentários das empresas de extração e refinação de petróleo.",
+      "say": "O Governo propôs uma contribuição temporária sobre os lucros excedentários das empresas de extração e refinação de petróleo."
+    },
+    {
+      "kind": "point",
+      "title": "**33%** sobre o excedente",
+      "text": "Incide sobre o lucro tributável de 2026 que ultrapasse em mais de 20% a média de 2024 e 2025.",
+      "ref": "Art. 3.º, n.º 2, e art. 4.º",
+      "say": "A taxa é de trinta e três por cento, sobre o lucro de 2026 que ultrapasse em mais de vinte por cento a média de 2024 e 2025."
+    },
+    {
+      "kind": "point",
+      "title": "Só **petróleo** e refinação",
+      "text": "Aplica-se às empresas com pelo menos 37,5% do volume de negócios na extração ou refinação de petróleo.",
+      "ref": "Art. 2.º, n.º 2, alínea b)",
+      "say": "Aplica-se às empresas que fazem pelo menos trinta e sete e meio por cento do volume de negócios na extração ou refinação de petróleo."
+    },
+    {
+      "kind": "point",
+      "title": "Receita para **apoios**",
+      "text": "O dinheiro só pode financiar apoios a famílias, bombeiros, setor social e transportes de mercadorias e de passageiros.",
+      "ref": "Art. 10.º",
+      "say": "E o dinheiro só pode financiar apoios a famílias, bombeiros, entidades do setor social e empresas de transportes."
+    },
+    {
+      "kind": "vote"
+    },
+    {
+      "kind": "status",
+      "note": "Aplica-se só aos lucros de 2026. Se for promulgada, entra em vigor no dia a seguir à publicação.",
+      "sayAfter": "Aplica-se só aos lucros de 2026. Se for promulgada, entra em vigor no dia a seguir à publicação."
+    },
+    {
+      "kind": "cta"
+    }
+  ]
+}

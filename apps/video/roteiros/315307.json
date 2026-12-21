@@ -1,0 +1,59 @@
+{
+  "id": "315307",
+  "voice": "xai:ara",
+  "rate": "+15%",
+  "source": "Lei n.º 57/2026, de 24 de agosto (Decreto da Assembleia da República n.º 101/XVII), que altera a Lei n.º 33/2025 e a Lei n.º 15/2014",
+  "caption": "A Lei n.º 57/2026 reforça os direitos na gravidez, parto e pós-parto: todos os atos médicos e de enfermagem no parto ficam registados com a justificação clínica e o consentimento, a mulher tem direito a essa informação, atos sem indicação clínica ou sem consentimento passam a ser definidos como práticas inadequadas e os indicadores, como as taxas de cesariana e episiotomia, são publicados por instituição. Aprovada a 17 de julho de 2026, publicada a 24 de agosto e em vigor.",
+  "official": {
+    "code": "PJL 106/XVII",
+    "title": "Lei de prevenção e proteção contra a violência obstétrica",
+    "authors": "L",
+    "status": "Publicada (Lei (Publicação DR), 24 de agosto de 2026)",
+    "vote": "Votação final global, 17 de julho de 2026: aprovada (a favor: PSD, PS, IL, PCP, CDS-PP, JPP; contra: L, BE, PAN; abstenção: CH)",
+    "article1": "Artigo 1.º: A presente Lei procede à alteração da Lei n.º 33/2025, de 31 de março, que promove os direitos na gravidez e no parto.",
+    "initialText": "",
+    "approvedText": "https://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4259335270646d6c6b5957526c55474679624746745a573530595849764e54646a5a4445794d5451745a4455774f533030597a417a4c546b785a5755744e54466d597a49304e7a646b595441334c6d52765933673d&fich=57cd1214-d509-4c03-91ee-51fc2477da07.docx&Inline=true",
+    "parlamento": "https://www.parlamento.pt/ActividadeParlamentar/Paginas/DetalheIniciativa.aspx?BID=315307"
+  },
+  "scenes": [
+    {
+      "kind": "hook",
+      "headline": "Vai ter um bebé? **Tudo fica registado**",
+      "punch": "E tem direito a saber porquê.",
+      "punchAt": "porquê",
+      "say": "Vai ter um bebé? Tudo o que lhe fizerem no parto tem de ficar registado, e tem direito a saber porquê."
+    },
+    {
+      "kind": "point",
+      "title": "Cada ato no parto **fica registado**",
+      "text": "Os atos médicos e de enfermagem no parto são registados com a justificação clínica e o consentimento dado ou recusado. Depois, a mulher tem direito a essa informação.",
+      "ref": "Art. 7.º da Lei n.º 33/2025",
+      "say": "Cada ato médico ou de enfermagem fica registado, com a justificação e o seu consentimento ou recusa, e tem direito a essa informação."
+    },
+    {
+      "kind": "point",
+      "title": "Sem consentimento, é **prática inadequada**",
+      "text": "Atos sem indicação clínica, sem consentimento livre e esclarecido ou só por conveniência do serviço passam a ser práticas inadequadas, salvo em emergência.",
+      "ref": "Art. 2.º da Lei n.º 33/2025",
+      "say": "Atos sem indicação clínica, sem o seu consentimento ou só por conveniência do hospital passam a ser práticas inadequadas, salvo em emergência."
+    },
+    {
+      "kind": "point",
+      "title": "Taxas de cesariana **por hospital**",
+      "text": "Indicadores como as taxas de episiotomia e de cesariana passam a ser publicados todos os anos, também por instituição.",
+      "ref": "Art. 10.º da Lei n.º 33/2025",
+      "say": "E as taxas de cesariana e de episiotomia passam a ser publicadas todos os anos, hospital a hospital."
+    },
+    {
+      "kind": "vote"
+    },
+    {
+      "kind": "status",
+      "note": "Lei n.º 57/2026, publicada a 24 de agosto. Em vigor desde 25 de agosto de 2026.",
+      "sayAfter": "É a Lei cinquenta e sete de dois mil e vinte e seis, e já está em vigor."
+    },
+    {
+      "kind": "cta"
+    }
+  ]
+}

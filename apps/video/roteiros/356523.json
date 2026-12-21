@@ -1,0 +1,52 @@
+{
+  "id": "356523",
+  "voice": "xai:ursa",
+  "rate": "+0%",
+  "source": "Lei n.º 31/2026, de 14 de julho (Decreto da Assembleia da República n.º 75/XVII), que reforça a resposta social serviço de assistência pessoal de apoio à pessoa com deficiência ou incapacidade",
+  "caption": "A Lei n.º 31/2026 torna gratuito o serviço de assistência pessoal de apoio à pessoa com deficiência ou incapacidade, sem comparticipação familiar nem condição de recursos, e prevê alargar a resposta em 30% no primeiro ano de execução, com novos centros de apoio à vida independente e mais horas, além de reforçar o valor hora dos assistentes pessoais. Aprovada a 22 de maio de 2026 e publicada a 14 de julho; produz efeitos com a entrada em vigor do Orçamento do Estado para 2027.",
+  "official": {
+    "code": "PJL 556/XVII",
+    "title": "Reforça a resposta social serviço de assistência pessoal de apoio à pessoa com deficiência ou incapacidade, assegurando a gratuitidade da medida",
+    "authors": "PS",
+    "status": "Publicada (Lei (Publicação DR), 14 de julho de 2026)",
+    "vote": "Votação final global, 22 de maio de 2026: aprovada (a favor: CH, PS, IL, L, PCP, BE, PAN, JPP; contra: PSD, CDS-PP)",
+    "article1": "Artigo 1.º: A presente lei estabelece o alargamento da resposta social serviço de assistência pessoal de apoio à pessoa com deficiência ou incapacidade no âmbito do Modelo de Apoio à Vida independente (MAVI), mediante a celebração de novos acordos de cooperação e o aumento de número de horas de assistência pessoal contratualizadas ao abrigo dos acordos já existentes. (…)",
+    "initialText": "",
+    "approvedText": "https://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4259335270646d6c6b5957526c55474679624746745a573530595849764d44566b59575a685a445974596a45795a4330304d6d4a6d4c574535595749744d7a55774e7a55784d5455784e7a59324c6d52765933673d&fich=05dafad6-b12d-42bf-a9ab-350751151766.docx&Inline=true",
+    "parlamento": "https://www.parlamento.pt/ActividadeParlamentar/Paginas/DetalheIniciativa.aspx?BID=356523"
+  },
+  "scenes": [
+    {
+      "kind": "hook",
+      "headline": "Assistência pessoal **gratuita** para pessoas com deficiência?",
+      "punch": "Está na lei.",
+      "punchAt": "lei",
+      "say": "Pessoas com deficiência vão ter assistência pessoal gratuita. Está na lei."
+    },
+    {
+      "kind": "point",
+      "title": "Sem **comparticipação** da família",
+      "text": "O serviço de assistência pessoal é gratuito: não há comparticipação familiar nem verificação da condição de recursos da pessoa ou do seu agregado.",
+      "ref": "Art. 3.º da Lei n.º 31/2026",
+      "say": "Não há comparticipação familiar, nem condição de recursos da pessoa ou do agregado."
+    },
+    {
+      "kind": "point",
+      "title": "Mais **30%** de capacidade",
+      "text": "No primeiro ano de execução, a resposta cresce 30%: novos centros de apoio à vida independente e mais horas nos que já funcionam.",
+      "ref": "Art. 2.º, n.º 2, alínea a), da Lei n.º 31/2026",
+      "say": "No primeiro ano, a resposta cresce trinta por cento, com novos centros e mais horas."
+    },
+    {
+      "kind": "vote"
+    },
+    {
+      "kind": "status",
+      "note": "Lei n.º 31/2026, publicada a 14 de julho. Produz efeitos com a entrada em vigor do Orçamento do Estado para 2027, que ainda aguarda promulgação.",
+      "sayAfter": "É a Lei trinta e um de dois mil e vinte e seis e produz efeitos com o Orçamento do Estado para dois mil e vinte e sete."
+    },
+    {
+      "kind": "cta"
+    }
+  ]
+}
