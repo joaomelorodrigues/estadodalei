@@ -5,8 +5,13 @@
  * ({ text, start, end } em segundos), o mesmo formato que o edge-tts devolve, para as legendas
  * e as animações continuarem sincronizadas. Precisa da variável de ambiente XAI_API_KEY.
  */
-import { writeFileSync } from "node:fs";
+import { existsSync, writeFileSync } from "node:fs";
+import { fileURLToPath } from "node:url";
 import type { Word } from "../src/types";
+
+// A chave pode estar no .env da raiz do repositório (ignorado pelo git).
+const ROOT_ENV = fileURLToPath(new URL("../../../.env", import.meta.url));
+if (!process.env.XAI_API_KEY && existsSync(ROOT_ENV)) process.loadEnvFile(ROOT_ENV);
 
 const ENDPOINT = "https://api.x.ai/v1/tts";
 const ATTEMPTS = 4;
