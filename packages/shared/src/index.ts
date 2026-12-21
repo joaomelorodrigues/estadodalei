@@ -434,7 +434,7 @@ export interface PartyAgreementDTO {
   votesUntil: string | null;
 }
 
-export type SourceProvider = "ar" | "opendata" | "dre-rss";
+export type SourceProvider = "ar" | "opendata" | "dre-rss" | "dre-api";
 
 export type SyncJob = "parliament" | "dre" | "composition";
 
@@ -553,3 +553,79 @@ export function normalizeSearch(text: string): string {
     .replace(/\s+/g, " ")
     .trim();
 }
+
+// ---------------------------------------------------------------------------
+// Autarquias: regulamentos e planos municipais (DR, 2.ª série, Parte H)
+// ---------------------------------------------------------------------------
+
+export type MunicipalCategory = "regulamento" | "plano";
+export type MunicipalPhase = "started" | "consultation" | "approved" | "corrected" | "other";
+export type MunicipalKind = "new" | "amendment" | "revision" | "repeal";
+
+export const MUNICIPAL_CATEGORIES: Record<MunicipalCategory, string> = {
+  regulamento: "Regulamento",
+  plano: "Plano urbanístico",
+};
+
+export interface MunicipalParticipationDTO {
+  days: number;
+  unit: "working" | "calendar";
+  startsAt: string;
+  endsAt: string;
+  /** true: o fim é calculado (os feriados municipais não entram na conta). */
+  estimated: boolean;
+  stage: "consultation" | "preventive";
+  /** Ainda dá para participar (o fim é hoje ou depois). */
+  open: boolean;
+}
+
+export interface MunicipalActSummaryDTO {
+  id: string;
+  actType: string;
+  number: string | null;
+  summary: string;
+  municipality: { code: string; name: string; region: string };
+  date: string;
+  category: MunicipalCategory;
+  phase: MunicipalPhase;
+  kind: MunicipalKind | null;
+  participation: MunicipalParticipationDTO | null;
+  drUrl: string;
+}
+
+export interface MunicipalActDetailDTO extends MunicipalActSummaryDTO {
+  title: string | null;
+  issuer: string | null;
+  subject: string | null;
+  /** A frase do edital sobre o prazo, tal como está. */
+  participationSentence: string | null;
+  contactEmail: string | null;
+  projectUrl: string | null;
+  deliberations: { body: "camara" | "assembleia"; date: string }[];
+  /** Texto integral publicado no DR. */
+  text: string | null;
+  pdfUrl: string | null;
+  /** Outras publicações do mesmo regulamento ou plano, da mais antiga para a mais recente. */
+  related: MunicipalActSummaryDTO[];
+}
+
+/** Como mostrar a fase de um ato municipal, em linguagem simples. */
+export function municipalPhaseLabel(phase: MunicipalPhase, kind: MunicipalKind | null, participationOpen: boolean): string {
+  switch (phase) {
+    case "consultation":
+      return participationOpen ? "Em consulta pública" : "Esteve em consulta pública";
+    case "started":
+      return participationOpen ? "Aberto a sugestões" : "Procedimento iniciado";
+    case "approved":
+      if (kind === "repeal") return "Revogado";
+      if (kind === "amendment") return "Alteração aprovada";
+      if (kind === "revision") return "Revisão aprovada";
+      return "Aprovado";
+    case "corrected":
+      return "Retificação";
+    default:
+      return "Publicação";
+  }
+}
+
+export * from "./municipios.js";

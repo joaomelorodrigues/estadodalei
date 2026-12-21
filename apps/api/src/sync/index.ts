@@ -11,13 +11,14 @@ import { fetchDreSerie1 } from "../sources/dre.js";
 import { fetchParliamentFromOpenData } from "../sources/opendata.js";
 import type { ParliamentSnapshot } from "../sources/types.js";
 import { deriveState } from "./status.js";
+import { syncMunicipalActs, type MunicipalSyncOptions } from "./municipal.js";
 import { extractOfficialTexts, TEXTS_PER_RUN } from "./texts.js";
 
 const log = logger("sync");
 const BATCH = 250;
 
-/** "texts" fica fora da frescura (/api/status): um atraso nos textos não torna os dados antigos. */
-type Job = "parliament" | "dre" | "composition" | "texts";
+/** "texts" e "municipal" ficam fora da frescura (/api/status): um atraso nos textos não torna os dados antigos. */
+type Job = "parliament" | "dre" | "composition" | "texts" | "municipal";
 
 async function inBatches<T>(ops: T[], write: (batch: T[]) => Promise<unknown>) {
   for (let i = 0; i < ops.length; i += BATCH) await write(ops.slice(i, i + BATCH));
@@ -186,6 +187,12 @@ export function syncTexts(limit = TEXTS_PER_RUN) {
   return tracked("texts", async () => ({ provider: "ar" as const, stats: await extractOfficialTexts(limit), dataAsOf: null }));
 }
 
+// --- Autarquias (DR, 2.ª série, Parte H) ----------------------------------------------
+
+export function syncMunicipal(opts: MunicipalSyncOptions = {}) {
+  return tracked("municipal", () => syncMunicipalActs(opts));
+}
+
 // --- Orquestração ----------------------------------------------------------------
 
 let running: Promise<void> | null = null;
@@ -203,6 +210,8 @@ async function syncAll() {
     // Só depois da AR (já libertou a memória do ficheiro grande) e sem contar para o resultado.
     await syncTexts().catch(() => {});
   }
+  // Autarquias: independente do resto e sem contar para o resultado (nem para a frescura).
+  await syncMunicipal().catch(() => {});
   const failed = results.filter((r) => r.status === "rejected");
   if (failed.length === results.length) throw new Error("todas as sincronizações falharam");
 }

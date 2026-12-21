@@ -11,11 +11,14 @@ const { currentPath = "/" } = Astro.props;
 const icons = {
   home: '<path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"/><path d="M3 10a2 2 0 0 1 .709-1.528l7-5.999a2 2 0 0 1 2.582 0l7 5.999A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>',
   user: '<circle cx="12" cy="8" r="5"/><path d="M20 21a8 8 0 0 0-16 0"/>',
+  landmark:
+    '<line x1="3" x2="21" y1="22" y2="22"/><line x1="6" x2="6" y1="18" y2="11"/><line x1="10" x2="10" y1="18" y2="11"/><line x1="14" x2="14" y1="18" y2="11"/><line x1="18" x2="18" y1="18" y2="11"/><polygon points="12 2 20 7 4 7"/>',
 };
 
 const navLinks = [
   { href: "/", label: "Início", icon: icons.home, match: (p: string) => p === "/" },
   { href: "/para-mim", label: "O que me afeta", icon: icons.user, match: (p: string) => p.startsWith("/para-mim") },
+  { href: "/autarquias", label: "Autarquias", icon: icons.landmark, match: (p: string) => p.startsWith("/autarquias") },
 ];
 ---
 

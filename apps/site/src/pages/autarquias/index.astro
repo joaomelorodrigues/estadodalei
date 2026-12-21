@@ -1,0 +1,215 @@
+---
+import MainLayout from "@/layouts/MainLayout.astro";
+import ApiUnavailable from "@/components/ApiUnavailable.astro";
+import { MunicipalActList } from "@/components/MunicipalActList";
+import { ConcelhoPicker } from "@/components/ConcelhoPicker";
+import { MUNICIPALITIES, municipalityByCode, type MunicipalActSummaryDTO, type Paginated } from "@estadodalei/shared";
+import { api } from "@/lib/api";
+
+const PAGE_SIZE = 10;
+const FILTERS = [
+  { id: "", label: "Tudo" },
+  { id: "approved", label: "Aprovados" },
+  { id: "consultation", label: "Em consulta ou consultados" },
+] as const;
+
+const params = Astro.url.searchParams;
+const code = params.get("concelho") ?? "";
+const municipality = /^\d{4}$/.test(code) ? municipalityByCode(code) : undefined;
+const phase = FILTERS.find((f) => f.id === params.get("fase"))?.id ?? "";
+const query = (extra: Record<string, string>) => {
+  const q = new URLSearchParams();
+  if (municipality) q.set("concelho", municipality.code);
+  for (const [k, v] of Object.entries(extra)) if (v) q.set(k, v);
+  const s = q.toString();
+  return s ? `?${s}` : "";
+};
+
+// Endereços da API para "Carregar mais" (o browser pede as páginas seguintes).
+const openEndpoint = `/api/municipal/open${query({})}`;
+const recentEndpoint = `/api/municipal${query({ phase })}`;
+
+let open: Paginated<MunicipalActSummaryDTO> | null = null;
+let recent: Paginated<MunicipalActSummaryDTO> | null = null;
+try {
+  const sep = (e: string) => (e.includes("?") ? "&" : "?");
+  [open, recent] = await Promise.all([
+    api<Paginated<MunicipalActSummaryDTO>>(`${openEndpoint.slice(4)}${sep(openEndpoint)}pageSize=${PAGE_SIZE}`),
+    api<Paginated<MunicipalActSummaryDTO>>(`${recentEndpoint.slice(4)}${sep(recentEndpoint)}pageSize=${PAGE_SIZE}`),
+  ]);
+} catch (err) {
+  console.error("[autarquias] API indisponível:", err);
+  Astro.response.status = 503;
+}
+
+// Concelhos agrupados por distrito; Açores e Madeira no fim.
+const regions = new Map<string, typeof MUNICIPALITIES>();
+for (const m of [...MUNICIPALITIES].sort((a, b) => a.name.localeCompare(b.name, "pt"))) {
+  if (!regions.has(m.region)) regions.set(m.region, []);
+  regions.get(m.region)!.push(m);
+}
+const regionOrder = [...regions.keys()].sort((a, b) => {
+  const islands = (r: string) => (r === "Açores" || r === "Madeira" ? 1 : 0);
+  return islands(a) - islands(b) || a.localeCompare(b, "pt");
+});
+
+const feedUrl = `/api/municipal/feed.xml${municipality ? `?concelho=${municipality.code}` : ""}`;
+const where = municipality ? `em ${municipality.name}` : "no país";
+Astro.response.headers.set("Cache-Control", "public, max-age=60");
+---
+
+<MainLayout
+  title={municipality ? `${municipality.name}: regulamentos e consultas públicas | estadodalei.pt` : "Regulamentos e consultas públicas das câmaras municipais | estadodalei.pt"}
+  description="Os regulamentos e planos que as câmaras municipais aprovam e as consultas públicas em que podes participar, a partir do Diário da República."
+  currentPath="/autarquias"
+>
+  <Fragment slot="head">
+    <link rel="alternate" type="application/rss+xml" title={`Regulamentos e planos ${where}`} href={feedUrl} />
+  </Fragment>
+
+  <section class="bg-[#135BFF] text-white">
+    <div class="mx-auto max-w-6xl px-4 py-10 sm:px-6 lg:px-8">
+      <div class="max-w-3xl space-y-2.5">
+        <span class="text-xs font-bold uppercase tracking-wider text-blue-50">Autarquias</span>
+        <h1 class="font-editorial text-3xl font-extrabold text-white sm:text-4xl">Regulamentos e consultas públicas da tua câmara</h1>
+        <p class="text-sm font-medium leading-relaxed text-blue-50 sm:text-base">
+          As regras que as câmaras municipais aprovam (taxas, estacionamento, apoios sociais, PDM…) e as consultas públicas em que
+          ainda podes dar a tua opinião.
+        </p>
+      </div>
+
+      <div class="mt-6 max-w-xl">
+        <span class="mb-1.5 block text-xs font-bold text-blue-50">Concelho</span>
+        <ConcelhoPicker client:painted value={municipality?.code ?? ""} />
+      </div>
+      <noscript>
+      <form method="get" action="/autarquias" class="mt-6 flex max-w-xl flex-wrap items-end gap-2" >
+        <label class="flex min-w-0 flex-1 flex-col gap-1.5 text-xs font-bold text-blue-50">
+          Concelho
+          <select
+            name="concelho"
+           
+            class="h-11 w-full rounded-xl border-0 bg-white px-3 text-sm font-semibold text-foreground focus:outline-none focus:ring-2 focus:ring-white/70"
+          >
+            <option value="">Todos os concelhos</option>
+            {
+              regionOrder.map((region) => (
+                <optgroup label={region}>
+                  {regions.get(region)!.map((m) => (
+                    <option value={m.code} selected={m.code === municipality?.code}>
+                      {m.name}
+                    </option>
+                  ))}
+                </optgroup>
+              ))
+            }
+          </select>
+        </label>
+        <button type="submit" class="h-11 rounded-xl bg-foreground px-5 text-sm font-bold text-white hover:bg-[#081747]">
+          Ver
+        </button>
+      </form>
+      </noscript>
+    </div>
+  </section>
+
+  {
+    !open || !recent ? (
+      <ApiUnavailable />
+    ) : (
+      <div class="mx-auto max-w-6xl space-y-12 px-4 py-8 sm:px-6 lg:px-8">
+        <section aria-labelledby="abertas">
+          <h2 id="abertas" class="font-editorial text-2xl font-extrabold text-foreground">
+            Podes participar agora
+          </h2>
+          <p class="mt-1 text-sm text-muted-foreground">
+            {open.total} {open.total === 1 ? "consulta pública ou pedido de sugestões" : "consultas públicas e pedidos de sugestões"} a
+            decorrer {where}, a acabar primeiro.
+          </p>
+          <MunicipalActList
+            client:painted
+            initial={open}
+            endpoint={openEndpoint}
+            hideMunicipality={!!municipality}
+            emptyText={`Não encontrámos consultas públicas a decorrer ${where}.`}
+          />
+        </section>
+
+        <section aria-labelledby="publicado">
+          <div class="flex flex-wrap items-end justify-between gap-3">
+            <div>
+              <h2 id="publicado" class="font-editorial text-2xl font-extrabold text-foreground">
+                Publicado no Diário da República
+              </h2>
+              <p class="mt-1 text-sm text-muted-foreground">
+                {recent.total} {recent.total === 1 ? "publicação" : "publicações"} {where}, as mais recentes primeiro.
+              </p>
+            </div>
+            <nav aria-label="Filtrar" class="flex flex-wrap gap-1.5 text-xs font-bold">
+              {FILTERS.map((f) => (
+                <a
+                  href={`/autarquias${query({ fase: f.id })}`}
+                  aria-current={f.id === phase ? "page" : undefined}
+                  class:list={[
+                    "rounded-full border px-3 py-1.5",
+                    f.id === phase ? "border-foreground bg-foreground text-white" : "border-border bg-card text-foreground/80 hover:border-foreground/40",
+                  ]}
+                >
+                  {f.label}
+                </a>
+              ))}
+            </nav>
+          </div>
+          <MunicipalActList
+            client:painted
+            initial={recent}
+            endpoint={recentEndpoint}
+            hideMunicipality={!!municipality}
+            emptyText={`Ainda não há publicações ${where}.`}
+          />
+        </section>
+
+        <section aria-labelledby="como" class="grid gap-6 border-t border-border pt-8 text-sm leading-relaxed text-muted-foreground md:grid-cols-2">
+          <div>
+            <h2 id="como" class="text-base font-bold text-foreground">
+              De onde vêm estes dados
+            </h2>
+            <p class="mt-2">
+              Todos os dias lemos a 2.ª série do Diário da República, onde as câmaras municipais publicam os regulamentos, os planos
+              urbanísticos e as consultas públicas. Ficam de fora os concursos, as contratações e os loteamentos.
+            </p>
+            <p class="mt-2">
+              O fim de cada consulta é calculado a partir do edital, em dias úteis. Os feriados municipais não entram na conta, por isso
+              a data é uma estimativa: confirma sempre no edital.
+            </p>
+          </div>
+          <div>
+            <h2 class="text-base font-bold text-foreground">Receber as novidades {municipality ? `de ${municipality.name}` : ""}</h2>
+            <p class="mt-2">
+              Este endereço RSS recebe cada publicação nova {where}. Cola-o num leitor de RSS (Feedly, Inoreader, NetNewsWire…).
+            </p>
+            <p class="mt-2 break-all rounded-xl border border-border bg-card px-3 py-2 font-mono text-xs text-foreground">
+              <a href={feedUrl} class="hover:text-primary">{new URL(feedUrl, Astro.url.origin).href}</a>
+            </p>
+            {!municipality && <p class="mt-2">Escolhe um concelho acima para receber só as desse concelho.</p>}
+          </div>
+        </section>
+      </div>
+    )
+  }
+</MainLayout>
+
+<script is:inline>
+  // Quem já escolheu um concelho volta a ele (a escolha é guardada pelo ConcelhoPicker).
+  (() => {
+    const KEY = "estadodalei:concelho";
+    const params = new URLSearchParams(location.search);
+    try {
+      if (params.has("concelho")) localStorage.setItem(KEY, params.get("concelho") || "");
+      else {
+        const saved = localStorage.getItem(KEY);
+        if (saved && /^\d{4}$/.test(saved)) location.replace(`/autarquias?concelho=${saved}`);
+      }
+    } catch {}
+  })();
+</script>

@@ -47,6 +47,19 @@ const schema = z.object({
     .optional()
     .transform((v) => v || "https://eu.i.posthog.com")
     .pipe(z.string().url()),
+  /**
+   * Autarquias (DR, 2.ª série, Parte H): na primeira sincronização, quantos dias para trás ler.
+   * 60 dias chegam para apanhar as consultas públicas que ainda estão abertas.
+   */
+  MUNICIPAL_BACKFILL_DAYS: z.coerce.number().int().min(1).max(3650).default(60),
+  /**
+   * Pasta dos ficheiros originais descarregados pelos scrapers (PDFs, imagens), só para uso interno.
+   * No Docker é o volume raw-data (/data/raw); fora dele, .data/raw na raiz do repositório.
+   */
+  RAW_DATA_DIR: z
+    .string()
+    .optional()
+    .transform((v) => path.resolve(v || path.join(process.cwd(), "../../.data/raw"))),
   /** Pasta do build do site Astro (por omissão ../site/dist). */
   SITE_DIST: z.string().optional(),
 });

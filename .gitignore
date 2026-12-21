@@ -12,6 +12,9 @@ dist/
 # local backups
 .archive/
 
+# ficheiros originais descarregados pelos scrapers (volume raw-data no Docker)
+.data/
+
 # logs
 *.log
 

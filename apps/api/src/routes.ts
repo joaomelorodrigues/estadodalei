@@ -31,9 +31,13 @@ import { Composition, Diploma, DreAct, Initiative, SyncRun } from "./models.js";
 import { keyVote, toDetail, toDiploma, toDreAct, toSummary, toSyncRun, toVote } from "./serializers.js";
 import { isSyncRunning, runSync } from "./sync/index.js";
 import { logger } from "./logger.js";
+import { municipal } from "./municipalRoutes.js";
 
 const log = logger("api");
 export const api = Router();
+
+// Autarquias: regulamentos e planos municipais (ver municipalRoutes.ts).
+api.use("/municipal", municipal);
 
 const LAW_TYPES = TYPE_GROUPS.leis!.codes;
 const SUMMARY_PROJECTION = { events: 0, votes: 0, authorDeputies: 0 } as const;

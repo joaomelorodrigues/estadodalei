@@ -46,6 +46,24 @@ docker exec estadodalei-mongo mongodump --db estadodalei --gzip --archive > back
 docker exec -i estadodalei-mongo mongorestore --gzip --archive --drop < backup.archive.gz
 ```
 
+## Raw files (scrapers)
+
+| | |
+|---|---|
+| Volume | `estadodalei_raw-data`, mounted in `estadodalei-website` at `/data/raw` (`RAW_DATA_DIR`). Outside Docker: `.data/raw` at the repo root (ignored by git). |
+| What | Original files the scrapers download (PDFs, images), for internal use only: to prove the source and to extract again without downloading again. Never served by the website. |
+| Layout | `apps/api/src/rawStore.ts`. Files are named by the SHA-256 of their content (`ab/abcdef….pdf`); the metadata (source URL, date, type) lives in MongoDB. |
+
+A deploy keeps the volume. `mongodump` does not include these files, so back them up on their own:
+
+```sh
+# backup and restore (on the server)
+docker run --rm -v estadodalei_raw-data:/data -v "$PWD":/backup alpine tar -czf /backup/raw-data.tar.gz -C /data .
+docker run --rm -v estadodalei_raw-data:/data -v "$PWD":/backup alpine tar -xzf /backup/raw-data.tar.gz -C /data
+```
+
+The disk is shared with the other sites and Cyango: check the free space (`df -h /`) as the archive grows.
+
 ### Change the MongoDB version
 
 A new major version cannot open old data files (for example 4.4 to 9.0). Change the image in `docker-compose.yml`, then:

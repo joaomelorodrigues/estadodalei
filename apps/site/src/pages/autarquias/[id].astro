@@ -1,0 +1,193 @@
+---
+import MainLayout from "@/layouts/MainLayout.astro";
+import ApiUnavailable from "@/components/ApiUnavailable.astro";
+import { MUNICIPAL_CATEGORIES, municipalPhaseLabel, type MunicipalActDetailDTO } from "@estadodalei/shared";
+import { api, ApiError } from "@/lib/api";
+import { formatDate, formatDayMonthYear } from "@/lib/format";
+import { actReference, deadlineNote, suggestionMailto } from "@/lib/municipal";
+
+const { id = "" } = Astro.params;
+if (!/^\d{1,15}$/.test(id)) return Astro.redirect("/404");
+
+let act: MunicipalActDetailDTO | null = null;
+try {
+  act = await api<MunicipalActDetailDTO>(`/municipal/${id}`);
+} catch (err) {
+  if (err instanceof ApiError && err.status === 404) return Astro.redirect("/404");
+  console.error("[autarquias] API indisponível:", err);
+  Astro.response.status = 503;
+}
+
+const p = act?.participation ?? null;
+const open = p?.open ?? false;
+const label = act ? municipalPhaseLabel(act.phase, act.kind, open) : "";
+const reference = act ? actReference(act) : "";
+const paragraphs = (act?.text ?? "").split(/\n{2,}/).map((s) => s.trim()).filter(Boolean);
+const words = (act?.text ?? "").split(/\s+/).filter(Boolean).length;
+const longText = words > 900;
+
+// Email já preenchido para o contacto que o edital indica (ver lib/municipal.ts).
+const mailto = act ? suggestionMailto(act) : null;
+
+const bodyLabel = { camara: "Câmara Municipal", assembleia: "Assembleia Municipal" } as const;
+Astro.response.headers.set("Cache-Control", "public, max-age=60");
+---
+
+<MainLayout
+  title={act ? `${act.municipality.name}: ${act.summary} | estadodalei.pt` : "Autarquias | estadodalei.pt"}
+  description={act ? `${label}. ${reference}, publicado no Diário da República de ${formatDate(act.date)}.` : undefined}
+  currentPath="/autarquias"
+>
+  {
+    !act ? (
+      <ApiUnavailable />
+    ) : (
+      <article class="mx-auto max-w-3xl px-4 py-8 sm:px-6 lg:px-8">
+        <nav aria-label="Caminho" class="text-xs font-semibold text-muted-foreground">
+          <a href="/autarquias" class="hover:text-primary">Autarquias</a>
+          <span aria-hidden="true"> / </span>
+          <a href={`/autarquias?concelho=${act.municipality.code}`} class="hover:text-primary">{act.municipality.name}</a>
+        </nav>
+
+        <header class="mt-4">
+          <p class="text-xs font-bold uppercase tracking-wider text-primary">
+            {MUNICIPAL_CATEGORIES[act.category]} · {act.municipality.name}
+          </p>
+          <h1 class="mt-2 font-editorial text-2xl font-extrabold leading-tight text-foreground sm:text-3xl">{act.summary}</h1>
+          <div class="mt-3 flex flex-wrap items-center gap-2 text-sm">
+            <span
+              class:list={[
+                "rounded-full px-3 py-1 text-xs font-bold",
+                open ? "bg-primary text-white" : act.phase === "approved" ? "bg-emerald-50 text-emerald-800" : "bg-secondary text-foreground/80",
+              ]}
+            >
+              {label}
+            </span>
+            <span class="text-muted-foreground">
+              {reference}, Diário da República de {formatDayMonthYear(act.date)}
+            </span>
+          </div>
+        </header>
+
+        {p && open && (
+          <section class="mt-6 rounded-2xl border-2 border-primary bg-card p-5" aria-labelledby="participar">
+            <h2 id="participar" class="text-lg font-extrabold text-foreground">
+              Podes participar até {formatDayMonthYear(p.endsAt)}
+            </h2>
+            <p class="mt-1 text-sm text-muted-foreground">{deadlineNote(p)}</p>
+            {act.participationSentence && (
+              <blockquote class="mt-4 border-l-4 border-border pl-4 text-sm leading-relaxed text-foreground/85">
+                <span class="mb-1 block text-xs font-bold uppercase tracking-wider text-muted-foreground">O que diz o edital</span>
+                {act.participationSentence}
+              </blockquote>
+            )}
+            <div class="mt-5 flex flex-wrap gap-2">
+              {mailto && (
+                <a href={mailto} class="inline-flex items-center rounded-full bg-primary px-4 py-2.5 text-sm font-bold text-white hover:bg-[#0D49DB]">
+                  Enviar sugestão por email
+                </a>
+              )}
+              {act.projectUrl && (
+                <a
+                  href={act.projectUrl}
+                  rel="noopener nofollow"
+                  class="inline-flex items-center rounded-full border border-border bg-card px-4 py-2.5 text-sm font-bold text-foreground hover:border-foreground/40"
+                >
+                  Site da câmara
+                </a>
+              )}
+            </div>
+            {mailto && (
+              <p class="mt-3 text-xs text-muted-foreground">
+                O email abre no teu programa de email, dirigido a {act.contactEmail}, o contacto que o edital indica. Não passa pelo
+                estadodalei.pt.
+              </p>
+            )}
+            {!act.contactEmail && (
+              <p class="mt-3 text-xs text-muted-foreground">O edital não indica um email: vê no texto abaixo como enviar as sugestões.</p>
+            )}
+          </section>
+        )}
+
+        {p && !open && (
+          <p class="mt-6 rounded-2xl border border-border bg-card px-5 py-4 text-sm text-muted-foreground">
+            {p.stage === "preventive" ? "O período para sugestões" : "A consulta pública"} terminou a {formatDayMonthYear(p.endsAt)}
+            {p.estimated && " (data estimada)"}.
+          </p>
+        )}
+
+        {(act.deliberations.length > 0 || act.related.length > 0) && (
+          <section class="mt-8" aria-labelledby="percurso">
+            <h2 id="percurso" class="text-base font-bold text-foreground">
+              Percurso
+            </h2>
+            <ol class="mt-3 space-y-2 border-l-2 border-border pl-4 text-sm">
+              {act.deliberations.map((d) => (
+                <li>
+                  <span class="font-semibold text-foreground">{formatDate(d.date)}</span>
+                  <span class="text-muted-foreground"> · Deliberação da {bodyLabel[d.body]} citada no texto</span>
+                </li>
+              ))}
+              {[...act.related, act]
+                .sort((a, b) => a.date.localeCompare(b.date))
+                .map((r) => (
+                  <li>
+                    <span class="font-semibold text-foreground">{formatDate(r.date)}</span>
+                    <span class="text-muted-foreground"> · </span>
+                    {r.id === act!.id ? (
+                      <span class="font-semibold text-foreground">{municipalPhaseLabel(r.phase, r.kind, r.participation?.open ?? false)} (esta publicação)</span>
+                    ) : (
+                      <a href={`/autarquias/${r.id}`} class="text-primary hover:underline">
+                        {municipalPhaseLabel(r.phase, r.kind, r.participation?.open ?? false)}: {r.actType}
+                        {r.number ? ` n.º ${r.number}` : ""}
+                      </a>
+                    )}
+                  </li>
+                ))}
+            </ol>
+          </section>
+        )}
+
+        <section class="mt-8" aria-labelledby="texto">
+          <div class="flex flex-wrap items-baseline justify-between gap-2">
+            <h2 id="texto" class="text-base font-bold text-foreground">
+              Texto publicado
+            </h2>
+            <div class="flex gap-4 text-sm font-bold">
+              <a href={act.drUrl} rel="noopener" class="text-primary hover:underline">
+                Diário da República
+              </a>
+              {act.pdfUrl && (
+                <a href={act.pdfUrl} rel="noopener" class="text-primary hover:underline">
+                  PDF
+                </a>
+              )}
+            </div>
+          </div>
+          {paragraphs.length === 0 ? (
+            <p class="mt-3 text-sm text-muted-foreground">Ainda não lemos o texto deste ato. Entretanto, podes lê-lo no Diário da República.</p>
+          ) : longText ? (
+            <details class="mt-3 rounded-2xl border border-border bg-card">
+              <summary class="cursor-pointer px-5 py-4 text-sm font-bold text-foreground">Ler o texto completo ({words.toLocaleString("pt-PT")} palavras)</summary>
+              <div class="space-y-3 border-t border-border px-5 py-5 text-sm leading-relaxed text-foreground/90">
+                {paragraphs.map((t) => (
+                  <p class="whitespace-pre-line">{t}</p>
+                ))}
+              </div>
+            </details>
+          ) : (
+            <div class="mt-3 space-y-3 rounded-2xl border border-border bg-card px-5 py-5 text-sm leading-relaxed text-foreground/90">
+              {paragraphs.map((t) => (
+                <p class="whitespace-pre-line">{t}</p>
+              ))}
+            </div>
+          )}
+          <p class="mt-3 text-xs text-muted-foreground">
+            Texto oficial do Diário da República, sem alterações. O estado, o prazo e o contacto são lidos deste texto por regras fixas; em
+            caso de dúvida, vale o que está publicado.
+          </p>
+        </section>
+      </article>
+    )
+  }
+</MainLayout>

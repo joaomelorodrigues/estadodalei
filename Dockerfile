@@ -34,6 +34,9 @@ COPY --from=build /app/apps/site/package.json ./apps/site/package.json
 COPY --from=build /app/apps/site/node_modules ./apps/site/node_modules
 COPY --from=build /app/apps/site/dist ./apps/site/dist
 
+# Pasta do volume raw-data (ficheiros originais descarregados). Um volume novo herda este dono.
+RUN mkdir -p /data/raw && chown node:node /data/raw
+
 USER node
 WORKDIR /app/apps/api
 EXPOSE 4000

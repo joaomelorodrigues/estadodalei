@@ -17,12 +17,14 @@ A cada 3 horas, a sincronização descarrega os dados abertos das fontes oficiai
 | Diário da República, RSS da 1.ª série | Atos publicados | O feed só tem os atos do dia; o histórico acumula-se com sincronizações regulares. |
 | open-data.pt, mandatos da legislatura | Composição do Parlamento | Lugares atuais por grupo (mandatos efetivos), usados no hemiciclo. |
 | AR, texto de cada projeto e proposta de lei (PDF) | "O que diz a lei" | Artigo 1.º ("Objeto") ou artigo único, citado tal como está. Cada documento é lido uma vez; até 150 por execução. |
+| Diário da República, 2.ª série (Parte H) | Autarquias | Regulamentos e planos municipais e as consultas públicas. Pela API interna do site do DR (não documentada); reserva no RSS da Parte H. Ver abaixo. |
 
 - A sincronização corre segundo `SYNC_CRON` (por omissão, de 3 em 3 horas). Pode ser forçada com `pnpm sync` ou com `POST /api/admin/sync` (cabeçalho `Authorization: Bearer $ADMIN_TOKEN`).
 - `SYNC_PROVIDER=opendata` força a fonte de reserva (útil para testar).
 - Cada execução fica registada na coleção `syncruns` e aparece em `GET /api/meta`.
 - O estado e a fase de cada iniciativa são calculados em [apps/api/src/sync/status.ts](apps/api/src/sync/status.ts) a partir das fases e votações oficiais.
 - A AR publica o detalhe das votações com algumas semanas de atraso. Quando há uma votação sem resultado publicado, a iniciativa fica marcada com `voteResultPending`.
+- **Autarquias** ([apps/api/src/sync/municipal.ts](apps/api/src/sync/municipal.ts)): lê as edições da 2.ª série dia a dia e fica só com os regulamentos e planos dos 308 municípios (sem concursos, contratações nem loteamentos). De cada um guarda o texto integral e o PDF oficial (no volume `raw-data`, ver [DEPLOYMENT.md](DEPLOYMENT.md)). A fase, o prazo da consulta, o email para sugestões e as deliberações citadas são tirados do texto por regras fixas ([apps/api/src/sources/municipal.ts](apps/api/src/sources/municipal.ts)); o fim do prazo conta dias úteis com os feriados nacionais e é sempre mostrado como estimativa. Na primeira vez lê `MUNICIPAL_BACKFILL_DAYS` (60) dias para trás; `pnpm municipal --days 365` lê mais histórico. Este passo não conta para `GET /api/status`. O plano está em [docs/plano-parte-h.md](docs/plano-parte-h.md).
 - Depois da AR, a sincronização lê o artigo 1.º do texto das leis que ainda não foram lidas ([apps/api/src/sources/initiativeText.ts](apps/api/src/sources/initiativeText.ts)) e guarda-o em `officialText`. Na primeira vez, `pnpm texts --all` lê-as todas de uma vez (cerca de 15 min). Este passo não conta para `GET /api/status`.
 
 ## Estrutura do código

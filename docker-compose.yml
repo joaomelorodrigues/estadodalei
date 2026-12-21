@@ -54,7 +54,12 @@ services:
       ADMIN_TOKEN: ${ADMIN_TOKEN:-}
       POSTHOG_KEY: ${POSTHOG_KEY:-}
       POSTHOG_HOST: ${POSTHOG_HOST:-https://eu.i.posthog.com}
+      RAW_DATA_DIR: /data/raw
+    volumes:
+      # Original files the scrapers download (PDFs, images), for internal use only. See DEPLOYMENT.md.
+      - raw-data:/data/raw
     logging: *logging
 
 volumes:
   mongo-data:
+  raw-data:

@@ -12,6 +12,8 @@
     "sync:prod": "node dist/cli/sync.js",
     "texts": "tsx src/cli/texts.ts",
     "texts:prod": "node dist/cli/texts.js",
+    "municipal": "tsx src/cli/municipal.ts",
+    "municipal:prod": "node dist/cli/municipal.js",
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
