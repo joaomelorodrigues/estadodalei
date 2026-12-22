@@ -9,6 +9,8 @@ pnpm video 356420 377440                   # várias leis
 pnpm video --all                           # todos os roteiros de apps/video/roteiros
 pnpm video --explained                     # todas as leis com explicação revista no site
 pnpm video 356420 --no-render              # só a voz e os dados
+pnpm video:publicacoes                     # o que já saiu, o que está por publicar e as leis aprovadas sem vídeo
+pnpm video:publicacoes --marcar 356420 https://www.instagram.com/reel/…/   # depois de publicar
 pnpm video:apresentacao                    # vídeo de apresentação do site → apps/video/out/apresentacao.mp4
 pnpm --filter @estadodalei/video studio    # pré-visualizar e afinar no Remotion Studio
 ```
@@ -47,6 +49,10 @@ O texto de `say` é o que a voz lê e o que aparece nas legendas; os outros camp
 | `cta` | `tagline`, `say` | Fecho, com o endereço do site e o convite para seguir. |
 
 `voice` e `rate` (por omissão `+0%`, o ritmo natural da voz) mudam a voz e o ritmo. A narração fica em cache em `public/leis/<id>/`: só as frases alteradas voltam a ser geradas.
+
+## O que já foi publicado
+
+Cada roteiro diz se já saiu, no campo `published` (data e ligação do Reel); sem ele, o vídeo está por publicar. `pnpm video:publicacoes` mostra a lista e as leis aprovadas que ainda não têm vídeo, por isso não é preciso ir ver ao Instagram. Logo a seguir a publicar, usa `--marcar <id> <ligação>` (e `--data AAAA-MM-DD`, se não foi hoje).
 
 ## Vídeo de apresentação
 

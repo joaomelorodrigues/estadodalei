@@ -628,4 +628,4 @@ export function municipalPhaseLabel(phase: MunicipalPhase, kind: MunicipalKind |
   }
 }
 
-export * from "./municipios.js";
+export * from "./municipios";

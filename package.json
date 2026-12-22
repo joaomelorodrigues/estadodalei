@@ -15,6 +15,7 @@
     "municipal": "docker compose up -d --wait mongo && pnpm --filter @estadodalei/api municipal",
     "video": "pnpm --filter @estadodalei/video make",
     "video:novo": "pnpm --filter @estadodalei/video novo",
+    "video:publicacoes": "pnpm --filter @estadodalei/video publicacoes",
     "video:apresentacao": "pnpm --filter @estadodalei/video apresentacao",
     "typecheck": "pnpm -r typecheck",
     "deploy": "scripts/deploy.sh"

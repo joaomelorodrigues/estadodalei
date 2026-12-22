@@ -36,8 +36,12 @@ const SceneInput = z.discriminatedUnion("kind", [
   z.object({ kind: z.literal("cta"), tagline: optional, say: optional }),
 ]);
 
+export const PublishedSchema = z.object({ date: z.iso.date(), instagram: z.url() });
+
 export const RoteiroSchema = z.object({
   id: z.string(),
+  /** Quando e onde foi publicado (escrito por `pnpm video:publicacoes --marcar`). Sem isto, ainda não saiu. */
+  published: PublishedSchema.optional(),
   voice: z.string().default("pt-PT-RaquelNeural"),
   /** Ritmo natural da voz. Um valor positivo acelera (ex.: "+10%"). */
   rate: z.string().default("+0%"),
