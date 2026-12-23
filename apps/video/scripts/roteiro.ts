@@ -32,7 +32,16 @@ const SceneInput = z.discriminatedUnion("kind", [
     context: optional,
     say: optional,
   }),
-  z.object({ kind: z.literal("status"), note: optional, sayAfter: optional }),
+  z.object({
+    kind: z.literal("status"),
+    note: optional,
+    sayAfter: optional,
+    /**
+     * Promulgação já anunciada pela Presidência, com a data e a nota oficial. A API do Parlamento
+     * só mostra o envio para promulgação; deixa de contar assim que a lei aparece como publicada.
+     */
+    promulgated: z.object({ date: z.iso.date(), source: z.url() }).optional(),
+  }),
   z.object({ kind: z.literal("cta"), tagline: optional, say: optional }),
 ]);
 
@@ -198,8 +207,16 @@ function votePresentation(v: VoteDTO, ini: InitiativeDetailDTO): VotePresentatio
 
 const norm = (s: string) => s.normalize("NFD").replace(/\p{M}/gu, "").toLowerCase();
 
-function statusSay(ini: InitiativeDetailDTO): string {
+/** Data da promulgação indicada no roteiro, enquanto os dados oficiais ainda dão a lei só como aprovada. */
+function promulgatedAt(roteiro: Roteiro, ini: InitiativeDetailDTO): string | null {
+  if (ini.status !== "aprovada") return null;
+  const status = roteiro.scenes.find((s) => s.kind === "status");
+  return status?.promulgated?.date ?? null;
+}
+
+function statusSay(ini: InitiativeDetailDTO, promulgated: string | null): string {
   const intro = "Em que estado está?";
+  if (promulgated) return `${intro} Foi promulgada a ${spokenDate(promulgated)}. Falta sair em Diário da República.`;
   switch (ini.status) {
     case "aprovada": {
       const sent = ini.events.findLast((e) => /envio para promulgacao/.test(norm(e.phase)) && e.date);
@@ -305,16 +322,20 @@ export function buildScenes(roteiro: Roteiro, ini: InitiativeDetailDTO): Draft[]
         });
         break;
       }
-      case "status":
+      case "status": {
+        const promulgated = promulgatedAt(roteiro, ini);
         out.push({
           kind: "status",
-          stage: ini.stage,
+          stage: promulgated ? "publicacao" : ini.stage,
           status: ini.status,
-          detail: ini.lastEvent?.date ? `${ini.lastEvent.phase} · ${longDate(ini.lastEvent.date)}` : null,
+          detail: promulgated
+            ? `Promulgada a ${longDate(promulgated)}. Falta publicar.`
+            : ini.lastEvent?.date ? `${ini.lastEvent.phase} · ${longDate(ini.lastEvent.date)}` : null,
           note: s.note ?? null,
-          say: [statusSay(ini), s.sayAfter].filter(Boolean).join(" "),
+          say: [statusSay(ini, promulgated), s.sayAfter].filter(Boolean).join(" "),
         });
         break;
+      }
       case "cta":
         out.push({
           kind: "cta",
@@ -408,13 +429,16 @@ export function roteiroTemplate(ini: InitiativeDetailDTO) {
 /** Texto para a legenda do post no Instagram: o gancho e os factos, com a fonte oficial. */
 export function instagramCaption(ini: InitiativeDetailDTO, roteiro: Roteiro, drafts: Draft[]): string {
   const hook = drafts.find((d) => d.kind === "hook");
+  const promulgated = promulgatedAt(roteiro, ini);
   const lines: string[] = [];
   if (hook?.kind === "hook") lines.push([plain(hook.headline), hook.punch].filter(Boolean).join(" "), "");
   if (roteiro.caption) lines.push(roteiro.caption, "");
   lines.push(`${ini.code}: ${ini.title}`);
   if (ini.keyVote) lines.push(`${voteSummary(ini.keyVote)}.`);
   lines.push(
-    `Estado: ${STATUS_META[ini.status].label}${ini.lastEvent?.date ? ` (${ini.lastEvent.phase}, ${longDate(ini.lastEvent.date)})` : ""}.`,
+    promulgated
+      ? `Estado: Promulgada a ${longDate(promulgated)}; falta a publicação em Diário da República.`
+      : `Estado: ${STATUS_META[ini.status].label}${ini.lastEvent?.date ? ` (${ini.lastEvent.phase}, ${longDate(ini.lastEvent.date)})` : ""}.`,
     `Texto: ${roteiro.source ?? defaultSource(ini)}.`,
     "",
     `Fonte oficial: ${ini.parlamentoUrl}`,

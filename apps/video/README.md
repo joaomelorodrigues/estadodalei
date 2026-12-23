@@ -45,7 +45,7 @@ O texto de `say` é o que a voz lê e o que aparece nas legendas; os outros camp
 | `point` | `title`, `text`, `ref`, `say` | Uma mudança concreta, com o artigo em `ref`. |
 | `compare` | `topic`, `before`, `after` | Antes e depois. |
 | `vote` | (nenhum) | A votação decisiva, dita e mostrada a partir dos dados. Cada símbolo aparece quando a voz diz o partido. |
-| `status` | `note`, `sayAfter` | As fases da lei e o passo atual; o roteiro só acrescenta uma nota. |
+| `status` | `note`, `sayAfter`, `promulgated` (opcional) | As fases da lei e o passo atual; o roteiro só acrescenta uma nota. A API do Parlamento não mostra a promulgação: `promulgated` leva a data e a ligação da nota em presidencia.pt, e só conta enquanto a lei não estiver publicada. |
 | `cta` | `tagline`, `say` | Fecho, com o endereço do site e o convite para seguir. |
 
 `voice` e `rate` (por omissão `+0%`, o ritmo natural da voz) mudam a voz e o ritmo. A narração fica em cache em `public/leis/<id>/`: só as frases alteradas voltam a ser geradas.
