@@ -1,0 +1,59 @@
+{
+  "id": "335943",
+  "voice": "xai:castor",
+  "rate": "+0%",
+  "source": "Lei n.º 27/2026, de 5 de junho, e Decreto-Lei n.º 161/2026, de 4 de agosto",
+  "caption": "A partir de 1 de janeiro de 2027, o IUC deixa de ser pago no mês da matrícula. Em 2027 paga-se em outubro, se o total de todos os veículos for até 500 €, ou em julho e outubro, se for mais (também é possível pagar tudo em julho). Em 2028, o mês principal passa a ser abril.",
+  "official": {
+    "code": "PPL 49/XVII",
+    "title": "Autoriza o Governo a alterar diversas disposições do Código do Imposto Único de Circulação",
+    "authors": "Governo",
+    "status": "Publicada (Lei (Publicação DR), 5 de junho de 2026)",
+    "vote": "Votação final global, 17 de abril de 2026: aprovada (a favor: PSD, PS, IL, L, CDS-PP, JPP; abstenção: CH, PCP, BE, PAN)",
+    "article1": "Artigo 1.º: A presente lei autoriza o Governo a alterar o Código do Imposto Único de Circulação (Código do IUC), aprovado em anexo à Lei n.º 22-A/2007, de 21 de junho, na sua redação atual.",
+    "initialText": "",
+    "approvedText": "https://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4259335270646d6c6b5957526c55474679624746745a573530595849764e4449794e7a6b324d6a45745a444d7a5a6930305a4467784c5745775a546b74596d4e6c4e4745794d5445774e6a41334c6d52765933673d&fich=42279621-d33f-4d81-a0e9-bce4a2110607.docx&Inline=true",
+    "parlamento": "https://www.parlamento.pt/ActividadeParlamentar/Paginas/DetalheIniciativa.aspx?BID=335943"
+  },
+  "scenes": [
+    {
+      "kind": "hook",
+      "headline": "O **IUC** deixa de ser pago no mês da matrícula",
+      "punch": "A partir de janeiro.",
+      "punchAt": "janeiro",
+      "say": "O selo do carro deixa de ser pago no mês da matrícula. Já a partir de janeiro."
+    },
+    {
+      "kind": "point",
+      "title": "Em 2027, paga-se em **outubro**",
+      "text": "Se o total do IUC for até 500 €, paga-se de uma só vez, em outubro. Acima de 500 €, em julho e outubro, ou tudo em julho.",
+      "ref": "DL n.º 161/2026, art. 6.º",
+      "say": "Em dois mil e vinte e sete, até quinhentos euros, pagas tudo em outubro. Acima disso, em julho e outubro."
+    },
+    {
+      "kind": "point",
+      "title": "Conta o total de **todos os veículos**",
+      "text": "O imposto passa a ser liquidado uma vez por ano, por contribuinte, com todos os veículos registados em seu nome a 1 de janeiro.",
+      "ref": "Código do IUC, art. 16.º, n.º 2",
+      "say": "Conta a soma dos veículos em teu nome a um de janeiro."
+    },
+    {
+      "kind": "point",
+      "title": "Em 2028, passa para **abril**",
+      "text": "Até 100 €: abril. De 100 € a 500 €: abril e outubro. Acima de 500 €: abril, julho e outubro. Também se pode pagar tudo em abril.",
+      "ref": "Código do IUC, art. 17.º, n.os 3 e 4",
+      "say": "Em dois mil e vinte e oito passa para abril, com prestações acima de cem euros."
+    },
+    {
+      "kind": "vote"
+    },
+    {
+      "kind": "status",
+      "note": "Autorizada pela Lei n.º 27/2026 e concretizada no Decreto-Lei n.º 161/2026, de 4 de agosto. Produz efeitos a 1 de janeiro de 2027.",
+      "sayAfter": "O decreto-lei também. Aplica-se a partir de um de janeiro."
+    },
+    {
+      "kind": "cta"
+    }
+  ]
+}
