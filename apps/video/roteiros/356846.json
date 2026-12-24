@@ -1,0 +1,59 @@
+{
+  "id": "356846",
+  "voice": "xai:perseus",
+  "rate": "+0%",
+  "source": "Lei n.º 36/2026, de 27 de julho, e Decreto-Lei n.º 166/2026, de 13 de agosto",
+  "caption": "A 31 de dezembro, o rendimento social de inserção, a pensão social de velhice, a pensão de viuvez, o subsídio social de desemprego e mais nove apoios dão lugar à Prestação Social Única (PSU).\n\nQuem recebe RSI ou pensão social passa automaticamente, com garantia do valor atual (no RSI, até ao fim do período de atribuição em curso). Quem já recebe subsídio social de desemprego ou de parentalidade mantém-no até ao fim da concessão.\n\nO valor de referência é 50% do IAS: 268,57 € com o IAS de 2026. O valor oficial para 2027 ainda depende de portaria. Os rendimentos do agregado são descontados, mas os do trabalho só em parte.",
+  "official": {
+    "code": "PPL 85/XVII",
+    "title": "Autoriza o Governo a criar a prestação social única no âmbito do subsistema de solidariedade",
+    "authors": "Governo",
+    "status": "Publicada (Lei (Publicação DR), 27 de julho de 2026)",
+    "vote": "Votação final global, 25 de junho de 2026: aprovada (a favor: PSD, CDS-PP; contra: CH, L, PCP, BE, PAN, JPP; abstenção: PS, IL)",
+    "article1": "Artigo 1.º: A presente lei concede ao Governo autorização legislativa para criar a prestação social única (PSU), no âmbito do subsistema de solidariedade da segurança social. (…)",
+    "initialText": "",
+    "approvedText": "https://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4259335270646d6c6b5957526c55474679624746745a573530595849764d32466859324a684e6d59744f5451335953303059546b314c5467784f5451745a54426c4d5459335a6a63335a5463354c6d52765933673d&fich=3aacba6f-947a-4a95-8194-e0e167f77e79.docx&Inline=true",
+    "parlamento": "https://www.parlamento.pt/ActividadeParlamentar/Paginas/DetalheIniciativa.aspx?BID=356846"
+  },
+  "scenes": [
+    {
+      "kind": "hook",
+      "headline": "RSI, pensão social: 13 apoios passam a **um só**",
+      "punch": "A 31 de dezembro.",
+      "punchAt": "dezembro",
+      "say": "O rendimento social de inserção e mais doze apoios passam a um só, já a trinta e um de dezembro."
+    },
+    {
+      "kind": "point",
+      "title": "Quem já recebe **não tem de pedir**",
+      "text": "RSI e pensão social passam automaticamente para a Prestação Social Única, com garantia do valor atual. No RSI, até ao fim do período em curso.",
+      "ref": "DL n.º 166/2026, art. 57.º",
+      "say": "Quem recebe RSI ou pensão social passa automaticamente para a Prestação Social Única e mantém o valor: no RSI, até ao fim do período em curso."
+    },
+    {
+      "kind": "point",
+      "title": "O valor depende da **família**",
+      "text": "A referência é 50% do IAS: 268,57 € em 2026. Soma-se 70% por cada outro adulto e 50% por cada menor, e descontam-se os rendimentos.",
+      "ref": "DL n.º 166/2026, arts. 7.º, 24.º e 25.º",
+      "say": "O valor sobe com o tamanho da família e desce com os rendimentos."
+    },
+    {
+      "kind": "point",
+      "title": "Quem se despede **espera um ano**",
+      "text": "Quem deixa o emprego por iniciativa própria, sem justa causa, só pode pedir um ano depois. A exceção são as vítimas de violência doméstica.",
+      "ref": "DL n.º 166/2026, art. 8.º, n.º 1, al. e)",
+      "say": "Quem se despede sem justa causa só a pode pedir um ano depois."
+    },
+    {
+      "kind": "vote"
+    },
+    {
+      "kind": "status",
+      "note": "Autorizada pela Lei n.º 36/2026 e criada pelo Decreto-Lei n.º 166/2026, de 13 de agosto. Produz efeitos a 31 de dezembro de 2026.",
+      "sayAfter": "Aplica-se a trinta e um de dezembro."
+    },
+    {
+      "kind": "cta"
+    }
+  ]
+}
