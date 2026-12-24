@@ -37,7 +37,7 @@ const RESCAN_DAYS = 3;
 export const MUNICIPAL_DETAILS_PER_RUN = 200;
 const MAX_ATTEMPTS = 3;
 const PAUSE_MS = 400;
-const MAX_PDF_BYTES = 40 * 1024 * 1024;
+const MAX_PDF_BYTES = 100 * 1024 * 1024;
 const PARTE_H_RSS = "https://files.diariodarepublica.pt/rss/serie2&parte=h-html.xml";
 
 const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
