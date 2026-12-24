@@ -1,0 +1,67 @@
+{
+  "id": "315368",
+  "voice": "xai:celeste",
+  "rate": "+0%",
+  "source": "Lei n.º 7/2026, de 25 de fevereiro",
+  "caption": "As pessoas idosas têm direito a ser acompanhadas por alguém da sua escolha nos serviços de saúde, a decidir onde querem viver e que cuidados querem receber, e não podem ser discriminadas no arrendamento por causa da idade.\n\nO Estatuto aplica-se a quem já atingiu a idade normal de acesso à pensão de velhice: 66 anos e 9 meses em 2026, 66 anos e 11 meses em 2027. Várias medidas, como a teleassistência e o apoio ao domicílio, são objetivos que cabe ao Estado desenvolver.",
+  "official": {
+    "code": "PPL 14/XVII",
+    "title": "Aprova o Estatuto da Pessoa Idosa",
+    "authors": "Governo",
+    "status": "Publicada (Lei (Publicação DR), 25 de fevereiro de 2026)",
+    "vote": "Votação final global, 9 de janeiro de 2026: aprovada (a favor: PSD, CH, PS, IL, L, CDS-PP, BE, PAN, JPP; contra: PCP)",
+    "article1": "Artigo 1.º: A presente lei aprova o estatuto da pessoa idosa, adiante designado por estatuto.",
+    "initialText": "",
+    "approvedText": "https://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4259335270646d6c6b5957526c55474679624746745a573530595849764e324a685a5441325a6a4d744d5759314e7930304f57526a4c5467774d4755745a5455304f4746695a44466c5a6d566a4c6d52765933673d&fich=7bae06f3-1f57-49dc-800e-e548abd1efec.docx&Inline=true",
+    "parlamento": "https://www.parlamento.pt/ActividadeParlamentar/Paginas/DetalheIniciativa.aspx?BID=315368"
+  },
+  "scenes": [
+    {
+      "kind": "hook",
+      "headline": "Mais velhos têm direito a **companhia na consulta**",
+      "punch": "Está na lei.",
+      "punchAt": "lei",
+      "say": "Quem já tem idade para a reforma pode levar alguém à consulta. Está na lei."
+    },
+    {
+      "kind": "point",
+      "title": "Acompanhante **à sua escolha**",
+      "text": "Durante o atendimento nos serviços de saúde, a pessoa idosa pode ser acompanhada por quem escolher, como o cuidador informal.",
+      "ref": "Art. 9.º",
+      "say": "Nos serviços de saúde, a pessoa idosa escolhe quem a acompanha."
+    },
+    {
+      "kind": "point",
+      "title": "É ela que decide **onde quer viver**",
+      "text": "A pessoa idosa é livre de decidir sobre a sua vida: onde mora, que cuidados recebe e em que atividades participa.",
+      "ref": "Art. 6.º, al. b)",
+      "say": "É ela que decide onde quer viver e que cuidados quer receber."
+    },
+    {
+      "kind": "point",
+      "title": "Arrendar casa **sem discriminação**",
+      "text": "A idade não pode ser motivo para discriminar no acesso ao arrendamento.",
+      "ref": "Art. 21.º, n.º 2",
+      "say": "E não pode ser discriminada ao arrendar casa por causa da idade."
+    },
+    {
+      "kind": "point",
+      "title": "A quem se aplica",
+      "text": "A quem reside em Portugal e já atingiu a idade normal da pensão de velhice: 66 anos e 9 meses em 2026, 66 anos e 11 meses em 2027.",
+      "ref": "Art. 2.º; Portarias n.º 358/2024/1 e n.º 476/2025/1",
+      "say": "Em dois mil e vinte e sete, aplica-se a partir dos sessenta e seis anos e onze meses."
+    },
+    {
+      "kind": "vote"
+    },
+    {
+      "kind": "status",
+      "note": "Lei n.º 7/2026, em vigor desde 2 de março de 2026.",
+      "sayAfter": "Está em vigor desde março."
+    },
+    {
+      "kind": "cta",
+      "say": "Segue o Estado da Lei para saberes mais."
+    }
+  ]
+}
