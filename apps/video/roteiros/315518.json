@@ -67,8 +67,12 @@
     },
     {
       "kind": "status",
-      "note": "Se for promulgada, aplica-se às licenças que comecem a partir de 1 de janeiro de 2027.",
-      "sayAfter": "Se for promulgada, aplica-se às licenças que comecem a partir de um de janeiro de dois mil e vinte e sete."
+      "promulgated": {
+        "date": "2026-12-21",
+        "source": "https://www.presidencia.pt/atualidade/toda-a-atualidade/2026/12/presidente-da-republica-promulga-dois-decretos-da-assembleia-da-republica-224134/"
+      },
+      "note": "Aplica-se às licenças que comecem a partir de 1 de janeiro de 2027.",
+      "sayAfter": "Aplica-se às licenças que comecem a partir de um de janeiro de dois mil e vinte e sete."
     },
     {
       "kind": "cta"
