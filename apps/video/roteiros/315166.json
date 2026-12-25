@@ -1,0 +1,60 @@
+{
+  "id": "315166",
+  "voice": "xai:ara",
+  "rate": "+0%",
+  "source": "Lei n.º 58/2026, de 24 de agosto",
+  "caption": "Desde 23 de setembro, é proibido usar em espaços públicos roupa destinada a esconder o rosto. A regra vale na via pública, em locais abertos ao público, eventos, práticas desportivas e manifestações.\n\nA coima vai de 150 € a 750 € por negligência e de 400 € a 3000 € se for intencional.\n\nHá exceções: saúde, trabalho, arte, entretenimento, publicidade, segurança e condições climáticas. A proibição também não se aplica em aviões, locais de culto e instalações diplomáticas ou consulares.\n\nFicou conhecida como \"lei das burcas\", mas o texto não refere nenhuma peça de roupa em concreto.",
+  "official": {
+    "code": "PJL 47/XVII",
+    "title": "Proíbe a ocultação do rosto em espaços públicos salvo determinadas exceções",
+    "authors": "CH",
+    "status": "Publicada (Lei (Publicação DR), 24 de agosto de 2026)",
+    "vote": "Votação final global, 17 de julho de 2026: aprovada (a favor: PSD, CH, IL, CDS-PP; contra: PS, L, PCP, BE, JPP; abstenção: PAN)",
+    "article1": "Artigo 1.º: O presente diploma institui as regras de segurança e prevenção alusivas à identificação do cidadão a adotar em espaços públicos.",
+    "initialText": "",
+    "approvedText": "https://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4259335270646d6c6b5957526c55474679624746745a573530595849764e3249775a544a6d4d7a4574596a67324d693030595755314c546c6a596a4d745a5751304e7a6b35596a4a694d4751344c6d52765933673d&fich=7b0e2f31-b862-4ae5-9cb3-ed4799b2b0d8.docx&Inline=true",
+    "parlamento": "https://www.parlamento.pt/ActividadeParlamentar/Paginas/DetalheIniciativa.aspx?BID=315166"
+  },
+  "scenes": [
+    {
+      "kind": "hook",
+      "headline": "Tapar a cara na rua? Coima **até 3000 €**",
+      "punch": "Mas há exceções.",
+      "punchAt": "exceções",
+      "say": "Tapar a cara na rua pode dar uma coima até três mil euros. Mas há exceções."
+    },
+    {
+      "kind": "point",
+      "title": "O que é **proibido**",
+      "text": "Usar roupa destinada a esconder o rosto em espaços públicos: na rua, em locais abertos ao público, eventos e manifestações.",
+      "ref": "Arts. 2.º e 3.º",
+      "say": "É proibido usar roupa destinada a esconder o rosto em espaços públicos, incluindo manifestações."
+    },
+    {
+      "kind": "point",
+      "title": "Quando é **permitido**",
+      "text": "Por razões de saúde, trabalho, arte, entretenimento, publicidade, segurança ou clima. E em locais de culto e aviões.",
+      "ref": "Art. 4.º",
+      "say": "É permitido por razões de saúde, trabalho, segurança ou clima."
+    },
+    {
+      "kind": "point",
+      "title": "Quanto se paga",
+      "text": "De 150 € a 750 € por negligência e de 400 € a 3000 € se for intencional. Forçar alguém a tapar o rosto, em razão do sexo, pode dar prisão até 2 anos.",
+      "ref": "Arts. 5.º e 6.º",
+      "say": "E forçar alguém a tapar o rosto, em razão do sexo, pode dar prisão."
+    },
+    {
+      "kind": "vote"
+    },
+    {
+      "kind": "status",
+      "note": "Lei n.º 58/2026, em vigor desde 23 de setembro de 2026.",
+      "sayAfter": "Está em vigor desde setembro."
+    },
+    {
+      "kind": "cta",
+      "say": "Segue o Estado da Lei para saberes mais."
+    }
+  ]
+}
