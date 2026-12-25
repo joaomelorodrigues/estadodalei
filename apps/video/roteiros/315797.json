@@ -1,0 +1,60 @@
+{
+  "id": "315797",
+  "voice": "xai:ursa",
+  "rate": "+0%",
+  "source": "Lei n.º 9-A/2026, de 6 de março, e Decreto-Lei n.º 97/2026, de 20 de maio",
+  "caption": "Quem vive em casa arrendada pode abater ao IRS 15% das rendas da habitação permanente. O limite é de 900 € nas rendas de 2026 e sobe para 1000 € nas de 2027, que entram na declaração entregue em 2028. Com rendimentos coletáveis mais baixos, pode chegar a 1100 €.\n\nSó contam rendas comunicadas às Finanças: vale a pena confirmar no Portal das Finanças se os recibos deste ano estão lá todos.\n\nO mesmo decreto-lei baixou para 10% o IRS dos senhorios nas rendas até 2300 € por mês, mas o Orçamento do Estado para 2027, promulgado a 23 de dezembro, acaba com essa taxa.",
+  "official": {
+    "code": "PPL 47/XVII",
+    "title": "Autoriza o Governo a aprovar medidas de desagravamento fiscal para o fomento de oferta de habitação",
+    "authors": "Governo",
+    "status": "Publicada (Lei (Publicação DR), 6 de março de 2026)",
+    "vote": "Votação final global, 20 de fevereiro de 2026: aprovada (a favor: PSD, IL, CDS-PP; contra: PS, L, PCP, BE; abstenção: CH, PAN, JPP)",
+    "article1": "Artigo 1.º: O Governo fica autorizado a aprovar incentivos fiscais à construção, reabilitação, venda e arrendamento de imóveis habitacionais, procedendo à: a) Alteração ao Código do Imposto sobre o Valor Acrescentado (Código do IVA), aprovado em anexo ao Decreto-Lei n.º 394-B/84, de 26 de dezembro, na sua redação atual (…)",
+    "initialText": "",
+    "approvedText": "https://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4259335270646d6c6b5957526c55474679624746745a57353059584976596a646959574d334e446b744d7a4d344f433030595759794c5467774e446b744f47497a596a63324d7a646c4e7a51334c6d52765933673d&fich=b7bac749-3388-4af2-8049-8b3b7637e747.docx&Inline=true",
+    "parlamento": "https://www.parlamento.pt/ActividadeParlamentar/Paginas/DetalheIniciativa.aspx?BID=315797"
+  },
+  "scenes": [
+    {
+      "kind": "hook",
+      "headline": "Paga renda? Pode abater **até 1000 €** no IRS",
+      "punch": "Nas rendas de 2027.",
+      "punchAt": "vinte",
+      "say": "Quem paga renda vai poder abater até mil euros no IRS, nas rendas de dois mil e vinte e sete."
+    },
+    {
+      "kind": "point",
+      "title": "O limite sobe **100 €**",
+      "text": "O IRS desconta 15% das rendas da habitação permanente. O máximo é de 900 € nas rendas de 2026 e passa a 1000 € nas de 2027.",
+      "ref": "Código do IRS, art. 78.º-E; DL n.º 97/2026, art. 15.º",
+      "say": "O desconto é de quinze por cento das rendas. O limite passa de novecentos para mil euros."
+    },
+    {
+      "kind": "point",
+      "title": "Conta acima de **500 € por mês**",
+      "text": "Abaixo disso, 15% das rendas do ano não chega aos 900 €. Com rendimentos coletáveis mais baixos, o limite pode ir até 1100 €.",
+      "ref": "Código do IRS, art. 78.º-E, n.os 1, 4 e 10",
+      "say": "A subida só faz diferença em rendas acima de quinhentos euros por mês."
+    },
+    {
+      "kind": "point",
+      "title": "A renda tem de estar **nas Finanças**",
+      "text": "Só contam as rendas comunicadas às Finanças, em regra por recibo eletrónico ou fatura. As de 2027 entram na declaração entregue em 2028.",
+      "ref": "Código do IRS, art. 78.º-E, n.º 2",
+      "say": "E só contam as rendas comunicadas às Finanças."
+    },
+    {
+      "kind": "vote"
+    },
+    {
+      "kind": "status",
+      "note": "Autorizada pela Lei n.º 9-A/2026 e criada pelo Decreto-Lei n.º 97/2026, de 20 de maio. O limite de 1000 € aplica-se a partir de 2027.",
+      "sayAfter": "O novo limite aplica-se a partir de janeiro."
+    },
+    {
+      "kind": "cta",
+      "say": "Segue o Estado da Lei para saberes mais."
+    }
+  ]
+}
