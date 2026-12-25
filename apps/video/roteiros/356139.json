@@ -1,0 +1,60 @@
+{
+  "id": "356139",
+  "voice": "xai:ara",
+  "rate": "+0%",
+  "source": "Lei n.º 19/2026, de 8 de maio",
+  "caption": "Um jovem que faça 18 anos enquanto está internado tem direito a continuar acompanhado pela família. A lei não fixa um número de dias: o período é o adequado às necessidades médicas, psicossociais e educacionais do doente, definido entre o serviço pediátrico e o serviço para adultos.\n\nNos cuidados paliativos, a passagem da pediatria para os serviços de adultos tem de ser gradual e adaptada a cada doente.\n\nEstá em vigor desde 9 de maio de 2026.",
+  "official": {
+    "code": "PJL 428/XVII",
+    "title": "Reforça os direitos dos jovens na transição dos serviços pediátricos para os serviços para adultos quando perfazem dezoito anos de idade, alterando a Lei de Bases dos Cuidados Paliativos e a Lei n.º 15/2014, de 21 de março",
+    "authors": "PAN",
+    "status": "Publicada (Lei (Publicação DR), 8 de maio de 2026)",
+    "vote": "Votação final global, 26 de março de 2026: aprovada (a favor: CH, PS, IL, L, PCP, BE, PAN, JPP; abstenção: PSD, CDS-PP)",
+    "article1": "Artigo 1.º: A presente lei procede à: a) Primeira alteração à Lei n.º 52/2012, de 5 de setembro, que aprovou a Lei de Bases dos Cuidados Paliativos; b) Quarta alteração à Lei n.º 15/2014, de 21 de março, que consolida a legislação em matéria de direitos e deveres do utente dos serviços de saúde, alterada pelo Decreto-Lei n.º 44/2017, de 20 de abril, pela Lei n.º 110/2019, de 9 de setembro, e pela Lei n.º 33/2025, de 31 de março.",
+    "initialText": "",
+    "approvedText": "https://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4259335270646d6c6b5957526c55474679624746745a573530595849764d6a63785a474e6859546374595745304d5330304d6a55794c5467314e324974597a5533593251334d57553459545a6c4c6d52765933673d&fich=271dcaa7-aa41-4252-857b-c57cd71e8a6e.docx&Inline=true",
+    "parlamento": "https://www.parlamento.pt/ActividadeParlamentar/Paginas/DetalheIniciativa.aspx?BID=356139"
+  },
+  "scenes": [
+    {
+      "kind": "hook",
+      "headline": "Fez 18 anos internado? A família **pode ficar**",
+      "punch": "É um direito.",
+      "punchAt": "direito",
+      "say": "Um jovem que faça dezoito anos no hospital tem direito a continuar acompanhado pela família."
+    },
+    {
+      "kind": "point",
+      "title": "Acompanhamento **depois dos 18**",
+      "text": "O direito é reconhecido a quem está internado num estabelecimento de saúde e faz 18 anos durante o internamento.",
+      "ref": "Lei n.º 15/2014, art. 12.º, n.º 6",
+      "say": "O direito vale para quem atinge a maioridade durante o internamento."
+    },
+    {
+      "kind": "point",
+      "title": "Pelo **tempo necessário**",
+      "text": "A lei não fixa um número de dias. O período depende das necessidades do doente e é definido entre a pediatria e o serviço para adultos.",
+      "ref": "Lei n.º 15/2014, art. 12.º, n.º 6",
+      "say": "A lei não fixa um número de dias. O período é definido entre a pediatria e o serviço para adultos."
+    },
+    {
+      "kind": "point",
+      "title": "Paliativos: mudança **gradual**",
+      "text": "Nos cuidados paliativos, a passagem da pediatria para os adultos tem de ser gradual e adaptada às necessidades do doente.",
+      "ref": "Lei n.º 52/2012, Base V, n.º 5",
+      "say": "E nos cuidados paliativos, a passagem para os serviços de adultos tem de ser gradual."
+    },
+    {
+      "kind": "vote"
+    },
+    {
+      "kind": "status",
+      "note": "Lei n.º 19/2026, em vigor desde 9 de maio de 2026.",
+      "sayAfter": "Está em vigor desde maio."
+    },
+    {
+      "kind": "cta",
+      "say": "Segue o Estado da Lei para saberes mais."
+    }
+  ]
+}
