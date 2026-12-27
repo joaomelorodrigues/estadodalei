@@ -1,0 +1,60 @@
+{
+  "id": "315509",
+  "voice": "xai:perseus",
+  "rate": "+0%",
+  "source": "Lei n.º 39/2026, de 3 de agosto",
+  "caption": "Os bombeiros passam a ter mais direitos na escola, no reembolso das propinas e em tribunal.\n\nA Lei n.º 39/2026 deixa de exigir um ano de serviço para pedir até cinco exames extra por ano letivo, no máximo dois por disciplina. O reembolso das propinas e das taxas de inscrição do ensino secundário e superior passa a abranger o quadro de comando e as carreiras de oficial e de bombeiro do quadro ativo, e não só os voluntários. Mantêm-se duas condições: não ter usado esta regalia para o mesmo grau e ter tido aproveitamento no ano anterior, salvo no início do curso. Deixa de haver o teto de um salário mínimo nacional.\n\nEm processos por factos do serviço, os bombeiros ficam dispensados da taxa de justiça, dos encargos do processo e dos custos e honorários do mandatário, através do apoio judiciário. O Fundo de Proteção Social do Bombeiro passa a receber 5% da transferência anual para as associações, em vez de pelo menos 3%.\n\nFoi aprovada a 3 de julho de 2026 e publicada a 3 de agosto. Entra em vigor com o Orçamento do Estado para 2027.\n\nAcompanha todas as leis em estadodalei.pt",
+  "official": {
+    "code": "PJL 172/XVII",
+    "title": "Reforça os direitos e regalias dos bombeiros, procedendo à oitava alteração ao Decreto-Lei n.º 241/2007, de 21 de junho, que define o regime jurídico aplicável aos bombeiros portugueses no território nacional e à quarta alteração à Lei n.º 94/2015, de 13 de agosto, que define as regras do financiamento das associações humanitárias de bombeiros",
+    "authors": "PCP",
+    "status": "Publicada (Lei (Publicação DR), 3 de agosto de 2026)",
+    "vote": "Votação final global, 3 de julho de 2026: aprovada (a favor: CH, PS, L, PCP, BE, PAN, JPP; abstenção: PSD, IL, CDS-PP)",
+    "article1": "Artigo 1.º: A presente lei reforça os direitos e regalias dos bombeiros, procedendo à oitava alteração ao Decreto-Lei n.º 241/2007, de 21 de junho, alterado pela Lei n.º 48/2009, de 4 de agosto, pelo Decreto-Lei n.º 249/2012, de 21 de novembro, pela Lei n.º 38/2017, de 2 de junho, pelo Decreto-Lei n.º 45/2019, de 1 de abril, pelo Decreto-Lei n.º 64/2019, de 16 de maio, pela Lei n.º 45-A/2024 de 31 de dezembro e pela lei n.º 19/2025, de 26 de (…)",
+    "initialText": "",
+    "approvedText": "https://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4259335270646d6c6b5957526c55474679624746745a573530595849764e7a55304d6d497a4d6a6374597a46684d7930304e7a4e6c4c5468684d444d745a6d4d774e3251784e7a566a4f544d324c6d52765933673d&fich=7542b327-c1a3-473e-8a03-fc07d175c936.docx&Inline=true",
+    "parlamento": "https://www.parlamento.pt/ActividadeParlamentar/Paginas/DetalheIniciativa.aspx?BID=315509"
+  },
+  "scenes": [
+    {
+      "kind": "hook",
+      "headline": "Bombeiros: **mais exames e propinas reembolsadas**",
+      "punch": "Sem exigir um ano de serviço.",
+      "punchAt": "serviço",
+      "say": "Os bombeiros passam a ter mais exames e o reembolso das propinas, sem um ano de serviço."
+    },
+    {
+      "kind": "point",
+      "title": "Até **cinco exames** extra",
+      "text": "Em cada ano letivo, podem pedir até cinco exames além das épocas normais e especiais, no máximo dois por disciplina. Deixa de ser preciso um ano de serviço.",
+      "ref": "DL n.º 241/2007, art. 6.º, n.º 2",
+      "say": "Podem pedir até cinco exames extra por ano, no máximo dois por disciplina."
+    },
+    {
+      "kind": "point",
+      "title": "Propinas **reembolsadas**",
+      "text": "O quadro de comando e as carreiras de oficial e de bombeiro do quadro ativo têm direito ao reembolso das propinas e taxas do secundário e do superior. Deixa de haver o teto de um salário mínimo.",
+      "ref": "DL n.º 241/2007, art. 6.º, n.os 3 e 9",
+      "say": "O reembolso das propinas abrange o quadro de comando e o quadro ativo, e deixa de ter o teto de um salário mínimo."
+    },
+    {
+      "kind": "point",
+      "title": "Apoio **em tribunal**",
+      "text": "Em processos por factos do serviço, ficam dispensados da taxa de justiça, dos encargos do processo e dos custos e honorários do mandatário.",
+      "ref": "DL n.º 241/2007, art. 7.º, n.º 2",
+      "say": "Em tribunal, por factos do serviço, ficam dispensados das taxas e dos custos do advogado."
+    },
+    {
+      "kind": "vote"
+    },
+    {
+      "kind": "status",
+      "note": "Lei n.º 39/2026, publicada a 3 de agosto. Entra em vigor com o Orçamento do Estado para 2027.",
+      "sayAfter": "É a Lei trinta e nove de dois mil e vinte e seis, e entra em vigor com o Orçamento do Estado para dois mil e vinte e sete."
+    },
+    {
+      "kind": "cta",
+      "say": "Segue o Estado da Lei para saberes mais."
+    }
+  ]
+}
