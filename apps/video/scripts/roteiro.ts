@@ -276,9 +276,16 @@ export function buildScenes(roteiro: Roteiro, ini: InitiativeDetailDTO): Draft[]
           title: s.title ?? proposalTitle(ini),
           text: s.text,
           authors: ini.authorGroups,
-          meta: ini.enteredAt ? `Entrou no Parlamento a ${longDate(ini.enteredAt)}` : "",
-          twist: s.twist ?? null,
-          twistAt: s.twistAt ?? null,
+          meta: [
+            ini.enteredAt ? `Entrou no Parlamento a ${longDate(ini.enteredAt)}` : "",
+            ini.status === "rejeitada" && (ini.keyVote?.date ?? ini.lastEvent?.date)
+              ? `Chumbada a ${longDate((ini.keyVote?.date ?? ini.lastEvent?.date)!)}`
+              : "",
+          ]
+            .filter(Boolean)
+            .join(" · "),
+          twist: s.twist ?? (ini.status === "rejeitada" ? "Foi chumbada. Não avança." : null),
+          twistAt: s.twistAt ?? (ini.status === "rejeitada" ? "chumbada" : null),
           say: s.say,
         });
         break;
@@ -339,10 +346,12 @@ export function buildScenes(roteiro: Roteiro, ini: InitiativeDetailDTO): Draft[]
       case "cta":
         out.push({
           kind: "cta",
-          tagline: s.tagline ?? "Em que estado está cada lei.",
+          tagline: s.tagline ?? (ini.status === "rejeitada" ? "Foi chumbada. Não avança." : "Em que estado está cada lei."),
           action: "Segue para mais leis →",
           footer: "Dados oficiais da Assembleia da República",
-          say: s.say ?? "Segue o Estado da Lei para saberes em que estado está cada lei.",
+          say: s.say ?? (ini.status === "rejeitada"
+            ? "Segue o Estado da Lei para saberes o que foi aprovado e o que foi chumbado."
+            : "Segue o Estado da Lei para saberes em que estado está cada lei."),
         });
         break;
     }

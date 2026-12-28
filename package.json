@@ -17,8 +17,10 @@
     "video:novo": "pnpm --filter @estadodalei/video novo",
     "video:publicacoes": "pnpm --filter @estadodalei/video publicacoes",
     "video:apresentacao": "pnpm --filter @estadodalei/video apresentacao",
+    "video:autarquia": "pnpm --filter @estadodalei/video autarquia",
     "typecheck": "pnpm -r typecheck",
-    "deploy": "scripts/deploy.sh"
+    "deploy": "scripts/deploy-portainer.sh",
+    "deploy:ec2": "scripts/deploy.sh"
   },
   "engines": {
     "node": ">=22"

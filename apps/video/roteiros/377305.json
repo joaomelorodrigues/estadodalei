@@ -1,0 +1,50 @@
+{
+  "id": "377305",
+  "voice": "xai:castor",
+  "rate": "+0%",
+  "source": "Projeto de Lei n.º 790/XVII/2.ª, texto inicial de 25 de setembro de 2026",
+  "caption": "O Parlamento chumbou, na generalidade, a proposta de uma bonificação de 25 cêntimos por litro na gasolina e no gasóleo rodoviários. A proposta não avançou e o desconto não entra em vigor.\n\nO Projeto de Lei n.º 790/XVII/2.ª, do Chega, previa um desconto no momento do abastecimento. Os postos manteriam a liberdade de fixar o preço e pediriam o reembolso ao Estado. A medida somava-se às reduções de ISP em vigor e vigoraria seis meses, renováveis. O Governo regulamentaria a ativação.\n\nA 10 de dezembro de 2026, na votação na generalidade, votaram a favor o Chega e o JPP. Votaram contra o PSD, o Livre, o PCP e o CDS-PP. Abstiveram-se o PS, a Iniciativa Liberal, o Bloco e o PAN. Como foi chumbada, a proposta não avança.\n\nAcompanha todas as leis em estadodalei.pt",
+  "scenes": [
+    {
+      "kind": "hook",
+      "headline": "Proposta **chumbada**: 25 cêntimos no combustível",
+      "punch": "Não avançou.",
+      "punchAt": "chumbou",
+      "say": "O Parlamento chumbou a proposta de tirar vinte e cinco cêntimos ao litro de combustível."
+    },
+    {
+      "kind": "proposal",
+      "text": "Bonificação de 25 cêntimos por litro na gasolina e no gasóleo, no momento do abastecimento.",
+      "twist": "Foi chumbada. Não avança.",
+      "twistAt": "chumbada",
+      "say": "O Chega propunha o desconto no posto. A proposta foi chumbada."
+    },
+    {
+      "kind": "point",
+      "title": "O que **previa** no posto",
+      "text": "A proposta chumbada previa um desconto nas gasolinas e no gasóleo. O posto deduziria o valor e pediria o reembolso ao Estado.",
+      "ref": "Arts. 3.º e 4.º",
+      "say": "A proposta chumbada previa o desconto na gasolina e no gasóleo, pago no posto."
+    },
+    {
+      "kind": "point",
+      "title": "Seis meses, **sem avançar**",
+      "text": "A proposta chumbada somava-se às reduções de ISP e vigoraria seis meses. Como foi chumbada, nada disto avançou.",
+      "ref": "Arts. 2.º, 7.º e 8.º",
+      "say": "Somava-se aos cortes de ISP e duraria seis meses. Como foi chumbada, nada disto avançou."
+    },
+    {
+      "kind": "vote"
+    },
+    {
+      "kind": "status",
+      "note": "Chumbada na generalidade a 10 de dezembro de 2026. Não chega a votação final.",
+      "sayAfter": "O desconto não entra em vigor."
+    },
+    {
+      "kind": "cta",
+      "tagline": "Foi chumbada. Não avança.",
+      "say": "Esta proposta foi chumbada. Segue o Estado da Lei para saberes mais."
+    }
+  ]
+}

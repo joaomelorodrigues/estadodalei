@@ -1,6 +1,7 @@
 import { Fragment } from "react";
 import { useCurrentFrame, useVideoConfig } from "remotion";
 import { ease, pop } from "../anim";
+import { usePalette } from "../theme-context";
 import { C, FONT_DISPLAY } from "../theme";
 import { marker } from "./ui";
 
@@ -41,6 +42,7 @@ export function Headline({
 }) {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
+  const palette = usePalette();
   const groups = parse(text);
   const total = groups.reduce((n, g) => n + g.words.length, 0);
   const sweep = ease(frame, delay + total * stagger + 4, 12);
@@ -51,7 +53,7 @@ export function Headline({
       {groups.map((g, gi) => (
         <Fragment key={gi}>
           {gi > 0 && g.space && " "}
-          <span style={g.hl ? { ...marker(sweep), padding: `0 ${size * 0.08}px`, margin: `0 -${size * 0.04}px` } : undefined}>
+          <span style={g.hl ? { ...marker(sweep, palette.accent), padding: `0 ${size * 0.08}px`, margin: `0 -${size * 0.04}px` } : undefined}>
             {g.words.map((w, wi) => {
               const p = pop(frame, fps, delay + n++ * stagger);
               return (

@@ -24,6 +24,7 @@ import { buildScenes, defaultSource, instagramCaption, roteiroFromExplanation, R
 
 const ROTEIROS = path.join(ROOT, "roteiros");
 const COMPOSITION = "LeiExplicada";
+const COMPOSITION_CHUMBADA = "Chumbada";
 
 const { values: opts, positionals } = parseArgs({
   allowPositionals: true,
@@ -68,7 +69,12 @@ async function prepare(id: string): Promise<VideoData> {
   const data = await narrateVideo(id, drafts, {
     voice: roteiro.voice,
     rate: roteiro.rate,
-    meta: { code: ini.code, title: ini.title, source: roteiro.source ?? defaultSource(ini) },
+    meta: {
+      code: ini.code,
+      title: ini.title,
+      source: roteiro.source ?? defaultSource(ini),
+      theme: ini.status === "rejeitada" ? "chumbada" : "lei",
+    },
   });
   writeCaption(id, instagramCaption(ini, roteiro, drafts));
   return data;
@@ -98,7 +104,7 @@ async function main() {
 
   for (const data of ready) {
     try {
-      await render(serveUrl, COMPOSITION, data);
+      await render(serveUrl, data.theme === "chumbada" ? COMPOSITION_CHUMBADA : COMPOSITION, data);
     } catch (error) {
       console.error(`  ✗ ${data.id}: ${(error as Error).message}`);
     }

@@ -2,6 +2,7 @@ import { STAGES, type InitiativeStage } from "@estadodalei/shared";
 import { Check, X } from "lucide-react";
 import { useCurrentFrame, useVideoConfig } from "remotion";
 import { pop } from "../anim";
+import { usePalette } from "../theme-context";
 import { C, FONT_BODY, FONT_DISPLAY } from "../theme";
 import { Body } from "./ui";
 
@@ -40,6 +41,7 @@ export function Stepper({
 }) {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
+  const palette = usePalette();
   const pulse = 1 + 0.18 * Math.abs(Math.sin(frame / 8));
 
   return (
@@ -50,7 +52,7 @@ export function Stepper({
         const current = state === "current" || state === "failed";
         const big = emphasize && current;
         const p = pop(frame, fps, appear[i] ?? 0);
-        const fill = state === "failed" ? C.red : state === "current" ? C.white : done ? C.blue : "transparent";
+        const fill = state === "failed" ? C.red : state === "current" ? C.white : done ? palette.accent : "transparent";
         const last = i === STAGES.length - 1;
         return (
           <div key={stage.id} style={{ display: "flex", gap: 30, opacity: Math.min(1, p * 1.5) }}>
@@ -72,7 +74,7 @@ export function Stepper({
               >
                 {done && <Check size={34} color={C.white} strokeWidth={3.4} />}
                 {state === "failed" && <X size={34} color={C.white} strokeWidth={3.4} />}
-                {state === "current" && <div style={{ width: 20, height: 20, borderRadius: 10, background: C.blue }} />}
+                {state === "current" && <div style={{ width: 20, height: 20, borderRadius: 10, background: palette.accent }} />}
                 {current && (
                   <div
                     style={{
@@ -88,7 +90,7 @@ export function Stepper({
               </div>
               {!last && (
                 <div style={{ width: 6, flex: 1, minHeight: 30, background: "rgba(255,255,255,0.14)", borderRadius: 3, overflow: "hidden" }}>
-                  <div style={{ width: "100%", height: `${(lineFill[i] ?? 0) * 100}%`, background: C.blue }} />
+                  <div style={{ width: "100%", height: `${(lineFill[i] ?? 0) * 100}%`, background: palette.accent }} />
                 </div>
               )}
             </div>

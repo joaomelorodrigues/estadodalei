@@ -8,6 +8,8 @@ import { Background, Header, Progress } from "./components/Chrome";
 import { Compare } from "./scenes/Compare";
 import { Cta } from "./scenes/Cta";
 import { Hook } from "./scenes/Hook";
+import { Municipio } from "./scenes/Municipio";
+import { Prazo } from "./scenes/Prazo";
 import { Journey } from "./scenes/Journey";
 import { List } from "./scenes/List";
 import { Numbers } from "./scenes/Numbers";
@@ -17,6 +19,7 @@ import { Repo } from "./scenes/Repo";
 import { Site } from "./scenes/Site";
 import { Status } from "./scenes/Status";
 import { Vote } from "./scenes/Vote";
+import { PaletteProvider } from "./theme-context";
 import { FONT_BODY, TRANSITION_FRAMES } from "./theme";
 import { timeline } from "./timeline";
 import type { LeiProps, Scene, VideoData } from "./types";
@@ -27,7 +30,12 @@ export const calculateLeiMetadata: CalculateMetadataFunction<LeiProps> = async (
   if (!data) {
     const res = await fetch(staticFile(`leis/${props.id}/video.json`), { signal: abortSignal });
     if (!res.ok) {
-      const cmd = props.id === "apresentacao" ? "pnpm video:apresentacao --no-render" : `pnpm video ${props.id} --no-render`;
+      const cmd =
+        props.id === "apresentacao"
+          ? "pnpm video:apresentacao --no-render"
+          : /^a\d+$/.test(props.id)
+            ? `pnpm video:autarquia ${props.id.slice(1)} --no-render`
+            : `pnpm video ${props.id} --no-render`;
       throw new Error(`Não há dados para o vídeo ${props.id}. Gera-os primeiro com: ${cmd}`);
     }
     data = (await res.json()) as VideoData;
@@ -51,6 +59,10 @@ function SceneView({ scene }: { scene: Scene }) {
       return <Status scene={scene} />;
     case "cta":
       return <Cta scene={scene} />;
+    case "municipio":
+      return <Municipio scene={scene} />;
+    case "prazo":
+      return <Prazo scene={scene} />;
     case "numbers":
       return <Numbers scene={scene} />;
     case "journey":
@@ -72,6 +84,7 @@ export function LeiExplicada({ data, cover }: LeiProps) {
   if (!data) return null;
 
   return (
+    <PaletteProvider theme={data.theme}>
     <AbsoluteFill style={{ fontFamily: FONT_BODY }}>
       <Background />
       <TransitionSeries>
@@ -99,5 +112,6 @@ export function LeiExplicada({ data, cover }: LeiProps) {
           </Sequence>
         ))}
     </AbsoluteFill>
+    </PaletteProvider>
   );
 }

@@ -1,9 +1,11 @@
 /** O que fica fixo por cima das cenas: fundo, cabeçalho e barra de progresso. */
 import { AbsoluteFill, interpolate, useCurrentFrame } from "remotion";
+import { usePalette, useTheme } from "../theme-context";
 import { C, FONT_DISPLAY, LAYOUT, TRANSITION_FRAMES } from "../theme";
 
 export function Background() {
   const frame = useCurrentFrame();
+  const palette = usePalette();
   const t = frame / 30;
   const x1 = 80 + Math.sin(t * 0.35) * 8;
   const y1 = 14 + Math.cos(t * 0.3) * 6;
@@ -11,11 +13,11 @@ export function Background() {
   const y2 = 88 + Math.sin(t * 0.3) * 5;
   const mask = "linear-gradient(180deg, transparent 0%, black 22%, black 68%, transparent 100%)";
   return (
-    <AbsoluteFill style={{ backgroundColor: C.navy }}>
+    <AbsoluteFill style={{ backgroundColor: palette.bg }}>
       <AbsoluteFill
         style={{
-          background: `radial-gradient(circle at ${x1}% ${y1}%, rgba(19,91,255,0.6) 0%, rgba(19,91,255,0) 48%),
-                       radial-gradient(circle at ${x2}% ${y2}%, rgba(19,91,255,0.42) 0%, rgba(19,91,255,0) 42%)`,
+          background: `radial-gradient(circle at ${x1}% ${y1}%, rgba(${palette.glow},0.6) 0%, rgba(${palette.glow},0) 48%),
+                       radial-gradient(circle at ${x2}% ${y2}%, rgba(${palette.glow},0.42) 0%, rgba(${palette.glow},0) 42%)`,
         }}
       />
       <AbsoluteFill
@@ -32,8 +34,10 @@ export function Background() {
   );
 }
 
-/** Marca do site. */
+/** Marca do site. Nas chumbadas, a palavra fica visível em todas as cenas e na capa. */
 export function Header() {
+  const theme = useTheme();
+  const palette = usePalette();
   return (
     <div
       style={{
@@ -42,12 +46,19 @@ export function Header() {
         left: LAYOUT.padX,
         right: LAYOUT.padX,
         display: "flex",
-        alignItems: "center",
+        alignItems: "baseline",
+        justifyContent: "space-between",
+        gap: 24,
       }}
     >
       <span style={{ fontFamily: FONT_DISPLAY, fontWeight: 800, fontSize: 42, color: C.white, letterSpacing: "-0.01em" }}>
         estadodalei.pt
       </span>
+      {theme === "chumbada" && (
+        <span style={{ fontFamily: FONT_DISPLAY, fontWeight: 900, fontSize: 42, color: palette.accentLight, letterSpacing: "-0.02em" }}>
+          Chumbada
+        </span>
+      )}
     </div>
   );
 }

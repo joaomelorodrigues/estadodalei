@@ -5,6 +5,7 @@
 import type { CSSProperties, ReactNode } from "react";
 import { Img } from "remotion";
 import { PARTY_LOGO } from "../parties";
+import { usePalette } from "../theme-context";
 import { C, FONT_BODY, FONT_DISPLAY, LAYOUT } from "../theme";
 
 /**
@@ -60,8 +61,9 @@ export function Content({
 
 /** Texto corrido, para frases de contexto (datas, estado, fontes). */
 export function Body({ children, size = 40, style }: { children: ReactNode; size?: number; style?: CSSProperties }) {
+  const palette = usePalette();
   return (
-    <div style={{ fontFamily: FONT_BODY, fontWeight: 600, fontSize: size, lineHeight: 1.3, color: C.blueLight, ...style }}>
+    <div style={{ fontFamily: FONT_BODY, fontWeight: 600, fontSize: size, lineHeight: 1.3, color: palette.accentLight, ...style }}>
       {children}
     </div>
   );

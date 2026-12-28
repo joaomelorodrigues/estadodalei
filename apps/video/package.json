@@ -11,6 +11,7 @@
     "novo": "tsx scripts/novo.ts",
     "publicacoes": "tsx scripts/publicacoes.ts",
     "apresentacao": "tsx scripts/apresentacao.ts",
+    "autarquia": "tsx scripts/autarquia.ts",
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {

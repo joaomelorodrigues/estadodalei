@@ -2,12 +2,14 @@ import { useCurrentFrame, useVideoConfig } from "remotion";
 import { ease, frameAt, pop } from "../anim";
 import { Headline } from "../components/Headline";
 import { Content, marker } from "../components/ui";
+import { usePalette } from "../theme-context";
 import { C, FONT_DISPLAY } from "../theme";
 import type { HookScene, Scene } from "../types";
 
 export function Hook({ scene }: { scene: Scene & HookScene }) {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
+  const palette = usePalette();
   const punchFrame = frameAt(scene.words, scene.punchAt, fps, Math.round(scene.frames * 0.55));
   const punch = pop(frame, fps, punchFrame);
   const punchSweep = ease(frame, punchFrame + 4, 10);
@@ -29,7 +31,7 @@ export function Hook({ scene }: { scene: Scene & HookScene }) {
             transformOrigin: "left center",
           }}
         >
-          <span style={{ ...marker(punchSweep, C.blue), padding: "0 10px", margin: "0 -6px" }}>{scene.punch}</span>
+          <span style={{ ...marker(punchSweep, palette.accent), padding: "0 10px", margin: "0 -6px" }}>{scene.punch}</span>
         </div>
       )}
     </Content>

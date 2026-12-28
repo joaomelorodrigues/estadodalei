@@ -3,6 +3,7 @@
  * própria voz sintetizada, por isso acompanham a narração ao frame.
  */
 import { spring, useCurrentFrame, useVideoConfig } from "remotion";
+import { usePalette } from "../theme-context";
 import { C, FONT_BODY, LAYOUT } from "../theme";
 import type { Scene } from "../types";
 import { marker } from "./ui";
@@ -48,6 +49,7 @@ export function buildChunks(scenes: Scene[], starts: number[], fps: number): Chu
 export function Captions({ chunks }: { chunks: Chunk[] }) {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
+  const palette = usePalette();
   const chunk = chunks.find((c) => frame >= c.from && frame < c.to);
   if (!chunk) return null;
   const p = spring({ frame: frame - chunk.from, fps, config: { damping: 18, stiffness: 260 } });
@@ -84,7 +86,7 @@ export function Captions({ chunks }: { chunks: Chunk[] }) {
               opacity: spoken ? 1 : 0.55,
               textShadow: "0 4px 20px rgba(0,0,0,0.45)",
               // A palavra que está a ser dita leva o marca-texto, como os títulos.
-              ...(active ? marker(1) : {}),
+              ...(active ? marker(1, palette.accent) : {}),
             }}
           >
             {w.text}

@@ -67,6 +67,12 @@ export type StatusScene = {
 /** Fecho: o endereço do site, uma frase, o convite para seguir e a fonte. */
 export type CtaScene = { kind: "cta"; tagline: string; action: string; footer: string };
 
+/** Autarquias: o concelho e o ato publicado no Diário da República. */
+export type MunicipioScene = { kind: "municipio"; place: string; label: string; text: string };
+
+/** Autarquias: prazo para participar e como enviar sugestões. */
+export type PrazoScene = { kind: "prazo"; until: string; note: string; how: string };
+
 // --- Cenas do vídeo de apresentação (scripts/apresentacao.ts) ------------------------------
 
 /** Um número grande que conta até ao total, e linhas que aparecem quando a narração diz `at`. */
@@ -100,6 +106,8 @@ export type SceneContent =
   | VoteScene
   | StatusScene
   | CtaScene
+  | MunicipioScene
+  | PrazoScene
   | NumbersScene
   | JourneyScene
   | SiteScene
@@ -125,6 +133,8 @@ export type VideoData = {
   title: string;
   /** Documento oficial em que o texto se baseia. */
   source: string;
+  /** lei = azul do site; autarquia = verde-água; chumbada = vinho. Por omissão, lei. */
+  theme?: "lei" | "autarquia" | "chumbada";
   scenes: Scene[];
 };
 

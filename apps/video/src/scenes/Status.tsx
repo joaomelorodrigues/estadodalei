@@ -4,11 +4,13 @@ import { ease, rise } from "../anim";
 import { Headline } from "../components/Headline";
 import { Stepper, type StepState } from "../components/Stepper";
 import { Body, Content } from "../components/ui";
+import { usePalette } from "../theme-context";
 import { C } from "../theme";
 import type { Scene, StatusScene } from "../types";
 
 export function Status({ scene }: { scene: Scene & StatusScene }) {
   const frame = useCurrentFrame();
+  const palette = usePalette();
   const current = Math.max(0, STAGES.findIndex((s) => s.id === scene.stage));
   const failed = scene.status === "rejeitada" || scene.status === "vetada" || scene.status === "retirada";
   const complete = scene.status === "publicada";
@@ -27,7 +29,7 @@ export function Status({ scene }: { scene: Scene & StatusScene }) {
       <Headline text="Em que estado está?" size={88} delay={0} />
       <Stepper states={states} lineFill={lineFill} appear={STAGES.map((_, i) => 6 + i * 4)} emphasize detail={scene.detail} />
       {scene.note && (
-        <div style={{ ...rise(ease(frame, 30, 16)), borderLeft: `6px solid ${C.blue}`, paddingLeft: 28 }}>
+        <div style={{ ...rise(ease(frame, 30, 16)), borderLeft: `6px solid ${palette.accent}`, paddingLeft: 28 }}>
           <Body size={38} style={{ color: C.white }}>
             {scene.note}
           </Body>
