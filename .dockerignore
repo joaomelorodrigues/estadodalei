@@ -6,5 +6,8 @@
 !.env.example
 .archive
 .data
+.git
+apps/video
+logs
 *.log
 .DS_Store
