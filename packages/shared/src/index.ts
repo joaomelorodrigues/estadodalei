@@ -544,6 +544,11 @@ export function parlamentoInitiativeUrl(id: string): string {
   return `https://www.parlamento.pt/ActividadeParlamentar/Paginas/DetalheIniciativa.aspx?BID=${encodeURIComponent(id)}`;
 }
 
+/** Ficha pública da iniciativa no estadodalei.pt. */
+export function initiativePath(id: string): string {
+  return `/leis/${encodeURIComponent(id)}`;
+}
+
 /** Minúsculas sem acentos, para pesquisa. */
 export function normalizeSearch(text: string): string {
   return text

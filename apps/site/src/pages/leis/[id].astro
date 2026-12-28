@@ -1,0 +1,232 @@
+---
+import MainLayout from "@/layouts/MainLayout.astro";
+import ApiUnavailable from "@/components/ApiUnavailable.astro";
+import {
+  STAGES,
+  STATUS_META,
+  initiativePath,
+  type InitiativeDetailDTO,
+  type VoteDTO,
+} from "@estadodalei/shared";
+import { api, ApiError } from "@/lib/api";
+import { formatDate, formatDayMonthYear } from "@/lib/format";
+
+const { id = "" } = Astro.params;
+if (!/^\d{1,12}$/.test(id)) return new Response(null, { status: 404 });
+
+let item: InitiativeDetailDTO | null = null;
+try {
+  item = await api<InitiativeDetailDTO>(`/initiatives/${id}`);
+} catch (err) {
+  if (err instanceof ApiError && (err.status === 404 || err.status === 400)) {
+    return new Response(null, { status: 404 });
+  }
+  console.error("[leis] API indisponível:", err);
+  Astro.response.status = 503;
+}
+
+const status = item ? STATUS_META[item.status] : null;
+const stage = item ? STAGES.find((s) => s.id === item.stage) : null;
+const heading = item ? (item.plainTitle ?? item.title) : "Lei";
+const authors = item?.authorGroups?.length ? item.authorGroups.join(", ") : (item?.authorType ?? "");
+const description = item
+  ? `${status?.label ?? "Estado"}${stage ? ` · ${stage.label}` : ""}. ${item.code}. ${item.title}`
+  : undefined;
+
+function voteGroups(vote: VoteDTO, side: "inFavour" | "against" | "abstention"): string {
+  const groups = [...new Set(vote[side].map((s) => s.group).filter(Boolean))];
+  return groups.join(", ");
+}
+
+function diplomaLabel(d: InitiativeDetailDTO["diplomas"][number]): string {
+  // A API da AR omite por vezes a letra do número (Lei 11-A/2026 chega como 11).
+  // Nas leis, o título e o Diário da República identificam o diploma sem inventar a letra.
+  if (d.type === "Lei" || d.type === "Lei Orgânica") return d.type;
+  const num = d.number && d.year ? ` n.º ${d.number}/${d.year}` : d.number ? ` n.º ${d.number}` : "";
+  return `${d.type}${num}`;
+}
+
+const canonicalPath = item ? initiativePath(item.id) : initiativePath(id);
+const jsonLd = item
+  ? {
+      "@context": "https://schema.org",
+      "@type": "Legislation",
+      name: heading,
+      legislationIdentifier: item.code,
+      dateCreated: item.enteredAt,
+      dateModified: item.lastActivityAt,
+      url: `https://estadodalei.pt${canonicalPath}`,
+      isBasedOn: item.parlamentoUrl,
+    }
+  : null;
+
+Astro.response.headers.set("Cache-Control", "public, max-age=60");
+---
+
+<MainLayout
+  title={item ? `${heading} | estadodalei.pt` : "Lei | estadodalei.pt"}
+  description={description}
+  currentPath={canonicalPath}
+>
+  {
+    jsonLd && (
+      <script slot="head" type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+    )
+  }
+  {
+    !item ? (
+      <ApiUnavailable />
+    ) : (
+      <article class="mx-auto max-w-3xl px-4 py-8 sm:px-6 lg:px-8">
+        <nav aria-label="Caminho" class="text-xs font-semibold text-muted-foreground">
+          <a href="/" class="hover:text-primary">Início</a>
+          <span aria-hidden="true"> / </span>
+          <a href="/para-mim" class="hover:text-primary">O que muda para mim</a>
+        </nav>
+
+        <header class="mt-4">
+          <p class="text-xs font-bold uppercase tracking-wider text-primary">
+            {item.type} · {item.code}
+          </p>
+          <h1 class="mt-2 font-editorial text-2xl font-extrabold leading-tight text-foreground sm:text-3xl">{heading}</h1>
+          {item.plainTitle && item.plainTitle !== item.title && (
+            <p class="mt-2 text-sm leading-relaxed text-muted-foreground">{item.title}</p>
+          )}
+          <div class="mt-3 flex flex-wrap items-center gap-2 text-sm">
+            <span class="rounded-full bg-secondary px-3 py-1 text-xs font-bold text-foreground">{status?.label}</span>
+            {stage && <span class="text-muted-foreground">{stage.label}</span>}
+            {authors && <span class="text-muted-foreground">· {authors}</span>}
+          </div>
+          <p class="mt-3 text-sm leading-relaxed text-muted-foreground">{status?.description}</p>
+        </header>
+
+        <dl class="mt-6 grid gap-3 rounded-2xl border border-border bg-card px-5 py-4 text-sm sm:grid-cols-2">
+          <div>
+            <dt class="text-xs font-bold uppercase tracking-wider text-muted-foreground">Entrada</dt>
+            <dd class="mt-0.5 font-semibold text-foreground">{formatDayMonthYear(item.enteredAt) || "—"}</dd>
+          </div>
+          <div>
+            <dt class="text-xs font-bold uppercase tracking-wider text-muted-foreground">Última atividade</dt>
+            <dd class="mt-0.5 font-semibold text-foreground">{formatDayMonthYear(item.lastActivityAt) || "—"}</dd>
+          </div>
+          {item.lastEvent && (
+            <div class="sm:col-span-2">
+              <dt class="text-xs font-bold uppercase tracking-wider text-muted-foreground">Última fase registada</dt>
+              <dd class="mt-0.5 font-semibold text-foreground">
+                {item.lastEvent.phase}
+                {item.lastEvent.date ? ` · ${formatDate(item.lastEvent.date)}` : ""}
+              </dd>
+            </div>
+          )}
+        </dl>
+
+        {item.explanation?.summary && (
+          <section class="mt-8" aria-labelledby="explicacao">
+            <h2 id="explicacao" class="text-base font-bold text-foreground">Em português claro</h2>
+            <p class="mt-2 text-sm leading-relaxed text-foreground/90">{item.explanation.summary}</p>
+          </section>
+        )}
+
+        {item.officialObject && (
+          <section class="mt-8" aria-labelledby="objeto">
+            <h2 id="objeto" class="text-base font-bold text-foreground">O que diz o texto entregue</h2>
+            <blockquote class="mt-3 border-l-4 border-border pl-4 text-sm leading-relaxed text-foreground/90">
+              <p class="text-xs font-bold uppercase tracking-wider text-muted-foreground">
+                {item.officialObject.article}
+                {item.officialObject.heading ? ` · ${item.officialObject.heading}` : ""}
+              </p>
+              <p class="mt-1">{item.officialObject.text}</p>
+            </blockquote>
+            <p class="mt-2 text-xs text-muted-foreground">
+              Texto inicial lido do documento da Assembleia da República. A versão aprovada pode ter mudado.
+              {" "}
+              <a href={item.officialObject.sourceUrl} rel="noopener" class="font-semibold text-primary hover:underline">Documento</a>
+            </p>
+          </section>
+        )}
+
+        {item.keyVote && (
+          <section class="mt-8" aria-labelledby="votacao">
+            <h2 id="votacao" class="text-base font-bold text-foreground">Votação decisiva</h2>
+            <p class="mt-2 text-sm text-foreground">
+              {item.keyVote.phase}
+              {item.keyVote.date ? ` · ${formatDate(item.keyVote.date)}` : ""}
+              {" · "}
+              <span class="font-semibold">{item.keyVote.result}</span>
+              {item.keyVote.unanimous ? " · unanimidade" : ""}
+            </p>
+            <ul class="mt-3 space-y-1 text-sm text-muted-foreground">
+              {voteGroups(item.keyVote, "inFavour") && <li>A favor: {voteGroups(item.keyVote, "inFavour")}</li>}
+              {voteGroups(item.keyVote, "abstention") && <li>Abstenção: {voteGroups(item.keyVote, "abstention")}</li>}
+              {voteGroups(item.keyVote, "against") && <li>Contra: {voteGroups(item.keyVote, "against")}</li>}
+            </ul>
+          </section>
+        )}
+
+        {item.diplomas.length > 0 && (
+          <section class="mt-8" aria-labelledby="diplomas">
+            <h2 id="diplomas" class="text-base font-bold text-foreground">Diplomas</h2>
+            <ul class="mt-3 space-y-3">
+              {item.diplomas.map((d) => (
+                <li class="rounded-2xl border border-border bg-card px-5 py-4 text-sm">
+                  <p class="font-semibold text-foreground">{diplomaLabel(d)}</p>
+                  {d.title && <p class="mt-1 text-muted-foreground">{d.title}</p>}
+                  <p class="mt-2 flex flex-wrap gap-3 text-xs font-bold">
+                    {d.publications.map((p) =>
+                      p.url ? (
+                        <a href={p.url} rel="noopener" class="text-primary hover:underline">
+                          {p.type ?? "Publicação"}
+                          {p.date ? ` · ${formatDate(p.date)}` : ""}
+                        </a>
+                      ) : null,
+                    )}
+                    {d.dreAct?.url && (
+                      <a href={d.dreAct.url} rel="noopener" class="text-primary hover:underline">Diário da República</a>
+                    )}
+                  </p>
+                </li>
+              ))}
+            </ul>
+          </section>
+        )}
+
+        {item.events.length > 0 && (
+          <section class="mt-8" aria-labelledby="percurso">
+            <h2 id="percurso" class="text-base font-bold text-foreground">Percurso</h2>
+            <ol class="mt-3 space-y-2 border-l-2 border-border pl-4 text-sm">
+              {item.events.map((event) => (
+                <li>
+                  <span class="font-semibold text-foreground">{formatDate(event.date) || "—"}</span>
+                  <span class="text-muted-foreground"> · {event.phase}</span>
+                </li>
+              ))}
+            </ol>
+          </section>
+        )}
+
+        {item.related.length > 0 && (
+          <section class="mt-8" aria-labelledby="relacionadas">
+            <h2 id="relacionadas" class="text-base font-bold text-foreground">Iniciativas relacionadas</h2>
+            <ul class="mt-3 space-y-2 text-sm">
+              {item.related.map((rel) => (
+                <li>
+                  <a href={initiativePath(rel.id)} class="font-semibold text-primary hover:underline">{rel.code}</a>
+                  <span class="text-muted-foreground"> · {rel.title}</span>
+                </li>
+              ))}
+            </ul>
+          </section>
+        )}
+
+        <p class="mt-8 text-sm">
+          <a href={item.parlamentoUrl} rel="noopener" class="font-bold text-primary hover:underline">
+            Ver na Assembleia da República
+          </a>
+        </p>
+        <p class="mt-3 text-xs leading-relaxed text-muted-foreground">
+          Estado, votações e datas vêm dos dados oficiais da Assembleia da República. Em caso de dúvida, vale o texto publicado no Diário da República.
+        </p>
+      </article>
+    )
+  }
+</MainLayout>

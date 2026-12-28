@@ -7,13 +7,13 @@ import { formatDate, formatDayMonthYear } from "@/lib/format";
 import { actReference, deadlineNote, suggestionMailto } from "@/lib/municipal";
 
 const { id = "" } = Astro.params;
-if (!/^\d{1,15}$/.test(id)) return Astro.redirect("/404");
+if (!/^\d{1,15}$/.test(id)) return new Response(null, { status: 404 });
 
 let act: MunicipalActDetailDTO | null = null;
 try {
   act = await api<MunicipalActDetailDTO>(`/municipal/${id}`);
 } catch (err) {
-  if (err instanceof ApiError && err.status === 404) return Astro.redirect("/404");
+  if (err instanceof ApiError && err.status === 404) return new Response(null, { status: 404 });
   console.error("[autarquias] API indisponível:", err);
   Astro.response.status = 503;
 }

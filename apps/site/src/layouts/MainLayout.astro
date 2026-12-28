@@ -22,6 +22,8 @@ interface Props {
   currentPath?: string;
   /** Sem o intervalo entre o conteúdo e o rodapé. */
   tightFooter?: boolean;
+  /** Páginas que não devem entrar no índice (404). */
+  noindex?: boolean;
 }
 
 const {
@@ -29,6 +31,7 @@ const {
   description = "Em que fase está cada proposta de lei na Assembleia da República, quem a propôs e como votou cada partido. Com dados oficiais, para saberes o que se passa.",
   currentPath = Astro.url.pathname,
   tightFooter = false,
+  noindex = false,
 } = Astro.props;
 
 // Endereço canónico e pré-visualização dos links partilhados (Open Graph, X).
@@ -53,6 +56,7 @@ const analytics = !!process.env.POSTHOG_KEY?.trim();
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="description" content={description} />
+    {noindex && <meta name="robots" content="noindex, follow" />}
     <title>{title}</title>
     <link rel="canonical" href={canonical} />
 

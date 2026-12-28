@@ -80,6 +80,33 @@ export async function createApp() {
       }),
     );
     app.use((req, res, next) => handler(req, res, next));
+    // O Astro em modo middleware chama next() quando não trata o pedido: sem isto o Express
+    // responde com o HTML cru "Cannot GET".
+    app.use((req, res, next) => {
+      if (res.headersSent) {
+        next();
+        return;
+      }
+      if (req.path.startsWith("/api")) {
+        next();
+        return;
+      }
+      res.status(404).type("html").send(`<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, follow">
+  <title>Página não encontrada — estadodalei.pt</title>
+</head>
+<body style="font-family: system-ui, sans-serif; max-width: 36rem; margin: 4rem auto; padding: 0 1.25rem; color: #0A1D56;">
+  <p style="font-weight: 700; color: #135BFF;">404</p>
+  <h1>Esta página não existe</h1>
+  <p>A iniciativa ou página que procuras não foi encontrada.</p>
+  <p><a href="/">Voltar ao início</a> · <a href="/para-mim">O que muda para mim</a> · <a href="/autarquias">Autarquias</a></p>
+</body>
+</html>`);
+    });
     log.info(`a servir o site de ${siteDist}`);
   } else {
     log.warn(`site não compilado (${entry} não existe); só a API está disponível`);

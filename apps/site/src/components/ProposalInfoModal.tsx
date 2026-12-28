@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import type React from "react";
-import type { InitiativeSummaryDTO, OfficialObjectDTO, Paginated } from "@estadodalei/shared";
+import { initiativePath, type InitiativeSummaryDTO, type OfficialObjectDTO, type Paginated } from "@estadodalei/shared";
 import type { HeroProposal } from "@/data/types";
 import { OfficialObjectQuote } from "@/components/OfficialObject";
 import { toHeroProposal, toProposal } from "@/lib/adapt";
@@ -153,14 +153,19 @@ export const ProposalInfoModal: React.FC<ProposalInfoModalProps> = (props) => {
             </section>
           ) : null}
 
-          <a
-            href={shown.officialLinks.parlamentoUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex text-sm font-bold text-[#135BFF] hover:underline"
-          >
-            Ver no Parlamento
-          </a>
+          <p className="flex flex-wrap gap-x-4 gap-y-2">
+            <a href={initiativePath(shown.id)} className="inline-flex text-sm font-bold text-[#135BFF] hover:underline">
+              Ver ficha completa
+            </a>
+            <a
+              href={shown.officialLinks.parlamentoUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex text-sm font-bold text-[#135BFF] hover:underline"
+            >
+              Ver no Parlamento
+            </a>
+          </p>
         </div>
       </div>
     </div>,

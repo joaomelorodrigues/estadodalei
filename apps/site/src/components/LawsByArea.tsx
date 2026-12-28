@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import {
+  initiativePath,
   parlamentoInitiativeUrl,
   type AreasDTO,
   type InitiativeSummaryDTO,
@@ -423,19 +424,26 @@ export function LawsByArea({ data, initial }: LawsByAreaProps) {
                       ))}
                     </div>
                     <h3 className="mt-2 font-editorial text-base font-semibold leading-snug text-foreground sm:text-lg">
-                      {s.plainTitle ?? s.title}
+                      <a href={initiativePath(s.id)} className="hover:text-primary hover:underline">
+                        {s.plainTitle ?? s.title}
+                      </a>
                     </h3>
                     <div className="mt-1.5 flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
                       <p className="text-xs leading-relaxed text-muted-foreground">{meta}</p>
-                      <a
-                        href={parlamentoInitiativeUrl(s.id)}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="inline-flex items-center gap-0.5 whitespace-nowrap text-xs font-medium text-primary hover:underline"
-                      >
-                        Ver na Assembleia da República
-                        <ArrowUpRight className="size-3" aria-hidden="true" />
-                      </a>
+                      <span className="inline-flex flex-wrap items-center gap-x-3 gap-y-1">
+                        <a href={initiativePath(s.id)} className="whitespace-nowrap text-xs font-medium text-primary hover:underline">
+                          Ver ficha
+                        </a>
+                        <a
+                          href={parlamentoInitiativeUrl(s.id)}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-flex items-center gap-0.5 whitespace-nowrap text-xs font-medium text-primary hover:underline"
+                        >
+                          Ver na Assembleia da República
+                          <ArrowUpRight className="size-3" aria-hidden="true" />
+                        </a>
+                      </span>
                     </div>
                     <OfficialObjectDisclosure value={s.officialObject} />
                   </li>

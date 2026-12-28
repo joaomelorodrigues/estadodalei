@@ -5,6 +5,7 @@ import { buildSeats, countStates, type Seat, type SeatState } from "@/lib/hemicy
 import { partyVotes } from "@/lib/adapt";
 import { formatDate } from "@/lib/format";
 import { Hemicycle3D } from "@/components/Hemicycle3D";
+import { initiativePath } from "@estadodalei/shared";
 import { ProposalInfoModal, SaberMaisButton } from "@/components/ProposalInfoModal";
 import { shortAuthor } from "@/lib/authors";
 import { markLawSeen, orderBySeen, readSeenLaws } from "@/lib/seenLaws";
@@ -579,8 +580,11 @@ export function ParliamentHero({ pending, approved, rejected, counts, compositio
                 ) : null}
               </div>
 
-              <div className="shrink-0 bg-white px-4 py-4 text-center sm:px-6 short:py-2.5 max-sm:shorter:py-2">
+              <div className="flex shrink-0 flex-col items-center gap-2 bg-white px-4 py-4 text-center sm:px-6 short:py-2.5 max-sm:shorter:py-2">
                 <SaberMaisButton data-no-drag onClick={() => setDetailOpen(true)} />
+                <a href={initiativePath(activeProposal.id)} className="text-xs font-semibold text-[#135BFF] hover:underline">
+                  Ver ficha completa
+                </a>
               </div>
               {detailOpen ? <ProposalInfoModal proposal={activeProposal} onClose={closeDetail} /> : null}
               </>

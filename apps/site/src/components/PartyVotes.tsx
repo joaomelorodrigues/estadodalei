@@ -11,6 +11,7 @@ import {
   bySeating,
   PARTIES,
   PARTY_VOTE_OUTCOMES,
+  initiativePath,
   parlamentoInitiativeUrl,
   type PartyAgreementDTO,
   type PartyVoteLawDTO,
@@ -246,6 +247,9 @@ function LawItem({ law, parties }: { law: PartyVoteLawDTO; parties: string[] }) 
       <LawTitle author={author} title={law.plainTitle ?? law.title} />
       <div className="mt-3 flex flex-wrap items-end justify-between gap-x-4 gap-y-2">
         <VoteLine law={law} parties={parties} />
+        <a href={initiativePath(law.id)} className="whitespace-nowrap text-xs font-medium text-primary hover:underline">
+          Ver ficha
+        </a>
         {law.officialObject ? null : (
           <a
             href={parlamentoInitiativeUrl(law.id)}

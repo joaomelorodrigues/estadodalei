@@ -27,7 +27,7 @@ import { getLegislature } from "./legislature.js";
 import { getPartyRecord } from "./partyRecord.js";
 import { getPartyAgreement, getPartyVotes } from "./partyVotes.js";
 import { areaFilter, areasById, getAreas } from "./areas.js";
-import { Composition, Diploma, DreAct, Initiative, SyncRun } from "./models.js";
+import { Composition, Diploma, DreAct, Initiative, MunicipalAct, SyncRun } from "./models.js";
 import { keyVote, toDetail, toDiploma, toDreAct, toSummary, toSyncRun, toVote } from "./serializers.js";
 import { isSyncRunning, runSync } from "./sync/index.js";
 import { logger } from "./logger.js";
@@ -143,6 +143,19 @@ api.get("/areas", cache(300), async (req, res) => {
     return;
   }
   res.json(await getAreas(getLegislature(), parsed.data.select));
+});
+
+/** URLs e datas para o sitemap do site. Compacto: só identificadores e última alteração. */
+api.get("/sitemap", cache(3600), async (_req, res) => {
+  const legislature = getLegislature();
+  const [initiatives, municipalActs] = await Promise.all([
+    Initiative.find({ legislature }, { lastActivityAt: 1 }).lean(),
+    MunicipalAct.find({}, { date: 1 }).lean(),
+  ]);
+  res.json({
+    initiatives: initiatives.map((d) => ({ id: String(d._id), lastmod: d.lastActivityAt ?? null })),
+    municipal: municipalActs.map((d) => ({ id: String(d._id), lastmod: d.date ?? null })),
+  });
 });
 
 api.get("/initiatives/:id", cache(60), async (req, res) => {
