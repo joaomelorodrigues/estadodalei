@@ -1,9 +1,9 @@
 {
   "id": "377272",
-  "voice": "pt-PT-RaquelNeural",
-  "rate": "+15%",
-  "source": "Decreto da Assembleia da República n.º 113/XVII, que aprova a Proposta de Lei n.º 108/XVII/2.ª (Governo); lei de autorização publicada a 22 de outubro de 2026",
-  "caption": "As taxas de IRS dos seis primeiros escalões descem para 12,2 %, 15,2 %, 20,7 %, 23,6 %, 30,6 % e 34,6 %. Segundo o Governo, a descida aplica-se aos rendimentos de 2026.",
+  "voice": "xai:perseus",
+  "rate": "+0%",
+  "source": "Lei n.º 64-B/2026, de 22 de outubro, e Decreto-Lei n.º 212/2026, de 4 de novembro",
+  "caption": "As taxas de IRS dos seis primeiros escalões descem para 12,2 %, 15,2 %, 20,7 %, 23,6 %, 30,6 % e 34,6 %. A redução aplica-se aos rendimentos de 2026, com efeitos desde 1 de janeiro.\n\nA Lei n.º 64-B/2026 autorizou o Governo a alterar o artigo 68.º do Código do IRS. O Decreto-Lei n.º 212/2026, de 4 de novembro, fixou as novas taxas e ajustou as taxas médias. Os três escalões seguintes mantêm 43,1 %, 44,6 % e 48 %.\n\nComo o IRS é progressivo, quem está nos escalões acima também beneficia na parte do rendimento sujeita às taxas agora reduzidas.\n\nA autorização foi aprovada na votação final global a 9 de outubro de 2026. A lei foi publicada a 22 de outubro. O decreto-lei entrou em vigor a 5 de novembro de 2026.\n\nAcompanha todas as leis em estadodalei.pt",
   "official": {
     "code": "PPL 108/XVII",
     "title": "Autoriza o Governo a alterar o Código do Imposto sobre o Rendimento das Pessoas Singulares, procedendo à redução das taxas gerais aplicáveis aos primeiros seis escalões de rendimento coletável",
@@ -12,41 +12,49 @@
     "vote": "Votação final global, 9 de outubro de 2026: aprovada (a favor: PSD, CH, IL, CDS-PP, JPP; contra: PCP; abstenção: PS, L, BE)",
     "article1": "Artigo 1.º: A presente lei autoriza o Governo a alterar o Código do Imposto sobre o Rendimento das Pessoas Singulares (Código do IRS), aprovado em anexo ao Decreto-Lei n.º 442-A/88, de 30 de novembro, procedendo à redução das taxas gerais aplicáveis aos primeiros seis escalões de rendimento coletável.",
     "initialText": "",
-    "approvedText": "https://app.parlamento.pt/webutils/docs/doc.pdf?path=6148523063484d364c793968636d356c6443397a6158526c63793959566b6c4a5447566e4c305276593356745a57353062334e4259335270646d6c6b5957526c55474679624746745a573530595849764f444d78596a677a4d6a55744d7a4d775a4330304f5752694c546777597a45744f5468685a5449794d5755304e5451344c6d52765933673d&fich=831b8325-330d-49db-80c1-98ae221e4548.docx&Inline=true",
+    "approvedText": "https://files.diariodarepublica.pt/1s/2026/11/21400/0000500006.pdf",
     "parlamento": "https://www.parlamento.pt/ActividadeParlamentar/Paginas/DetalheIniciativa.aspx?BID=377272"
   },
   "scenes": [
     {
       "kind": "hook",
-      "headline": "IRS **mais baixo** em seis escalões",
-      "punch": "E também poupa quem ganha mais.",
-      "punchAt": "poupa",
-      "say": "Pagas IRS? As taxas dos seis primeiros escalões vão descer. E também poupa quem ganha mais."
+      "headline": "IRS: as taxas dos **seis primeiros escalões** desceram",
+      "punch": "Vale para os rendimentos de 2026.",
+      "punchAt": "escalões",
+      "say": "Pagas IRS? As taxas dos seis primeiros escalões desceram."
     },
     {
       "kind": "point",
       "title": "Novas taxas: de **12,2 %** a **34,6 %**",
-      "text": "As taxas normais dos primeiros seis escalões passam para 12,2 %, 15,2 %, 20,7 %, 23,6 %, 30,6 % e 34,6 %, com o ajuste correspondente das taxas médias.",
-      "ref": "Art. 2.º",
+      "text": "As taxas normais dos primeiros seis escalões passam a 12,2 %, 15,2 %, 20,7 %, 23,6 %, 30,6 % e 34,6 %, com o ajustamento correspondente das taxas médias.",
+      "ref": "Código do IRS, art. 68.º, n.º 1",
       "say": "As novas taxas vão de doze vírgula dois a trinta e quatro vírgula seis por cento."
     },
     {
       "kind": "point",
-      "title": "Para os **rendimentos de 2026**",
-      "text": "Segundo o Governo, a redução aplica-se aos rendimentos de 2026, com efeitos desde 1 de janeiro. Como o IRS é progressivo, quem está nos escalões acima também beneficia na parte do rendimento sujeita a estas taxas.",
-      "ref": "Exposição de motivos",
-      "say": "Segundo o Governo, vale para os rendimentos de dois mil e vinte e seis. E como o imposto é progressivo, quem está acima também poupa."
+      "title": "Rendimentos de **2026**",
+      "text": "A redução aplica-se aos rendimentos obtidos em 2026 e produz efeitos desde 1 de janeiro.",
+      "ref": "Decreto-Lei n.º 212/2026",
+      "say": "Aplica-se aos rendimentos de dois mil e vinte e seis, com efeitos desde um de janeiro."
+    },
+    {
+      "kind": "point",
+      "title": "Também quem está **acima**",
+      "text": "Como o IRS é progressivo, quem está nos escalões superiores beneficia na parte do rendimento sujeita às taxas agora reduzidas.",
+      "ref": "Decreto-Lei n.º 212/2026",
+      "say": "Quem está nos escalões acima também beneficia nessa parte."
     },
     {
       "kind": "vote"
     },
     {
       "kind": "status",
-      "note": "Lei de autorização publicada a 22 de outubro de 2026. O Governo tem 180 dias para fazer a mudança por decreto-lei.",
-      "sayAfter": "Já publicada: o Governo tem cento e oitenta dias para a aplicar por decreto-lei."
+      "note": "Lei n.º 64-B/2026, publicada a 22 de outubro. O Decreto-Lei n.º 212/2026 entrou em vigor a 5 de novembro de 2026.",
+      "sayAfter": "Está em vigor desde cinco de novembro de dois mil e vinte e seis."
     },
     {
-      "kind": "cta"
+      "kind": "cta",
+      "say": "Segue o Estado da Lei para saberes mais."
     }
   ]
 }
