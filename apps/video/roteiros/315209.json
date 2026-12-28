@@ -1,0 +1,60 @@
+{
+  "id": "315209",
+  "voice": "xai:ara",
+  "rate": "+0%",
+  "source": "Lei n.º 61/2025, de 22 de outubro",
+  "caption": "O reagrupamento familiar passa a exigir, em regra, dois anos de autorização de residência. O visto de procura de trabalho fica reservado a trabalho qualificado.\n\nA Lei n.º 61/2025 altera a Lei dos Estrangeiros. O titular de autorização de residência válida há pelo menos dois anos tem direito ao reagrupamento com familiares que com ele tenham coabitado ou dele dependam. O prazo é de 15 meses para o cônjuge ou equiparado que tenha coabitado pelo menos 18 meses imediatamente antes da entrada em Portugal. O prazo não se aplica a menores ou incapazes a cargo, nem ao cônjuge que seja, com o titular, progenitor de menor ou incapaz a cargo.\n\nO visto para procura de trabalho passa a ser visto para procura de trabalho qualificado, para quem tenha competências técnicas especializadas. Essas competências ficam definidas em portaria. Os nacionais de Estados do Acordo CPLP só podem pedir autorização de residência CPLP se tiverem visto de residência.\n\nFoi aprovada a 30 de setembro de 2025, depois do veto do Tribunal Constitucional, e publicada a 22 de outubro. Está em vigor desde 23 de outubro de 2025. As novas regras aplicam-se aos procedimentos iniciados depois dessa data.\n\nAcompanha todas as leis em estadodalei.pt",
+  "official": {
+    "code": "PJL 61/XVII",
+    "title": "Restringe as normas em matéria de entrada e permanência em território nacional, alterando a Lei n.º 23/2007, de 04 de julho",
+    "authors": "CH",
+    "status": "Publicada (Lei (Publicação DR), 22 de outubro de 2025)",
+    "vote": "Votação novo decreto, 30 de setembro de 2025: aprovada (a favor: PSD, CH, IL, CDS-PP, JPP; contra: PS, L, PCP, BE, PAN)",
+    "article1": "Artigo 1.º: A presente lei procede à alteração da Lei n.º 23/2007, de 4 de julho, que aprova o regime jurídico de entrada, permanência, saída e afastamento de estrangeiros do território nacional.",
+    "initialText": "",
+    "approvedText": "https://files.diariodarepublica.pt/1s/2025/10/20400/0000900017.pdf",
+    "parlamento": "https://www.parlamento.pt/ActividadeParlamentar/Paginas/DetalheIniciativa.aspx?BID=315209"
+  },
+  "scenes": [
+    {
+      "kind": "hook",
+      "headline": "Reagrupar a família? Em regra, só após **dois anos**",
+      "punch": "Há exceções para filhos menores.",
+      "punchAt": "anos",
+      "say": "Reagrupar a família? Em regra, só após dois anos de residência."
+    },
+    {
+      "kind": "point",
+      "title": "**Dois anos**, ou 15 meses",
+      "text": "O titular de autorização de residência válida há pelo menos dois anos pode pedir o reagrupamento. Para o cônjuge que coabitou 18 meses antes da entrada, o prazo é de 15 meses.",
+      "ref": "Lei n.º 23/2007, art. 98.º, n.º 1 e 2",
+      "say": "São dois anos. Para o cônjuge que viveu junto dezoito meses antes, quinze."
+    },
+    {
+      "kind": "point",
+      "title": "Filhos menores **sem esse prazo**",
+      "text": "O prazo não se aplica a menores ou incapazes a cargo, nem ao cônjuge que seja, com o titular, progenitor de menor ou incapaz a cargo.",
+      "ref": "Lei n.º 23/2007, art. 98.º, n.º 3",
+      "say": "O prazo não se aplica a filhos menores a cargo."
+    },
+    {
+      "kind": "point",
+      "title": "Procura de trabalho **qualificado**",
+      "text": "O visto de procura de trabalho passa a ser só para trabalho qualificado, com competências definidas em portaria.",
+      "ref": "Lei n.º 23/2007, art. 57.º-A",
+      "say": "O visto de procura de trabalho fica só para trabalho qualificado."
+    },
+    {
+      "kind": "vote"
+    },
+    {
+      "kind": "status",
+      "note": "Lei n.º 61/2025, publicada a 22 de outubro de 2025. Em vigor desde 23 de outubro. Aplica-se aos pedidos feitos a partir dessa data.",
+      "sayAfter": "Está em vigor desde vinte e três de outubro de dois mil e vinte e cinco."
+    },
+    {
+      "kind": "cta",
+      "say": "Segue o Estado da Lei para saberes mais."
+    }
+  ]
+}
