@@ -1,0 +1,60 @@
+{
+  "id": "315362",
+  "voice": "xai:celeste",
+  "rate": "+0%",
+  "source": "Lei n.º 11-A/2026, de 24 de março",
+  "caption": "No transporte coletivo de crianças, a idade do veículo passa a decidir a validade da licença do IMT.\n\nA Lei n.º 11-A/2026 altera o regime aprovado pela Lei n.º 13/2006. A licença vale dois anos, e pode ser renovada por igual período, se o veículo tiver menos de 16 anos. Se tiver 16 anos ou mais, a licença vale um ano, também renovável por igual período. A licença é automaticamente suspensa se a antiguidade do automóvel for superior a 20 anos, contada desde a primeira matrícula após o fabrico.\n\nFoi aprovada a 20 de fevereiro de 2026 e publicada a 24 de março. Entrou em vigor a 25 de março de 2026 e produz efeitos desde 1 de janeiro de 2026.\n\nAcompanha todas as leis em estadodalei.pt",
+  "official": {
+    "code": "PJL 125/XVII",
+    "title": "Procede à oitava alteração à Lei n.º 13/2006, de 17 de abril, que aprova o Regime Jurídico do Transporte Coletivo de Crianças e Jovens",
+    "authors": "PSD",
+    "status": "Publicada (Lei (Publicação DR), 24 de março de 2026)",
+    "vote": "Votação final global, 20 de fevereiro de 2026: aprovada (a favor: PSD, CH, CDS-PP; abstenção: PS, IL, L, PCP, BE, PAN, JPP)",
+    "article1": "Artigo 1.º: A presente lei procede à oitava alteração ao Regime Jurídico do Transporte Coletivo de Crianças e Jovens, aprovado pela Lei n.º 13/2006, de 17 de abril.",
+    "initialText": "",
+    "approvedText": "https://files.diariodarepublica.pt/1s/2026/03/05801/0000200003.pdf",
+    "parlamento": "https://www.parlamento.pt/ActividadeParlamentar/Paginas/DetalheIniciativa.aspx?BID=315362"
+  },
+  "scenes": [
+    {
+      "kind": "hook",
+      "headline": "Transporte de crianças: a licença depende da **idade do veículo**",
+      "punch": "Acima de 20 anos, fica suspensa.",
+      "punchAt": "licença",
+      "say": "No transporte de crianças, a idade do veículo decide a validade da licença."
+    },
+    {
+      "kind": "point",
+      "title": "Menos de 16 anos: **dois anos**",
+      "text": "A licença do IMT vale dois anos, e pode ser renovada por igual período, se o veículo tiver menos de 16 anos.",
+      "ref": "Lei n.º 13/2006, art. 5.º, n.º 1, al. a)",
+      "say": "Se o veículo tiver menos de dezasseis anos, a licença vale dois anos e pode ser renovada."
+    },
+    {
+      "kind": "point",
+      "title": "16 anos ou mais: **um ano**",
+      "text": "Se a antiguidade for igual ou superior a 16 anos, a licença vale um ano, renovável por igual período.",
+      "ref": "Lei n.º 13/2006, art. 5.º, n.º 1, al. b)",
+      "say": "Com dezasseis anos ou mais, a licença vale um ano, também renovável."
+    },
+    {
+      "kind": "point",
+      "title": "Mais de 20 anos: licença **suspensa**",
+      "text": "A licença é automaticamente suspensa se a antiguidade do automóvel for superior a 20 anos, contada desde a primeira matrícula após o fabrico.",
+      "ref": "Lei n.º 13/2006, art. 5.º, n.º 3, al. b)",
+      "say": "Acima de vinte anos, a licença fica automaticamente suspensa."
+    },
+    {
+      "kind": "vote"
+    },
+    {
+      "kind": "status",
+      "note": "Lei n.º 11-A/2026, publicada a 24 de março. Em vigor desde 25 de março de 2026. Produz efeitos desde 1 de janeiro de 2026.",
+      "sayAfter": "Está em vigor desde vinte e cinco de março de dois mil e vinte e seis."
+    },
+    {
+      "kind": "cta",
+      "say": "Segue o Estado da Lei para saberes mais."
+    }
+  ]
+}
