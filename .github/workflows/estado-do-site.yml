@@ -1,0 +1,29 @@
+# De hora a hora, abre /api/status: dá erro com o site em baixo ou com os dados atrasados (503).
+# Quando falha, o GitHub avisa por email.
+name: Estado do site
+
+on:
+  schedule:
+    - cron: "37 * * * *"
+  workflow_dispatch:
+    inputs:
+      simular_falha:
+        description: Falhar de propósito, para testar o email
+        type: boolean
+        default: false
+
+permissions: {}
+
+jobs:
+  verificar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Site no ar e dados em dia
+        env:
+          CAMINHO: ${{ inputs.simular_falha && '/api/teste-de-falha' || '/api/status' }}
+        # Insiste durante uns minutos: um deploy ou uma falha curta não dá aviso.
+        run: |
+          curl --silent --show-error --fail-with-body --max-time 30 \
+            --retry 4 --retry-delay 45 --retry-all-errors \
+            "https://estadodalei.pt$CAMINHO"
