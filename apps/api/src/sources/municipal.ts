@@ -12,7 +12,7 @@
 import { normalizeSearch } from "@estadodalei/shared";
 
 /** Sobe quando as regras mudam: os atos já lidos voltam a ser classificados. */
-export const MUNICIPAL_RULES_VERSION = 2;
+export const MUNICIPAL_RULES_VERSION = 3;
 
 export type MunicipalCategory = "regulamento" | "plano";
 export type MunicipalPhase = "started" | "consultation" | "approved" | "corrected" | "other";
@@ -215,9 +215,18 @@ export function parseParticipation(text: string, publishedAt: string): Participa
     const range = /(?:entre|de)\s+(?:o dia\s+)?(\d{1,2}) de (\p{L}+)(?: de (\d{4}))?\s+(?:a|e|até)\s+(?:ao dia\s+|o dia\s+)?(\d{1,2}) de (\p{L}+) de (\d{4})/iu.exec(
       sentence,
     );
-    if (range) {
-      const endsAt = parsePtDate(range[4]!, range[5]!, range[6]!);
-      const startsAt = parsePtDate(range[1]!, range[2]!, range[3] ?? range[6]!);
+    // No mesmo mês: "de 5 a 30 de janeiro de 2027", "entre 5 e 30 de janeiro de 2027".
+    const sameMonth = /(?:de\s+(?:o dia\s+)?(\d{1,2})\s+(?:a|até)|entre\s+(?:o dia\s+)?(\d{1,2})\s+e)\s+(?:ao dia\s+|o dia\s+)?(\d{1,2}) de (\p{L}+) de (\d{4})/iu.exec(
+      sentence,
+    );
+    if (range || sameMonth) {
+      const [startDay, startMonth, startYear, endDay, endMonth, endYear] = range
+        ? range.slice(1)
+        : [sameMonth![1] ?? sameMonth![2], sameMonth![4], undefined, sameMonth![3], sameMonth![4], sameMonth![5]];
+      const endsAt = parsePtDate(endDay!, endMonth!, endYear!);
+      let startsAt = parsePtDate(startDay!, startMonth!, startYear ?? endYear!);
+      // "de 15 de dezembro a 20 de janeiro de 2027": o início é do ano anterior.
+      if (!startYear && startsAt && endsAt && startsAt > endsAt) startsAt = parsePtDate(startDay!, startMonth!, String(Number(endYear) - 1));
       if (startsAt && endsAt && endsAt >= publishedAt) {
         return { days: workingDaysBetween(startsAt, endsAt), unit: "working", startsAt, endsAt, estimated: false, sentence, stage: stageOf(sentence) };
       }

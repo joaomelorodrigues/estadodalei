@@ -163,6 +163,8 @@ export interface DiplomaDTO {
   id: string;
   type: string;
   number: string | null;
+  /** O que vem depois do hífen: "A" em "Lei n.º 11-A/2026". */
+  secondNumber: string | null;
   year: number | null;
   title: string;
   textUrl: string | null;

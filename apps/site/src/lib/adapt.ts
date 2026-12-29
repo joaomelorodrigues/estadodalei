@@ -231,18 +231,3 @@ export function toHeroProposal(p: LegislativeProposal): HeroProposal {
   }
   return hero;
 }
-
-/** "A favor: PSD, CDS-PP. Contra: CH, PS. Abstenção: IL." */
-export function voteSummary(v: VoteRecord | undefined): string {
-  if (!v) return "";
-  if (v.unanimous) return `${v.result} por unanimidade (${v.phase.toLowerCase()}).`;
-  const by: Record<"favor" | "contra" | "abstencao", string[]> = { favor: [], contra: [], abstencao: [] };
-  for (const [party, pos] of Object.entries(v.byParty)) {
-    if (pos === "favor" || pos === "contra" || pos === "abstencao") by[pos].push(party);
-  }
-  const parts: string[] = [];
-  if (by.favor.length) parts.push(`A favor: ${by.favor.join(", ")}`);
-  if (by.contra.length) parts.push(`Contra: ${by.contra.join(", ")}`);
-  if (by.abstencao.length) parts.push(`Abstenção: ${by.abstencao.join(", ")}`);
-  return parts.length ? `${parts.join(". ")}.` : `${v.result}.`;
-}

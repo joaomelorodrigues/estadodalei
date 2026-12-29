@@ -35,6 +35,12 @@ export function parseDreTitle(title: string) {
   };
 }
 
+/** "11-A/2026" → número, letra e ano, como a AR os separa nos diplomas (Numero, Numero2, AnoCivil). */
+export function splitActNumber(number: string | null | undefined) {
+  const m = /^(\d+)(?:-([A-Z]+))?\/(\d{4})/.exec(number ?? "");
+  return m ? { number: m[1]!, secondNumber: m[2] ?? null, year: Number(m[3]) } : null;
+}
+
 interface RssItem {
   title?: string;
   description?: string | { "#text"?: string };

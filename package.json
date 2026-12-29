@@ -19,6 +19,7 @@
     "video:apresentacao": "pnpm --filter @estadodalei/video apresentacao",
     "video:autarquia": "pnpm --filter @estadodalei/video autarquia",
     "typecheck": "pnpm -r typecheck",
+    "test": "pnpm -r test",
     "deploy": "scripts/deploy-portainer.sh",
     "deploy:ec2": "scripts/deploy.sh"
   },

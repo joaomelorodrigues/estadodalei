@@ -7,7 +7,7 @@ import { logger } from "../logger.js";
 import { Composition, Diploma, DreAct, Initiative, SyncRun } from "../models.js";
 import { fetchParliamentFromAr } from "../sources/ar.js";
 import { fetchComposition } from "../sources/composition.js";
-import { fetchDreSerie1 } from "../sources/dre.js";
+import { fetchDreSerie1, splitActNumber } from "../sources/dre.js";
 import { fetchParliamentFromOpenData } from "../sources/opendata.js";
 import type { ParliamentSnapshot } from "../sources/types.js";
 import { deriveState } from "./status.js";
@@ -142,9 +142,9 @@ export async function linkDreActsToDiplomas() {
   const acts = await DreAct.find({ actType: { $in: [...AR_ACT_TYPES] }, diplomaId: null }).lean();
   let linked = 0;
   for (const act of acts) {
-    const m = /^(\d+)\/(\d{4})/.exec(act.number ?? "");
-    if (!m) continue;
-    const diploma = await Diploma.findOne({ type: act.actType, number: m[1], year: Number(m[2]) }, { _id: 1 }).lean();
+    const parts = splitActNumber(act.number);
+    if (!parts) continue;
+    const diploma = await Diploma.findOne({ type: act.actType, ...parts }, { _id: 1 }).lean();
     if (!diploma) continue;
     await DreAct.updateOne({ _id: act._id }, { $set: { diplomaId: diploma._id } });
     await Diploma.updateOne({ _id: diploma._id }, { $set: { dreActId: act._id } });
@@ -218,22 +218,15 @@ async function syncAll() {
 
 /**
  * Corre todas as sincronizações; chamadas concorrentes reutilizam a mesma execução.
- * Um tempo limite impede que uma execução presa bloqueie as seguintes.
+ * Não há limite para o conjunto: cada pedido às fontes tem o seu, e cortar aqui deixaria a
+ * execução a correr por trás da seguinte (~0,8 GB cada uma).
  * No fim avisa o serviço de heartbeat (se configurado) sobre a frescura dos dados.
  */
 export function runSync(): Promise<void> {
   running ??= (async () => {
-    let timer: NodeJS.Timeout | undefined;
-    const timeout = new Promise<never>((_, reject) => {
-      timer = setTimeout(
-        () => reject(new Error(`a sincronização excedeu ${config.SYNC_TIMEOUT_MIN} min`)),
-        config.SYNC_TIMEOUT_MIN * 60_000,
-      );
-    });
     try {
-      await Promise.race([syncAll(), timeout]);
+      await syncAll();
     } finally {
-      clearTimeout(timer);
       running = null;
       await reportHeartbeat().catch((err: unknown) => log.warn("heartbeat falhou", err));
     }

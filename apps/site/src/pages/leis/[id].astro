@@ -39,11 +39,9 @@ function voteGroups(vote: VoteDTO, side: "inFavour" | "against" | "abstention"):
 }
 
 function diplomaLabel(d: InitiativeDetailDTO["diplomas"][number]): string {
-  // A API da AR omite por vezes a letra do número (Lei 11-A/2026 chega como 11).
-  // Nas leis, o título e o Diário da República identificam o diploma sem inventar a letra.
-  if (d.type === "Lei" || d.type === "Lei Orgânica") return d.type;
-  const num = d.number && d.year ? ` n.º ${d.number}/${d.year}` : d.number ? ` n.º ${d.number}` : "";
-  return `${d.type}${num}`;
+  if (!d.number) return d.type;
+  const letter = d.secondNumber ? `-${d.secondNumber}` : "";
+  return `${d.type} n.º ${d.number}${letter}${d.year ? `/${d.year}` : ""}`;
 }
 
 const canonicalPath = item ? initiativePath(item.id) : initiativePath(id);

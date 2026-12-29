@@ -93,6 +93,7 @@ export const toDiploma = (d: Lean, act: Lean | null): DiplomaDTO => ({
   id: d._id,
   type: d.type,
   number: str(d.number),
+  secondNumber: str(d.secondNumber),
   year: typeof d.year === "number" ? d.year : null,
   title: d.title ?? "",
   textUrl: str(d.textUrl),

@@ -25,8 +25,6 @@ const schema = z.object({
     .string()
     .optional()
     .transform((v) => v === undefined || v === "" || v === "true" || v === "1"),
-  /** Tempo máximo de uma sincronização completa antes de ser dada como falhada. */
-  SYNC_TIMEOUT_MIN: z.coerce.number().positive().default(30),
   /**
    * URL de "heartbeat" (ex.: healthchecks.io). Depois de cada sincronização é chamado se os
    * dados estiverem em dia, ou HEARTBEAT_URL/fail se estiverem desatualizados.

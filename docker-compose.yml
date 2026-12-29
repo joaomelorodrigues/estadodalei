@@ -49,7 +49,6 @@ services:
       LEGISLATURE: auto
       SYNC_CRON: '15 */3 * * *'
       SYNC_ON_START: 'true'
-      SYNC_TIMEOUT_MIN: '30'
       HEARTBEAT_URL: ${HEARTBEAT_URL:-}
       ADMIN_TOKEN: ${ADMIN_TOKEN:-}
       POSTHOG_KEY: ${POSTHOG_KEY:-}

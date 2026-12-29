@@ -56,7 +56,7 @@ Para ver a base de dados (por exemplo, no MongoDB Compass): `mongodb://127.0.0.1
 As contribuições são bem-vindas.
 
 - **Erro nos dados:** abre uma issue com a iniciativa e a ligação para a fonte oficial. Como os factos vêm sempre das fontes, a correção costuma estar na sincronização ([apps/api/src/sync](apps/api/src/sync)).
-- **Código:** antes de abrir um pull request, corre `pnpm typecheck`. Os textos do site são em português de Portugal.
+- **Código:** antes de abrir um pull request, corre `pnpm typecheck` e `pnpm test`. Os textos do site são em português de Portugal.
 
 ## Regra editorial
 
@@ -126,7 +126,7 @@ Depois de arrancar, o site atualiza-se sozinho:
 | Funcionamento normal | Sincroniza AR, Diário da República e composição de 3 em 3 h (hora de Lisboa) |
 | Servidor esteve desligado | Ao arrancar, se os dados tiverem mais de 3 h, sincroniza logo |
 | Portal da AR em baixo ou alterado | Usa o open-data.pt como reserva; volta à AR na execução seguinte |
-| Sincronização presa | É cortada ao fim de `SYNC_TIMEOUT_MIN` (30 min) e a seguinte corre normalmente |
+| Sincronização lenta | Cada pedido às fontes tem um tempo limite; a sincronização seguinte só começa quando a anterior acaba |
 | Eleições / nova legislatura | Com `LEGISLATURE=auto`, deteta a nova pasta da AR e muda sozinho |
 | Reinício da máquina | Os dois serviços voltam a arrancar (`restart: unless-stopped`) |
 
