@@ -17,6 +17,8 @@ const params = Astro.url.searchParams;
 const code = params.get("concelho") ?? "";
 const municipality = /^\d{4}$/.test(code) ? municipalityByCode(code) : undefined;
 const phase = FILTERS.find((f) => f.id === params.get("fase"))?.id ?? "";
+const pageRaw = Number.parseInt(params.get("page") ?? "1", 10);
+const page = Number.isInteger(pageRaw) && pageRaw >= 1 ? Math.min(pageRaw, 10_000) : 1;
 const query = (extra: Record<string, string>) => {
   const q = new URLSearchParams();
   if (municipality) q.set("concelho", municipality.code);
@@ -24,6 +26,15 @@ const query = (extra: Record<string, string>) => {
   const s = q.toString();
   return s ? `?${s}` : "";
 };
+const hrefFor = (opts: { fase?: string; page?: number } = {}) => {
+  const extra: Record<string, string> = {};
+  const fase = opts.fase !== undefined ? opts.fase : phase;
+  if (fase) extra.fase = fase;
+  const n = opts.page !== undefined ? opts.page : page;
+  if (n > 1) extra.page = String(n);
+  return `/autarquias${query(extra)}`;
+};
+const pagesOf = (total: number) => Math.max(1, Math.ceil(total / PAGE_SIZE));
 
 // Endereços da API para "Carregar mais" (o browser pede as páginas seguintes).
 const openEndpoint = `/api/municipal/open${query({})}`;
@@ -34,8 +45,8 @@ let recent: Paginated<MunicipalActSummaryDTO> | null = null;
 try {
   const sep = (e: string) => (e.includes("?") ? "&" : "?");
   [open, recent] = await Promise.all([
-    api<Paginated<MunicipalActSummaryDTO>>(`${openEndpoint.slice(4)}${sep(openEndpoint)}pageSize=${PAGE_SIZE}`),
-    api<Paginated<MunicipalActSummaryDTO>>(`${recentEndpoint.slice(4)}${sep(recentEndpoint)}pageSize=${PAGE_SIZE}`),
+    api<Paginated<MunicipalActSummaryDTO>>(`${openEndpoint.slice(4)}${sep(openEndpoint)}page=${page}&pageSize=${PAGE_SIZE}`),
+    api<Paginated<MunicipalActSummaryDTO>>(`${recentEndpoint.slice(4)}${sep(recentEndpoint)}page=${page}&pageSize=${PAGE_SIZE}`),
   ]);
 } catch (err) {
   console.error("[autarquias] API indisponível:", err);
@@ -52,16 +63,34 @@ const regionOrder = [...regions.keys()].sort((a, b) => {
   const islands = (r: string) => (r === "Açores" || r === "Madeira" ? 1 : 0);
   return islands(a) - islands(b) || a.localeCompare(b, "pt");
 });
+const concelhos = [...MUNICIPALITIES].sort((a, b) => a.code.localeCompare(b.code));
 
 const feedUrl = `/api/municipal/feed.xml${municipality ? `?concelho=${municipality.code}` : ""}`;
 const where = municipality ? `em ${municipality.name}` : "no país";
+const baseTitle = municipality
+  ? `${municipality.name}: regulamentos e consultas públicas`
+  : "Regulamentos e consultas públicas das câmaras municipais";
+const title = `${baseTitle}${page > 1 ? ` — página ${page}` : ""} | estadodalei.pt`;
+const canonicalPath = hrefFor({ page });
+const openPages = open ? pagesOf(open.total) : 1;
+const recentPages = recent ? pagesOf(recent.total) : 1;
+const seqPages = phase === "consultation" ? Math.max(openPages, recentPages) : recentPages;
+const prevPath = page > 1 ? hrefFor({ page: page - 1 }) : undefined;
+const nextPath = page < seqPages ? hrefFor({ page: page + 1 }) : undefined;
+const openPrev = page > 1 ? hrefFor({ fase: "consultation", page: page - 1 }) : undefined;
+const openNext = open && page < openPages ? hrefFor({ fase: "consultation", page: page + 1 }) : undefined;
+const recentPrev = page > 1 ? hrefFor({ page: page - 1 }) : undefined;
+const recentNext = recent && page < recentPages ? hrefFor({ page: page + 1 }) : undefined;
 Astro.response.headers.set("Cache-Control", "public, max-age=60");
 ---
 
 <MainLayout
-  title={municipality ? `${municipality.name}: regulamentos e consultas públicas | estadodalei.pt` : "Regulamentos e consultas públicas das câmaras municipais | estadodalei.pt"}
+  title={title}
   description="Os regulamentos e planos que as câmaras municipais aprovam e as consultas públicas em que podes participar, a partir do Diário da República."
   currentPath="/autarquias"
+  canonicalPath={canonicalPath}
+  prevPath={prevPath}
+  nextPath={nextPath}
 >
   <Fragment slot="head">
     <link rel="alternate" type="application/rss+xml" title={`Regulamentos e planos ${where}`} href={feedUrl} />
@@ -118,6 +147,11 @@ Astro.response.headers.set("Cache-Control", "public, max-age=60");
       <ApiUnavailable />
     ) : (
       <div class="mx-auto max-w-6xl space-y-12 px-4 py-8 sm:px-6 lg:px-8">
+        <p class="text-sm leading-relaxed text-muted-foreground">
+          Há {open.total} {open.total === 1 ? "consulta pública aberta" : "consultas públicas abertas"}. A lista completa e os{" "}
+          {MUNICIPALITIES.length} concelhos estão nas ligações abaixo. Cada ficha aponta para o aviso no Diário da República.
+        </p>
+
         <section aria-labelledby="abertas">
           <h2 id="abertas" class="font-editorial text-2xl font-extrabold text-foreground">
             Podes participar agora
@@ -133,6 +167,20 @@ Astro.response.headers.set("Cache-Control", "public, max-age=60");
             hideMunicipality={!!municipality}
             emptyText={`Não encontrámos consultas públicas a decorrer ${where}.`}
           />
+          {(openPrev || openNext) && (
+            <nav aria-label="Paginação das consultas" class="mt-4 flex flex-wrap gap-3 text-sm font-bold">
+              {openPrev && (
+                <a href={openPrev} class="text-primary hover:underline">
+                  Consultas anteriores
+                </a>
+              )}
+              {openNext && (
+                <a href={openNext} class="text-primary hover:underline">
+                  Consultas seguintes
+                </a>
+              )}
+            </nav>
+          )}
         </section>
 
         <section aria-labelledby="publicado">
@@ -167,7 +215,38 @@ Astro.response.headers.set("Cache-Control", "public, max-age=60");
             hideMunicipality={!!municipality}
             emptyText={`Ainda não há publicações ${where}.`}
           />
+          {(recentPrev || recentNext) && (
+            <nav aria-label="Paginação dos actos municipais" class="mt-4 flex flex-wrap gap-3 text-sm font-bold">
+              {recentPrev && (
+                <a href={recentPrev} class="text-primary hover:underline">
+                  Actos anteriores
+                </a>
+              )}
+              {recentNext && (
+                <a href={recentNext} class="text-primary hover:underline">
+                  Actos seguintes
+                </a>
+              )}
+            </nav>
+          )}
         </section>
+
+        <nav aria-label="Concelhos" class="border-t border-border pt-8">
+          <h2 class="font-editorial text-2xl font-extrabold text-foreground">Regulamentos e consultas por concelho</h2>
+          <ul class="mt-4 columns-2 gap-x-6 text-sm sm:columns-3 md:columns-4">
+            {concelhos.map((m) => (
+              <li class="break-inside-avoid py-0.5">
+                <a
+                  href={`/autarquias?concelho=${m.code}`}
+                  aria-current={m.code === municipality?.code ? "page" : undefined}
+                  class="text-foreground/80 hover:text-primary"
+                >
+                  {m.name}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </nav>
 
         <section aria-labelledby="como" class="grid gap-6 border-t border-border pt-8 text-sm leading-relaxed text-muted-foreground md:grid-cols-2">
           <div>
@@ -194,6 +273,24 @@ Astro.response.headers.set("Cache-Control", "public, max-age=60");
             {!municipality && <p class="mt-2">Escolhe um concelho acima para receber só as desse concelho.</p>}
           </div>
         </section>
+      </div>
+    )
+  }
+  {
+    (!open || !recent) && (
+      <div class="mx-auto max-w-6xl px-4 py-8 sm:px-6 lg:px-8">
+        <nav aria-label="Concelhos">
+          <h2 class="font-editorial text-2xl font-extrabold text-foreground">Regulamentos e consultas por concelho</h2>
+          <ul class="mt-4 columns-2 gap-x-6 text-sm sm:columns-3 md:columns-4">
+            {concelhos.map((m) => (
+              <li class="break-inside-avoid py-0.5">
+                <a href={`/autarquias?concelho=${m.code}`} class="text-foreground/80 hover:text-primary">
+                  {m.name}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </nav>
       </div>
     )
   }

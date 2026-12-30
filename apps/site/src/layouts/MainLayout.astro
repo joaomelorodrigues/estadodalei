@@ -24,6 +24,10 @@ interface Props {
   tightFooter?: boolean;
   /** Páginas que não devem entrar no índice (404). */
   noindex?: boolean;
+  /** Caminho canónico, com query se a página a tiver (ex.: /autarquias?page=2). */
+  canonicalPath?: string;
+  prevPath?: string;
+  nextPath?: string;
 }
 
 const {
@@ -32,6 +36,9 @@ const {
   currentPath = Astro.url.pathname,
   tightFooter = false,
   noindex = false,
+  canonicalPath,
+  prevPath,
+  nextPath,
 } = Astro.props;
 
 // Endereço canónico e pré-visualização dos links partilhados (Open Graph, X).
@@ -40,7 +47,9 @@ const {
 const site = Astro.site ?? new URL("https://estadodalei.pt");
 const onSite = Astro.url.hostname === site.hostname || Astro.url.hostname === `www.${site.hostname}`;
 const origin = onSite ? site.origin : Astro.url.origin;
-const canonical = new URL(Astro.url.pathname, origin).href;
+const canonical = new URL(canonicalPath ?? Astro.url.pathname, origin).href;
+const prev = prevPath ? new URL(prevPath, origin).href : undefined;
+const next = nextPath ? new URL(nextPath, origin).href : undefined;
 const ogImage = new URL(ogImagePath, origin).href;
 
 // Aviso de cookies (RGPD): o servidor lê a escolha no cookie e só manda o aviso a quem
@@ -60,6 +69,8 @@ const analytics = !!process.env.POSTHOG_KEY?.trim();
     {noindex && <meta name="robots" content="noindex, follow" />}
     <title>{title}</title>
     <link rel="canonical" href={canonical} />
+    {prev && <link rel="prev" href={prev} />}
+    {next && <link rel="next" href={next} />}
 
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="estadodalei.pt" />
