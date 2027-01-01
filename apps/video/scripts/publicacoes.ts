@@ -6,7 +6,7 @@
  *
  * --api <url>: API das leis (por omissão https://estadodalei.pt; ex.: http://localhost:4000).
  */
-import { existsSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import { parseArgs } from "node:util";
 import type { InitiativeSummaryDTO, Paginated } from "@estadodalei/shared";
@@ -41,6 +41,7 @@ function mark(id: string, link: string | undefined) {
 }
 
 async function list() {
+  mkdirSync(ROTEIROS, { recursive: true });
   const roteiros = readdirSync(ROTEIROS)
     .filter((f) => f.endsWith(".json") && !f.startsWith("_"))
     .map((f) => JSON.parse(readFileSync(path.join(ROTEIROS, f), "utf8")) as RoteiroFile);

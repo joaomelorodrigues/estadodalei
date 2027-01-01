@@ -36,7 +36,9 @@ Para cada lei saem três ficheiros em `out/`: o vídeo (som a -14 LUFS, o nível
 2. Escreve os textos a partir do texto aprovado (ou do inicial, se ainda não houver). Enquanto faltar algum, `pnpm video <id>` diz quais.
 3. `pnpm video <id>` gera o vídeo.
 
-O texto de `say` é o que a voz lê e o que aparece nas legendas; os outros campos são o que aparece no ecrã. Exemplo completo: [356420.json](roteiros/356420.json).
+O texto de `say` é o que a voz lê e o que aparece nas legendas; os outros campos são o que aparece no ecrã. Os campos estão definidos em [scripts/roteiro.ts](scripts/roteiro.ts).
+
+Os roteiros, o registo das publicações e os vídeos são locais: `roteiros/` e `out/` não entram no repositório.
 
 | Cena | Campos | O quê |
 |---|---|---|

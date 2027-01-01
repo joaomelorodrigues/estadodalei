@@ -21,11 +21,14 @@ dist/
 # macOS
 .DS_Store
 
-# vídeos (apps/video): voz e dados gerados, e os vídeos finais
+# vídeos (apps/video): roteiros e registo do que foi publicado, fontes, voz e dados gerados, e os vídeos finais
+# (sem barra no fim, para apanhar também ligações simbólicas)
+/fontes
+apps/video/roteiros
 apps/video/public/leis/
 apps/video/public/fonts/
 apps/video/public/parties/
-apps/video/out/
+apps/video/out
 
 # local tool state (never deploy)
 logs/
