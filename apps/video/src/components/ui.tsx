@@ -90,7 +90,19 @@ export function PartyLogo({ code, size, style }: { code: string; size: number; s
       {logo ? (
         <Img src={logo} style={{ maxWidth: size * 0.66, maxHeight: size * 0.66, objectFit: "contain" }} />
       ) : (
-        <span style={{ fontFamily: FONT_DISPLAY, fontWeight: 900, fontSize: size * 0.24, color: C.navy }}>{code}</span>
+        <span
+          style={{
+            fontFamily: FONT_DISPLAY,
+            fontWeight: 900,
+            fontSize: code.length > 6 ? size * 0.13 : size * 0.24,
+            color: C.navy,
+            textAlign: "center",
+            lineHeight: 1.05,
+            padding: size * 0.08,
+          }}
+        >
+          {code}
+        </span>
       )}
     </div>
   );

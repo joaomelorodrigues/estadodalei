@@ -101,8 +101,28 @@ const stop = (s: string) => (/[.!?…]$/.test(s.trim()) ? s.trim() : `${s.trim()
 const plain = (s: string) => s.replace(/\*\*/g, "");
 const listPt = (items: string[]) => (items.length < 2 ? items.join("") : `${items.slice(0, -1).join(", ")} e ${items.at(-1)}`);
 
-/** Grupos que votaram em bloco (sem os deputados que votaram à parte). */
-const groups = (side: VoteSideDTO[]) => [...new Set(side.filter((s) => !s.deputy).map((s) => s.group))];
+/** Rótulo fiel ao que a AR publicou: grupo, contagem parcial (1-PS) ou nome do deputado. */
+function sideLabel(s: VoteSideDTO): string {
+  if (s.deputy) return s.deputy;
+  if (s.count != null) return `${s.count}-${s.group}`;
+  return s.group;
+}
+
+/** Como se diz esse rótulo. Não trata um voto parcial como o grupo inteiro. */
+function spokenSide(label: string): string {
+  if (SPOKEN[label]) return SPOKEN[label];
+  const partial = /^(\d+)-(.+)$/.exec(label);
+  if (partial) {
+    const n = Number(partial[1]);
+    const g = SPOKEN[partial[2]!] ?? partial[2]!;
+    return n === 1 ? `um deputado do ${g}` : `${n} deputados do ${g}`;
+  }
+  if (label === "Ninsc") return "não inscrito";
+  return label;
+}
+
+/** Quem votou neste sentido: grupos, votos parciais e deputados à parte. */
+const groups = (side: VoteSideDTO[]) => [...new Set(side.map(sideLabel))];
 
 export const isApproved = (v: Pick<VoteDTO, "result">) => /aprovad/i.test(v.result);
 
@@ -128,7 +148,7 @@ function voteSay(v: VoteDTO): string {
   const when = v.date ? `, a ${spokenDate(v.date)}` : "";
   const outcome = isApproved(v) ? "aprovada" : "chumbada";
   if (v.unanimous) return `${intro}${when}, foi ${outcome} por unanimidade.`;
-  const say = (side: VoteSideDTO[]) => listPt(groups(side).map((g) => SPOKEN[g] ?? g));
+  const say = (side: VoteSideDTO[]) => listPt(groups(side).map(spokenSide));
   return [
     `${intro}${when}, foi ${outcome}.`,
     groups(v.inFavour).length ? `A favor: ${say(v.inFavour)}.` : "",
@@ -172,7 +192,7 @@ function votePresentation(v: VoteDTO, ini: InitiativeDetailDTO): VotePresentatio
   const when = v.date ? ` a ${longDate(v.date)}` : "";
   const sides = (lead: string) => {
     if (v.unanimous) return `${lead} por unanimidade.`;
-    const say = (side: VoteSideDTO[]) => listPt(groups(side).map((g) => SPOKEN[g] ?? g));
+    const say = (side: VoteSideDTO[]) => listPt(groups(side).map(spokenSide));
     return [
       lead,
       groups(v.inFavour).length ? ` Votaram a favor ${say(v.inFavour)}` : "",
@@ -321,7 +341,12 @@ export function buildScenes(roteiro: Roteiro, ini: InitiativeDetailDTO): Draft[]
           inFavour: groups(v.inFavour),
           against: groups(v.against),
           abstention: groups(v.abstention),
-          spoken: SPOKEN,
+          spoken: {
+            ...SPOKEN,
+            ...Object.fromEntries(
+              [...groups(v.inFavour), ...groups(v.against), ...groups(v.abstention)].map((l) => [l, spokenSide(l)]),
+            ),
+          },
           ...(headline ? { headline } : {}),
           ...(context ? { context } : {}),
           ...(pres.tone ? { tone: pres.tone } : {}),
